@@ -1,0 +1,16 @@
+/*
+ * Frosted-glass blur is recalculated on every scrolled frame, and more so over
+ * moving 3D. Only the navbar keeps it, at a smaller radius.
+ */
+*:not(.lv-nav),
+*::before,
+*::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.lv-nav {
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  background: rgba(6, 18, 13, 0.82);
+}

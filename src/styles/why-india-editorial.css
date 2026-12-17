@@ -1,0 +1,434 @@
+/**
+ * Why India — cream band + Why Real Estate–matched running letters.
+ * Scoped to #why-india / .re-content--india only.
+ * Beats FoF `.site-main p|span|li { color: #fff }` white-on-white on paper cards/table.
+ * Palette: cream · emerald (#043f2e) · gold · white (no lime).
+ */
+
+#why-india.re-content--india,
+.re-content--india {
+  --wi-forest: #043f2e;
+  --wi-ink: #0a1f16;
+  --wi-ink-soft: #123028;
+  --wi-muted: #2a3d34;
+  --wi-cream: #f7f1e4;
+  --wi-cream-elev: #fcf8ef;
+  --wi-gold: #d4b06a;
+  --wi-paper: #ffffff;
+  --wi-line: rgba(10, 31, 22, 0.14);
+}
+
+/* Same cream story band as Why Real Estate */
+.refero-experience #why-india.re-content--india,
+.site-shell.blueprint.fof-template .refero-experience #why-india.re-content--india,
+#why-india.re-content--india {
+  color: var(--wi-forest) !important;
+  background:
+    radial-gradient(120% 80% at 8% 0%, rgba(212, 176, 106, 0.12), transparent 55%),
+    linear-gradient(180deg, #f7f1e4 0%, #f3ebda 48%, #f7f1e4 100%) !important;
+  border-top: 1px solid var(--wi-line);
+}
+
+/* Running letters — match Why Real Estate marquee exactly */
+.refero-experience #why-india .why-india-marquee-wrap,
+.refero-experience .re-content--india .why-india-marquee-wrap,
+.site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap,
+#why-india.re-content--india .why-india-marquee-wrap {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(5.5rem, 14vw, 9rem);
+  max-height: clamp(5.5rem, 14vw, 9rem);
+  margin: 0 0 clamp(1rem, 2.5vh, 1.75rem);
+  border-bottom: 1px solid rgba(4, 63, 46, 0.12);
+  pointer-events: none;
+}
+
+.refero-experience #why-india .why-india-marquee-wrap .cohesion-marquee,
+.refero-experience .re-content--india .why-india-marquee-wrap .cohesion-marquee,
+.site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.refero-experience #why-india .why-india-marquee-wrap .cohesion-marquee__row,
+.refero-experience .re-content--india .why-india-marquee-wrap .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee__row span,
+#why-india.re-content--india .why-india-marquee-wrap .cohesion-marquee__row,
+#why-india.re-content--india .why-india-marquee-wrap .cohesion-marquee__row span {
+  display: flex !important;
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(3.75rem, 12vw, 8.25rem) !important;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: rgba(4, 63, 46, 0.42) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  visibility: visible !important;
+  white-space: nowrap;
+}
+
+.refero-experience #why-india .why-india-marquee-wrap .cohesion-marquee__row--a,
+.site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee__row--a {
+  animation: cohesion-marquee-left 26s linear infinite !important;
+}
+
+.refero-experience #why-india .why-india-marquee-wrap .cohesion-marquee__row--b,
+.site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee__row--b {
+  display: none !important;
+}
+
+.refero-experience #why-india .why-india-marquee-wrap .cohesion-marquee--static,
+.site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee--static {
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-size: clamp(2.5rem, 8vw, 5rem) !important;
+  color: rgba(4, 63, 46, 0.42) !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+  .refero-experience #why-india .why-india-marquee-wrap,
+  .refero-experience .re-content--india .why-india-marquee-wrap,
+  .site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap,
+  #why-india.re-content--india .why-india-marquee-wrap {
+    height: clamp(3rem, 10.5vw, 4rem) !important;
+    max-height: clamp(3rem, 10.5vw, 4rem) !important;
+    margin-bottom: 0.55rem !important;
+  }
+
+  .refero-experience #why-india .why-india-marquee-wrap .cohesion-marquee__row,
+  .refero-experience .re-content--india .why-india-marquee-wrap .cohesion-marquee__row,
+  .site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee__row,
+  .site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee__row span,
+  #why-india.re-content--india .why-india-marquee-wrap .cohesion-marquee__row,
+  #why-india.re-content--india .why-india-marquee-wrap .cohesion-marquee__row span,
+  .refero-experience #why-india .why-india-marquee-wrap .cohesion-marquee--static,
+  .site-shell.blueprint.fof-template .site-main #why-india .why-india-marquee-wrap .cohesion-marquee--static {
+    font-size: clamp(1.7rem, 8.8vw, 2.35rem) !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1 !important;
+  }
+}
+
+/* Title / lead — match Why Real Estate type treatment */
+.refero-experience #why-india.re-content--india .re-content__title,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .re-content__title,
+#why-india.re-content--india .re-content__title {
+  color: var(--wi-forest) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.refero-experience #why-india.re-content--india .re-content__lead,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .re-content__lead,
+#why-india.re-content--india .re-content__lead {
+  color: rgba(10, 31, 22, 0.8) !important;
+  opacity: 1 !important;
+  max-width: 38rem;
+}
+
+.refero-experience #why-india.re-content--india .re-content__tag,
+#why-india.re-content--india .re-content__tag {
+  border-color: var(--wi-forest);
+  color: var(--wi-forest) !important;
+  background: transparent;
+}
+
+.refero-experience #why-india.re-content--india .refero-badge,
+#why-india.re-content--india .refero-badge {
+  background: var(--wi-gold) !important;
+  color: var(--wi-ink) !important;
+}
+
+/*
+ * Paper / cream comparison card + any white surface inside Why India:
+ * force deep emerald type (FoF paints site-main p/span/li white).
+ */
+.site-shell.blueprint.fof-template .refero-experience #why-india.re-content--india .refero-frame--paper,
+.refero-experience #why-india.re-content--india .refero-frame--paper,
+#why-india.re-content--india .refero-frame--paper {
+  background: var(--wi-paper) !important;
+  color: var(--wi-forest) !important;
+}
+
+.site-shell.blueprint.fof-template .refero-experience #why-india.re-content--india .refero-frame--paper .refero-frame__inner,
+.refero-experience #why-india.re-content--india .refero-frame--paper .refero-frame__inner,
+#why-india.re-content--india .refero-frame--paper .refero-frame__inner {
+  background: var(--wi-cream) !important;
+  border-color: rgba(4, 63, 46, 0.18) !important;
+  color: var(--wi-forest) !important;
+}
+
+.site-shell.blueprint.fof-template
+  .refero-experience
+  #why-india.re-content--india
+  .refero-frame--paper
+  :is(
+    h3,
+    p,
+    span,
+    li,
+    .refero-frame__title,
+    .refero-frame__title--dark,
+    .refero-frame__body,
+    .refero-frame__body--dark,
+    .refero-frame__note,
+    .refero-frame__table-row,
+    .refero-frame__list
+  ),
+.refero-experience
+  #why-india.re-content--india
+  .refero-frame--paper
+  :is(
+    h3,
+    p,
+    span,
+    li,
+    .refero-frame__title,
+    .refero-frame__title--dark,
+    .refero-frame__body,
+    .refero-frame__body--dark,
+    .refero-frame__note,
+    .refero-frame__table-row,
+    .refero-frame__list
+  ),
+#why-india.re-content--india
+  .refero-frame--paper
+  :is(
+    h3,
+    p,
+    span,
+    li,
+    .refero-frame__title,
+    .refero-frame__title--dark,
+    .refero-frame__body,
+    .refero-frame__body--dark,
+    .refero-frame__note,
+    .refero-frame__table-row,
+    .refero-frame__list
+  ) {
+  color: var(--wi-forest) !important;
+  text-shadow: none !important;
+  /* opacity left free for framer-motion scroll reveals */
+}
+
+/* Soften supporting copy slightly while staying on deep green */
+.site-shell.blueprint.fof-template
+  .refero-experience
+  #why-india.re-content--india
+  .refero-frame--paper
+  :is(.refero-frame__body, .refero-frame__body--dark, .refero-frame__note),
+.refero-experience
+  #why-india.re-content--india
+  .refero-frame--paper
+  :is(.refero-frame__body, .refero-frame__body--dark, .refero-frame__note),
+#why-india.re-content--india
+  .refero-frame--paper
+  :is(.refero-frame__body, .refero-frame__body--dark, .refero-frame__note) {
+  color: var(--wi-ink-soft) !important;
+}
+
+/* Comparison table: cream cells, emerald type */
+.site-shell.blueprint.fof-template .refero-experience #why-india.re-content--india .refero-frame__table,
+.refero-experience #why-india.re-content--india .refero-frame__table,
+#why-india.re-content--india .refero-frame__table {
+  border-top: 1px solid rgba(4, 63, 46, 0.16);
+  background: var(--wi-cream-elev);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.site-shell.blueprint.fof-template
+  .refero-experience
+  #why-india.re-content--india
+  .refero-frame__table-row,
+.refero-experience #why-india.re-content--india .refero-frame__table-row,
+#why-india.re-content--india .refero-frame__table-row {
+  color: var(--wi-forest) !important;
+  border-bottom-color: rgba(4, 63, 46, 0.12);
+}
+
+.site-shell.blueprint.fof-template
+  .refero-experience
+  #why-india.re-content--india
+  .refero-frame__table-row
+  span,
+.refero-experience #why-india.re-content--india .refero-frame__table-row span,
+#why-india.re-content--india .refero-frame__table-row span {
+  color: var(--wi-forest) !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template
+  .refero-experience
+  #why-india.re-content--india
+  .refero-frame__table-row--head,
+.site-shell.blueprint.fof-template
+  .refero-experience
+  #why-india.re-content--india
+  .refero-frame__table-row--head
+  span,
+.refero-experience #why-india.re-content--india .refero-frame__table-row--head,
+.refero-experience #why-india.re-content--india .refero-frame__table-row--head span,
+#why-india.re-content--india .refero-frame__table-row--head,
+#why-india.re-content--india .refero-frame__table-row--head span {
+  color: var(--wi-forest) !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--wi-cream);
+}
+
+/* Gold badges stay gold plate + emerald ink (never lime, never white-on-cream) */
+.site-shell.blueprint.fof-template .refero-experience #why-india.re-content--india .refero-badge,
+.refero-experience #why-india.re-content--india .refero-badge,
+#why-india.re-content--india .refero-badge {
+  background: var(--wi-gold) !important;
+  color: var(--wi-ink) !important;
+  border: none !important;
+}
+
+/* Section intro on cream canvas (not inside forest cards) */
+.site-shell.blueprint.fof-template
+  .refero-experience
+  #why-india.re-content--india
+  :is(.re-content__tag, .re-content__title, .re-content__lead),
+.refero-experience #why-india.re-content--india :is(.re-content__tag, .re-content__title, .re-content__lead),
+#why-india.re-content--india :is(.re-content__tag, .re-content__title, .re-content__lead) {
+  color: var(--wi-forest) !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .refero-experience #why-india.re-content--india .re-content__lead,
+.refero-experience #why-india.re-content--india .re-content__lead,
+#why-india.re-content--india .re-content__lead {
+  color: var(--wi-ink-soft) !important;
+}
+
+/*
+ * NUCLEAR FoF beat — must include .site-main (matches FoF white p/span/li path).
+ * Markup: .refero-frame--paper > .refero-frame__note + .refero-frame__table > .refero-frame__table-row > span
+ * Literal #043f2e so color cannot fail if custom props are missing.
+ */
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame--paper,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame--paper .refero-frame__inner {
+  color: #043f2e !important;
+}
+
+.site-shell.blueprint.fof-template
+  .site-main
+  #why-india.re-content--india
+  .refero-frame--paper
+  :is(
+    h2,
+    h3,
+    h4,
+    p,
+    span,
+    li,
+    strong,
+    em,
+    .refero-frame__title,
+    .refero-frame__title--dark,
+    .refero-frame__body,
+    .refero-frame__body--dark,
+    .refero-frame__note,
+    .refero-frame__table,
+    .refero-frame__table-row,
+    .refero-frame__table-row--head,
+    .refero-frame__list
+  ),
+.site-shell.blueprint.fof-template
+  .site-main
+  #why-india.re-content--india
+  :is(.refero-frame--paper, .refero-frame__table, .refero-frame__table-row, .refero-frame__note)
+  :is(p, span, li, strong, em, h3) {
+  color: #043f2e !important;
+  text-shadow: none !important;
+}
+
+/* Focus note + table cells — explicit class hits (FoF paints these white via site-main p/span) */
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india p.refero-frame__note,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame__note,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame__table,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame__table-row,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame__table-row span,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame__table-row--head,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame__table-row--head span,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame__title--dark,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame__body--dark {
+  color: #043f2e !important;
+  text-shadow: none !important;
+}
+
+/* Gold badge plate + dark emerald ink (not white) */
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-frame--paper .refero-badge,
+.site-shell.blueprint.fof-template .site-main #why-india.re-content--india .refero-badge {
+  background: #d4b06a !important;
+  color: #0a1f16 !important;
+  text-shadow: none !important;
+}
+
+/* Numbered source links sit beside the claims they support. */
+#why-india.re-content--india .refero-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin: 0.65rem 0 0;
+  font-family: Outfit, Inter, system-ui, sans-serif;
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.site-shell.blueprint.fof-template
+  .site-main
+  #why-india.re-content--india
+  .refero-source-links
+  span,
+#why-india.re-content--india .refero-source-links > span {
+  color: #b8923f !important;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-shell.blueprint.fof-template
+  .site-main
+  #why-india.re-content--india
+  .refero-source-links
+  a,
+#why-india.re-content--india .refero-source-links a {
+  color: #1a5c3a !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(26, 92, 58, 0.35);
+  text-underline-offset: 0.18em;
+}
+
+.site-shell.blueprint.fof-template
+  .site-main
+  #why-india.re-content--india
+  .refero-frame:not(.refero-frame--paper)
+  .refero-source-links
+  a,
+#why-india.re-content--india
+  .refero-frame:not(.refero-frame--paper)
+  .refero-source-links
+  a {
+  color: #e8d5a3 !important;
+  text-decoration-color: rgba(232, 213, 163, 0.4);
+}
+
+#why-india.re-content--india .refero-source-links a:hover,
+#why-india.re-content--india .refero-source-links a:focus-visible {
+  text-decoration-color: currentColor;
+}

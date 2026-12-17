@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="40" y1="24" x2="200" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3e6c4"/>
+      <stop offset="42%" stop-color="#d4b06a"/>
+      <stop offset="100%" stop-color="#8a6524"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="120" y1="40" x2="120" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7ad4a4"/>
+      <stop offset="45%" stop-color="#3d9b6a"/>
+      <stop offset="100%" stop-color="#1a5c3a"/>
+    </linearGradient>
+    <linearGradient id="gTrunk" x1="110" y1="110" x2="130" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8d5a3"/>
+      <stop offset="50%" stop-color="#c9a84c"/>
+      <stop offset="100%" stop-color="#6e5218"/>
+    </linearGradient>
+  </defs>
+
+  <!-- twin open arcs -->
+  <path d="M120 28 C66 28 32 66 32 120 C32 162 56 196 92 208" stroke="url(#gGold)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M120 28 C174 28 208 66 208 120 C208 162 184 196 148 208" stroke="url(#gGold)" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- fronds -->
+  <g fill="url(#gGreen)">
+    <path d="M114 118 C92 96 68 84 40 84 C70 78 94 90 116 112 Z"/>
+    <path d="M126 118 C148 96 172 84 200 84 C170 78 146 90 124 112 Z"/>
+    <path d="M116 110 C100 84 84 60 66 42 C90 56 106 80 118 106 Z"/>
+    <path d="M124 110 C140 84 156 60 174 42 C150 56 134 80 122 106 Z"/>
+    <path d="M117 104 C114 74 118 50 128 32 C122 56 120 80 119 102 Z"/>
+    <path d="M123 104 C126 74 122 50 112 32 C118 56 120 80 121 102 Z"/>
+  </g>
+
+  <!-- twin trunk through bottom gap -->
+  <rect x="108" y="112" width="8" height="92" rx="2.5" fill="url(#gTrunk)"/>
+  <rect x="124" y="112" width="8" height="92" rx="2.5" fill="url(#gTrunk)"/>
+</svg>

@@ -1,0 +1,714 @@
+/**
+ * Why LEVRON only — Framer Strida editorial sidebar adaptation.
+ * Editorial type (Fraunces display + Outfit body) · sticky sidebar nav · refined panels.
+ * Palette: LEVRON cream / emerald / gold / white (no lime / chartreuse / purple / blue).
+ *
+ * Scoped under #why-levron.why-levron-strida — does not restyle Growth,
+ * Why India, Why Real Estate, Platform, Calculator, Products, Leadership, Contact, Palm.
+ */
+
+#why-levron.why-levron-strida {
+  --wl-cream: #f7f4ee;
+  --wl-cream-deep: #f0ebe3;
+  --wl-paper: #ffffff;
+  --wl-ink: #0a1f16;
+  --wl-ink-soft: #123028;
+  --wl-slate: #242423;
+  --wl-mist: #2a3530;
+  --wl-hairline: rgba(10, 31, 22, 0.12);
+  --wl-hairline-strong: rgba(10, 31, 22, 0.18);
+  --wl-gold: #d4b06a;
+  --wl-gold-deep: #b8923f;
+  --wl-emerald: #0a1f16;
+  --wl-emerald-mid: #123028;
+  --wl-emerald-soft: #1a5c3a;
+
+  --wl-shadow-aside:
+    0 1px 0 rgba(10, 31, 22, 0.04),
+    0 18px 40px rgba(10, 31, 22, 0.06);
+  --wl-shadow-card:
+    0 1px 0 rgba(10, 31, 22, 0.04),
+    0 28px 56px rgba(10, 31, 22, 0.1);
+
+  --wl-radius: 0;
+  --wl-max: min(72rem, 100%);
+  --font-wl: Outfit, Inter, system-ui, sans-serif;
+  --font-wl-display: Fraunces, 'Source Serif 4', Georgia, serif;
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--wl-cream) !important;
+  color: var(--wl-ink);
+  border-top: 1px solid var(--wl-hairline);
+  font-family: var(--font-wl);
+}
+
+/* Beat Refero / Bim tokens for this section only */
+.refero-experience #why-levron.why-levron-strida,
+.refero-experience #why-levron.why-levron-strida.bim-why,
+.refero-experience #why-levron.why-levron-strida.refero-why,
+#why-levron.why-levron-strida.refero-why {
+  --bim-cream: var(--wl-cream);
+  --bim-cream-soft: var(--wl-paper);
+  --bim-gold: var(--wl-gold-deep);
+  --bim-gold-light: var(--wl-gold);
+  --bim-emerald: var(--wl-ink);
+  --bim-emerald-mid: var(--wl-ink-soft);
+  --bim-emerald-bright: var(--wl-emerald-soft);
+  --bim-white: var(--wl-paper);
+  --bim-radius: 0;
+  --color-pale-sage: var(--wl-cream);
+  --color-paper-white: var(--wl-paper);
+  --color-deep-forest: var(--wl-ink);
+  --color-charcoal: var(--wl-slate);
+  --color-brand-gold: var(--wl-gold);
+  --refero-gold: var(--wl-gold);
+  --refero-line: var(--wl-hairline);
+  --step-cream: var(--wl-cream);
+  --step-cream-elev: var(--wl-paper);
+  --step-emerald: var(--wl-ink);
+  --step-gold: var(--wl-gold);
+  background: var(--wl-cream) !important;
+  color: var(--wl-ink) !important;
+}
+
+/* —— Atmosphere: quiet editorial wash (no soft SaaS blobs) —— */
+#why-levron.why-levron-strida .wl-atmos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#why-levron.why-levron-strida .wl-atmos__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--wl-hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--wl-hairline) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
+  opacity: 0.22;
+}
+
+#why-levron.why-levron-strida .wl-atmos__wash {
+  display: none;
+}
+
+#why-levron.why-levron-strida .wl-atmos__wash--gold {
+  width: min(48vw, 32rem);
+  height: min(48vw, 32rem);
+  right: -8%;
+  top: 8%;
+  background: rgba(212, 176, 106, 0.55);
+}
+
+#why-levron.why-levron-strida .wl-atmos__wash--emerald {
+  width: min(40vw, 26rem);
+  height: min(40vw, 26rem);
+  left: -10%;
+  bottom: 0;
+  background: rgba(26, 92, 58, 0.22);
+  opacity: 0.28;
+}
+
+/* —— Marquee — single Swiss display row —— */
+.refero-experience #why-levron.why-levron-strida .why-levron-marquee-wrap,
+#why-levron.why-levron-strida .why-levron-marquee-wrap {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  height: clamp(5.5rem, 14vw, 9.25rem);
+  max-height: clamp(5.5rem, 14vw, 9.25rem);
+  padding-block: 0;
+  border-top: none;
+  border-bottom: 1px solid var(--wl-hairline);
+  background: transparent;
+  pointer-events: none;
+}
+
+.refero-experience #why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee,
+#why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.refero-experience #why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee__row,
+#why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee__row {
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(3.75rem, 12vw, 8.25rem) !important;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: rgba(4, 63, 46, 0.42) !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee__row--a,
+#why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee__row--a,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee__row--a {
+  animation: cohesion-marquee-left 26s linear infinite !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee__row--b,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .why-levron-marquee-wrap .cohesion-marquee__row--b {
+  display: none !important;
+}
+
+/* —— Values band / sticky shell —— */
+.refero-experience #why-levron.why-levron-strida .bim-why__values,
+#why-levron.why-levron-strida .bim-why__values {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  padding-block: clamp(2.75rem, 6.5vh, 4.75rem);
+  padding-inline: clamp(1.15rem, 3.5vw, 2.75rem);
+  color: var(--wl-ink);
+}
+
+.refero-experience #why-levron.why-levron-strida .bim-why__pin,
+.refero-experience #why-levron.why-levron-strida .bim-why__sticky,
+.refero-experience #why-levron.why-levron-strida .bim-why__pin.is-bim-pin-active .bim-why__sticky,
+#why-levron.why-levron-strida .bim-why__pin,
+#why-levron.why-levron-strida .bim-why__sticky {
+  background: transparent !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .bim-why__shell,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__shell,
+#why-levron.why-levron-strida .bim-why__shell {
+  max-width: var(--wl-max);
+  gap: 0;
+  grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.28fr);
+  align-items: stretch;
+}
+
+/* —— Left editorial sidebar (Strida) —— */
+.refero-experience #why-levron.why-levron-strida .portavia-edge__aside.refero-card--paper,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__aside,
+#why-levron.why-levron-strida .portavia-edge__aside {
+  background: var(--wl-paper) !important;
+  border: 1px solid var(--wl-hairline) !important;
+  border-right: 1px solid var(--wl-hairline-strong) !important;
+  border-radius: 1.15rem !important;
+  padding: clamp(1.65rem, 2.8vw, 2.35rem) !important;
+  color: var(--wl-ink);
+  margin: 0 !important;
+  box-shadow: var(--wl-shadow-aside) !important;
+  display: flex;
+  flex-direction: column;
+  min-height: min(32rem, calc(100svh - var(--header-offset, 72px) - 5rem));
+}
+
+.refero-experience #why-levron.why-levron-strida .bim-head,
+#why-levron.why-levron-strida .bim-head {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 0 1.15rem !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .bim-head .bim-tag,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .bim-head .bim-tag,
+#why-levron.why-levron-strida .bim-tag {
+  font-family: var(--font-wl) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wl-gold-deep) !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .bim-head .bim-title,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__aside .bim-title,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .bim-title,
+#why-levron.why-levron-strida .bim-title {
+  font-family: var(--font-wl-display) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem) !important;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--wl-ink) !important;
+  margin: 0.45rem 0 0.85rem;
+  text-wrap: balance;
+}
+
+.refero-experience #why-levron.why-levron-strida .bim-head .bim-lead,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .bim-lead,
+#why-levron.why-levron-strida .bim-lead {
+  font-family: var(--font-wl) !important;
+  font-size: 15px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--wl-slate) !important;
+  max-width: 32ch;
+  margin: 0;
+}
+
+/* Sidebar progress nav — Strida numbered list */
+#why-levron.why-levron-strida .portavia-edge__nav {
+  border-top: 1px solid var(--wl-hairline);
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+#why-levron.why-levron-strida .portavia-edge__nav-item {
+  border-bottom: 1px solid var(--wl-hairline);
+  opacity: 1;
+  padding-block: 0.9rem;
+  cursor: default;
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#why-levron.why-levron-strida .portavia-edge__nav-item:not(.is-active):not(.is-done) {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #why-levron.why-levron-strida .portavia-edge__nav-item.is-active {
+    transform: translateX(4px);
+  }
+}
+
+#why-levron.why-levron-strida .portavia-edge__nav-item.is-active {
+  background: linear-gradient(90deg, rgba(212, 176, 106, 0.12), transparent 70%);
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__nav-index,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .portavia-edge__nav-index,
+#why-levron.why-levron-strida .portavia-edge__nav-index {
+  font-family: var(--font-wl) !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--wl-mist) !important;
+}
+
+#why-levron.why-levron-strida .portavia-edge__nav-item.is-active .portavia-edge__nav-index,
+#why-levron.why-levron-strida .portavia-edge__nav-item.is-done .portavia-edge__nav-index {
+  color: var(--wl-gold-deep) !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__nav-title,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .portavia-edge__nav-title,
+#why-levron.why-levron-strida .portavia-edge__nav-title {
+  font-family: var(--font-wl) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--wl-mist) !important;
+}
+
+#why-levron.why-levron-strida .portavia-edge__nav-item.is-active .portavia-edge__nav-title {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  color: var(--wl-ink) !important;
+}
+
+#why-levron.why-levron-strida .portavia-edge__nav-item.is-done .portavia-edge__nav-title {
+  color: var(--wl-ink-soft) !important;
+}
+
+#why-levron.why-levron-strida .bim-progress__bar,
+#why-levron.why-levron-strida .portavia-edge__nav-bar {
+  background: var(--wl-cream-deep);
+  height: 1.5px;
+}
+
+.refero-experience #why-levron.why-levron-strida .bim-progress__bar i,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__nav-bar i,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__rail span,
+#why-levron.why-levron-strida .portavia-edge__nav-bar i,
+#why-levron.why-levron-strida .portavia-edge__rail span {
+  background: linear-gradient(90deg, var(--wl-gold-deep), var(--wl-gold)) !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__hint,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .bim-scroll-hint,
+#why-levron.why-levron-strida .portavia-edge__hint {
+  font-family: var(--font-wl) !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wl-slate) !important;
+  margin-top: 1.25rem;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__hint-dot,
+#why-levron.why-levron-strida .portavia-edge__hint-dot {
+  background: var(--wl-gold) !important;
+  box-shadow: 0 0 0 0 rgba(212, 176, 106, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #why-levron.why-levron-strida .portavia-edge__hint-dot {
+    animation: wl-strida-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes wl-strida-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 176, 106, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(212, 176, 106, 0);
+    transform: scale(1.05);
+  }
+}
+
+/* —— Right stage / detail panel —— */
+#why-levron.why-levron-strida .bim-why__stage {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0 0 0 1px;
+  background: transparent;
+}
+
+#why-levron.why-levron-strida .wl-stage-glow {
+  position: absolute;
+  z-index: 0;
+  width: min(68%, 20rem);
+  height: min(68%, 20rem);
+  right: 4%;
+  top: 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 176, 106, 0.42),
+    rgba(26, 92, 58, 0.14) 55%,
+    transparent 72%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge--cohesion .portavia-edge__pin.is-bim-pin-active .portavia-edge__stack,
+.refero-experience #why-levron.why-levron-strida .bim-why__pin.is-bim-pin-active .portavia-edge__stack,
+#why-levron.why-levron-strida .portavia-edge--cohesion .portavia-edge__stack {
+  position: relative;
+  z-index: 1;
+  height: min(32rem, calc(100svh - var(--header-offset, 72px) - 5.5rem)) !important;
+}
+
+/* Floating Strida accent chip (active value highlight) */
+#why-levron.why-levron-strida .wl-strida-float {
+  position: absolute;
+  z-index: 4;
+  top: 6%;
+  right: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem 0.55rem 0.55rem;
+  background: var(--wl-paper);
+  border: 1px solid var(--wl-hairline);
+  box-shadow: var(--wl-shadow-aside);
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#why-levron.why-levron-strida .wl-strida-float__badge {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: none;
+  background: linear-gradient(155deg, var(--wl-emerald-soft) 0%, var(--wl-emerald) 100%);
+  color: var(--wl-gold);
+  font-family: var(--font-wl);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#why-levron.why-levron-strida .wl-strida-float__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+#why-levron.why-levron-strida .wl-strida-float__eyebrow {
+  font-family: var(--font-wl);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--wl-gold-deep);
+  text-transform: uppercase;
+}
+
+#why-levron.why-levron-strida .wl-strida-float__body strong {
+  font-family: var(--font-wl);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--wl-ink);
+  white-space: nowrap;
+}
+
+/* Detail panels — emerald host + stepped Strida cut (matches LEVRON screenshot UI) */
+.refero-experience #why-levron.why-levron-strida .portavia-edge__card.refero-card--paper,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__card,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__card.refero-card--forest,
+#why-levron.why-levron-strida .portavia-edge__card {
+  background: linear-gradient(160deg, var(--wl-emerald-mid) 0%, var(--wl-emerald) 58%, #061611 100%) !important;
+  color: #f7f4ee !important;
+  border: 1px solid rgba(212, 176, 106, 0.22) !important;
+  border-radius: 1.15rem !important;
+  padding: clamp(2rem, 3.6vw, 3rem) !important;
+  /* Stepped top-right notch — asymmetric editorial panel */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 3.25rem) 0,
+    calc(100% - 3.25rem) 1.35rem,
+    100% 1.35rem,
+    100% 100%,
+    0 100%
+  ) !important;
+  justify-content: flex-end;
+  box-shadow: var(--wl-shadow-card) !important;
+  overflow: hidden;
+  will-change: transform, opacity, filter;
+  transition:
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#why-levron.why-levron-strida .wl-strida-panel__cut {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 3.25rem;
+  height: 1.35rem;
+  background: var(--wl-cream);
+  border-left: 1px solid rgba(10, 31, 22, 0.12);
+  border-bottom: 1px solid rgba(10, 31, 22, 0.12);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#why-levron.why-levron-strida .wl-strida-aside {
+  /* Mirror notch on the left sidebar for connected composition */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    1.5rem 100%,
+    1.5rem calc(100% - 1.15rem),
+    0 calc(100% - 1.15rem)
+  ) !important;
+}
+
+#why-levron.why-levron-strida .portavia-edge__card.is-active {
+  border-color: rgba(184, 146, 63, 0.55) !important;
+  box-shadow:
+    var(--wl-shadow-card),
+    0 0 0 1px rgba(212, 176, 106, 0.18) inset !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__card-title,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .portavia-edge__card-title,
+#why-levron.why-levron-strida .portavia-edge__card-title {
+  font-family: var(--font-wl-display) !important;
+  font-weight: 800 !important;
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem) !important;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #f7f4ee !important;
+  margin: 0 0 0.9rem;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__card-body,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .portavia-edge__card-body,
+#why-levron.why-levron-strida .portavia-edge__card-body {
+  font-family: var(--font-wl) !important;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(247, 244, 238, 0.88) !important;
+  max-width: 38ch;
+  margin: 0;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__card .bim-card__index,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .bim-card__index,
+#why-levron.why-levron-strida .bim-card__index {
+  font-family: var(--font-wl) !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--wl-gold) !important;
+  background: transparent !important;
+}
+
+/* Gold badges / chips — never lime / chartreuse */
+.refero-experience #why-levron.why-levron-strida .portavia-edge__card .bim-work-card__tag.refero-badge,
+.refero-experience #why-levron.why-levron-strida .bim-work-card__tag.refero-badge,
+.refero-experience #why-levron.why-levron-strida .refero-badge,
+.site-shell.blueprint.fof-template .refero-experience #why-levron.why-levron-strida .refero-badge,
+#why-levron.why-levron-strida .portavia-edge__card .bim-work-card__tag.refero-badge,
+#why-levron.why-levron-strida .bim-work-card__tag,
+#why-levron.why-levron-strida .refero-badge {
+  background: var(--wl-gold) !important;
+  background-image: none !important;
+  color: var(--wl-ink) !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 5px 12px !important;
+  font-family: var(--font-wl) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__ghost,
+#why-levron.why-levron-strida .portavia-edge__ghost {
+  font-family: var(--font-wl-display);
+  font-weight: 800;
+  font-size: clamp(5rem, 14vw, 8.5rem);
+  letter-spacing: -0.06em;
+  color: rgba(247, 244, 238, 0.12);
+}
+
+#why-levron.why-levron-strida .portavia-edge__rail {
+  position: relative;
+  z-index: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(10, 31, 22, 0.1);
+  overflow: hidden;
+  margin-top: 1.1rem;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__rail span,
+#why-levron.why-levron-strida .portavia-edge__rail span {
+  border-radius: 999px;
+}
+
+/* Active pin: keep Strida panels sharp (no emerald fill from base bim) */
+.refero-experience #why-levron.why-levron-strida .bim-why__pin.is-bim-pin-active .portavia-edge__aside,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__aside,
+#why-levron.why-levron-strida .bim-why__pin.is-bim-pin-active .portavia-edge__aside,
+#why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__aside {
+  background: var(--wl-paper) !important;
+  color: var(--wl-ink) !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .bim-why__pin.is-bim-pin-active .portavia-edge__card,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__card,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .bim-work-card,
+#why-levron.why-levron-strida .bim-why__pin.is-bim-pin-active .portavia-edge__card,
+#why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__card,
+#why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .bim-work-card {
+  background: linear-gradient(160deg, var(--wl-emerald-mid) 0%, var(--wl-emerald) 58%, #061611 100%) !important;
+  color: #f7f4ee !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__card.is-active,
+#why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__card.is-active {
+  border-color: rgba(212, 176, 106, 0.45) !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__card-title,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .bim-work-card h3,
+#why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__card-title,
+#why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .bim-work-card h3 {
+  color: #f7f4ee !important;
+}
+
+.refero-experience #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__card-body,
+.refero-experience #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .bim-work-card p,
+#why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__card-body,
+#why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .bim-work-card p {
+  color: rgba(247, 244, 238, 0.86) !important;
+}
+
+/* Pin-active: Strida sidebar keeps title top / nav bottom (not vertically centered as a blob) */
+@media (min-width: 901px) {
+  #why-levron.why-levron-strida .bim-why__pin.is-bim-pin-active .bim-why__aside,
+  #why-levron.why-levron-strida .portavia-edge__pin.is-bim-pin-active .portavia-edge__aside {
+    justify-content: flex-start !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .refero-experience #why-levron.why-levron-strida .bim-why__shell,
+  #why-levron.why-levron-strida .bim-why__shell {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .refero-experience #why-levron.why-levron-strida .portavia-edge__aside,
+  #why-levron.why-levron-strida .portavia-edge__aside {
+    min-height: 0;
+    border-right: 1px solid var(--wl-hairline) !important;
+    clip-path: none !important;
+  }
+
+  #why-levron.why-levron-strida .portavia-edge__nav {
+    margin-top: 1.25rem;
+  }
+
+  #why-levron.why-levron-strida .wl-stage-glow {
+    width: 75%;
+    height: 14rem;
+    top: auto;
+    bottom: 6%;
+    right: 12%;
+  }
+
+  #why-levron.why-levron-strida .wl-strida-float {
+    display: none;
+  }
+
+  #why-levron.why-levron-strida .portavia-edge__card {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 2.25rem) 0,
+      calc(100% - 2.25rem) 1rem,
+      100% 1rem,
+      100% 100%,
+      0 100%
+    ) !important;
+  }
+
+  #why-levron.why-levron-strida .wl-strida-panel__cut {
+    width: 2.25rem;
+    height: 1rem;
+  }
+
+  .refero-experience #why-levron.why-levron-strida .bim-head .bim-title,
+  #why-levron.why-levron-strida .bim-title {
+    font-size: clamp(1.9rem, 7.5vw, 2.6rem) !important;
+  }
+
+  .refero-experience #why-levron.why-levron-strida .portavia-edge--cohesion .portavia-edge__stack,
+  #why-levron.why-levron-strida .portavia-edge--cohesion .portavia-edge__stack {
+    height: min(26rem, 70svh) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #why-levron.why-levron-strida .portavia-edge__hint-dot {
+    animation: none !important;
+  }
+}

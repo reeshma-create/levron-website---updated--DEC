@@ -1,0 +1,407 @@
+/* Shinta template effects — LEVRON emerald / cream / gold (presentation only) */
+
+.shinta-experience {
+  --shinta-cream: #f7f1e4;
+  --shinta-cream-soft: #faf7f0;
+  --shinta-emerald: #0a1f16;
+  --shinta-emerald-mid: #123028;
+  --shinta-green: #3d9b6a;
+  --shinta-gold: #d4b06a;
+  --shinta-gold-deep: #b8923f;
+  position: relative;
+}
+
+.shinta-hero.cohesion-hero {
+  position: relative;
+  overflow: clip;
+}
+
+body.is-shinta-zone {
+  cursor: none;
+}
+
+body.is-shinta-zone a,
+body.is-shinta-zone button,
+body.is-shinta-zone [role='button'] {
+  cursor: none;
+}
+
+/* Appear / text effects */
+.shinta-appear {
+  will-change: transform, opacity, filter;
+}
+
+@keyframes shinta-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--shinta-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(var(--shinta-rot, 0deg));
+  }
+}
+
+@keyframes shinta-draw {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Floating service chips (hero) */
+.shinta-float-chip {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.85rem;
+  background: var(--shinta-emerald);
+  color: var(--shinta-cream) !important;
+  border: 1px solid rgba(212, 176, 106, 0.35);
+  box-shadow: 0 14px 32px rgba(3, 22, 16, 0.22);
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: shinta-float 5.5s ease-in-out infinite;
+}
+
+.shinta-float-chip span {
+  color: var(--shinta-gold) !important;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+.shinta-float-chip--1 {
+  left: 5%;
+  bottom: 30%;
+  --shinta-rot: -4deg;
+  animation-delay: 0s;
+}
+
+.shinta-float-chip--2 {
+  right: 6%;
+  bottom: 34%;
+  --shinta-rot: 5deg;
+  animation-delay: -1.2s;
+}
+
+.shinta-float-chip--3 {
+  left: 9%;
+  bottom: 14%;
+  --shinta-rot: 3deg;
+  animation-delay: -2.4s;
+}
+
+/* Decorative curve path */
+.shinta-curve {
+  position: absolute;
+  inset: 8% 4% 12%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.shinta-curve svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shinta-curve path {
+  fill: none;
+  stroke: url(#shintaGoldGreen);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: shinta-draw 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Curved text-on-path ribbon — the Shinta signature move */
+.shinta-ribbon__tube {
+  fill: none;
+  stroke: rgba(212, 176, 106, 0.16);
+  stroke-width: 34;
+  stroke-linecap: round;
+}
+
+.shinta-ribbon__text {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Extra specificity needed to beat a global "svg * { fill: none !important }" reset elsewhere. */
+.shinta-ribbon__text.shinta-ribbon__text.shinta-ribbon__text.shinta-ribbon__text.shinta-ribbon__text {
+  fill: rgba(247, 241, 228, 0.92) !important;
+}
+
+/* Top-right highlight / notification card */
+.shinta-highlight-card {
+  position: absolute;
+  z-index: 4;
+  top: 7%;
+  right: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+  border-radius: 1rem;
+  background: var(--shinta-cream-soft);
+  box-shadow: 0 22px 48px rgba(3, 22, 16, 0.35);
+  animation: shinta-float 6.5s ease-in-out infinite;
+  animation-delay: -0.6s;
+}
+
+.shinta-highlight-card__badge {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: none;
+  border-radius: 0.65rem;
+  background: linear-gradient(155deg, #1a5c3a 0%, #0a1f16 100%);
+  color: var(--shinta-gold);
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.shinta-highlight-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.shinta-highlight-card__eyebrow {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--shinta-gold-deep);
+  text-transform: uppercase;
+}
+
+.shinta-highlight-card__body strong {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--shinta-emerald);
+  white-space: nowrap;
+}
+
+.shinta-highlight-card__arrow {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--shinta-emerald);
+  color: var(--shinta-cream);
+  font-size: 0.75rem;
+}
+
+/* Paired pill CTA + circular arrow button (Shinta "Book a call" pattern) */
+.shinta-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.shinta-arrow-btn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  border: 1px solid rgba(212, 176, 106, 0.45);
+  border-radius: 50%;
+  background: var(--shinta-gold);
+  color: var(--shinta-emerald);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.shinta-arrow-btn:hover {
+  transform: rotate(20deg) scale(1.05);
+  box-shadow: 0 16px 32px rgba(212, 176, 106, 0.3);
+}
+
+/* Why LEVRON pin — larger type + softer stack */
+.shinta-experience .portavia-edge--cohesion .portavia-edge__card-title {
+  font-size: clamp(1.85rem, 3.8vw, 3rem);
+}
+
+.shinta-experience .portavia-edge--cohesion .portavia-edge__ghost {
+  color: rgba(212, 176, 106, 0.2);
+  font-size: clamp(5rem, 14vw, 8.5rem);
+}
+
+.shinta-experience .portavia-edge__aside {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(61, 155, 106, 0.28), transparent 55%),
+    linear-gradient(155deg, #1a5c3a 0%, #0a1f16 100%);
+}
+
+.shinta-experience .portavia-edge__card {
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(212, 176, 106, 0.16), transparent 50%),
+    linear-gradient(155deg, #1a5c3a 0%, #0a1f16 100%);
+}
+
+/* Platform capability cards — light cream/gold-beige */
+.shinta-experience .experience-platform-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.shinta-experience .experience-platform-card:hover {
+  border-color: rgba(201, 168, 76, 0.62);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 20px 44px rgba(4, 22, 16, 0.2);
+}
+
+.shinta-experience .experience-platform-card__shinta-index {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.85rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(201, 168, 76, 0.32);
+  pointer-events: none;
+}
+
+/* Products — case stages */
+.shinta-experience .bim-product-showcase__row {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.shinta-experience .bim-product-showcase__row:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 176, 106, 0.55);
+  box-shadow:
+    0 32px 70px rgba(10, 31, 22, 0.22),
+    0 0 0 1px rgba(61, 155, 106, 0.18) inset;
+}
+
+.shinta-experience .bim-product-showcase__index {
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  color: rgba(212, 176, 106, 0.22);
+}
+
+.shinta-experience .bim-product-showcase__name {
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+/* Calculator CTA stage */
+.shinta-experience .returns-explorer--lux.shinta-calc {
+  background:
+    radial-gradient(ellipse 55% 45% at 85% 15%, rgba(61, 155, 106, 0.18), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 8% 85%, rgba(212, 176, 106, 0.12), transparent 50%),
+    linear-gradient(180deg, #031610 0%, #0a1f16 48%, #04140e 100%);
+}
+
+.shinta-experience .returns-explorer--lux.shinta-calc h2 {
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif;
+  font-size: clamp(2.15rem, 5vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.shinta-experience .returns-explorer--lux.shinta-calc .returns-explorer__panel--lux {
+  position: relative;
+  overflow: hidden;
+}
+
+.shinta-experience .returns-explorer--lux.shinta-calc .returns-explorer__panel--lux::before {
+  content: '';
+  position: absolute;
+  inset: -30% auto auto -20%;
+  width: 55%;
+  height: 55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(61, 155, 106, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  body.is-shinta-zone {
+    cursor: auto;
+  }
+
+  .shinta-float-chip {
+    display: none;
+  }
+
+  .shinta-curve {
+    opacity: 0.35;
+  }
+
+  .shinta-ribbon__text {
+    font-size: 0.78rem;
+  }
+
+  .shinta-highlight-card {
+    top: 4%;
+    right: 4%;
+    padding: 0.5rem 0.7rem 0.5rem 0.5rem;
+  }
+
+  .shinta-highlight-card__body strong {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .shinta-highlight-card__eyebrow {
+    display: none;
+  }
+
+  .shinta-ribbon__text {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shinta-float-chip,
+  .shinta-curve path,
+  .shinta-highlight-card {
+    animation: none;
+  }
+
+  .shinta-curve path {
+    stroke-dashoffset: 0;
+  }
+}

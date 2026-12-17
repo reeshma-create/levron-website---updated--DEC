@@ -1,0 +1,1179 @@
+/**
+ * Refero Styles — Modern Business Intelligence / “Sunlit greenhouse editorial”
+ * https://styles.refero.design/style/7479c233-6fee-468b-af95-9169d01a293e
+ *
+ * Applies exact tokens + card anatomy to Growth → Why LEVRON only.
+ * Does not restyle Platform / outlook globe.
+ */
+
+.refero-experience {
+  /* LEVRON brand tokens — emerald · gold · cream · white (no lime / neon) */
+  --color-pale-sage: #f7f1e4;
+  --color-paper-white: #fcfcfc;
+  --color-ink-black: #0a1f16;
+  --color-charcoal: #242423;
+  --color-deep-forest: #043f2e;
+  --color-brand-gold: #d4b06a;
+  --color-brand-gold-soft: #e8d5a3;
+  --color-forest-mid: #1a5240;
+  --color-emerald-mid: #123028;
+
+  --font-grenette: 'Fraunces', 'Source Serif 4', Georgia, serif;
+  --font-graphik: Inter, Outfit, system-ui, sans-serif;
+
+  --text-caption: 12px;
+  --text-body-sm: 14px;
+  --text-body: 16px;
+  --text-subheading: 18px;
+  --text-heading-sm: 22px;
+  --text-heading: 36px;
+  --text-heading-lg: 56px;
+  --text-display: 96px;
+
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-56: 56px;
+
+  --radius-buttons: 4px;
+  --radius-inputs: 4px;
+  --radius-cards: 16px;
+  --radius-tags: 9999px;
+  --page-max-width: 1200px;
+
+  --refero-canvas: var(--color-pale-sage);
+  --refero-paper: var(--color-paper-white);
+  --refero-forest: var(--color-deep-forest);
+  --refero-ink: var(--color-ink-black);
+  --refero-gold: var(--color-brand-gold);
+  --refero-muted: rgba(36, 36, 35, 0.82);
+  --refero-line: rgba(10, 31, 22, 0.14);
+
+  position: relative;
+  background: var(--color-pale-sage);
+  color: var(--color-deep-forest);
+  font-family: var(--font-graphik);
+  font-weight: 400;
+}
+
+/* No shadows — depth from color stack only */
+.refero-experience *,
+.refero-experience *::before,
+.refero-experience *::after {
+  box-shadow: none !important;
+}
+
+/* —— Component primitives (exact Refero card designs) —— */
+
+.refero-experience .refero-card {
+  border-radius: var(--radius-cards);
+  padding: var(--spacing-24);
+  box-shadow: none !important;
+}
+
+/* Pale Sage Card — feature cards, content blocks */
+.refero-experience .refero-card--sage {
+  background: var(--color-pale-sage) !important;
+  border: none !important;
+  color: var(--color-deep-forest);
+}
+
+/* Paper White Elevated Card — lift off sage without shadow */
+.refero-experience .refero-card--paper {
+  background: var(--color-paper-white) !important;
+  border: 1px solid var(--refero-line) !important;
+  color: var(--color-deep-forest);
+}
+
+/* Forest Stat Card — dense metric / inverted feature */
+.refero-experience .refero-card--forest {
+  background: var(--color-deep-forest) !important;
+  border: none !important;
+  color: var(--color-paper-white);
+}
+
+.refero-experience .refero-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: var(--radius-buttons);
+  background: var(--color-brand-gold);
+  color: var(--color-deep-forest);
+  font-family: var(--font-graphik);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.refero-experience .refero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 12px 20px;
+  border-radius: var(--radius-buttons);
+  font-family: var(--font-graphik);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+.refero-experience .refero-btn--filled {
+  background: var(--color-brand-gold) !important;
+  color: var(--color-deep-forest) !important;
+  border: none !important;
+}
+
+.refero-experience .refero-btn--filled:hover {
+  background: var(--color-deep-forest) !important;
+  color: var(--color-pale-sage) !important;
+}
+
+.refero-experience .refero-btn--ghost {
+  background: transparent !important;
+  color: var(--color-ink-black) !important;
+  border: 1px solid var(--color-ink-black) !important;
+}
+
+.refero-experience .refero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+  align-items: center;
+}
+
+/* —— Typography —— */
+
+.refero-experience :is(
+  h1,
+  h2,
+  h3,
+  .bp-h2,
+  .patch-section-title,
+  .growth-act__site-title,
+  .growth-act__panel-title,
+  .portavia-edge__card-title,
+  .bim-title,
+  .cohesion-hero__subtitle--why
+) {
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--color-deep-forest);
+}
+
+.refero-experience :is(
+  .bp-eyebrow,
+  .growth-act__site-tag,
+  .growth-act__panel-kicker,
+  .bim-tag,
+  .portavia-edge__nav-index,
+  .bim-card__index,
+  .bim-work-card__tag,
+  .refero-pill-card__eyebrow
+) {
+  font-family: var(--font-graphik) !important;
+  font-weight: 500;
+  font-size: clamp(12px, 1.1vw, 14px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-deep-forest);
+}
+
+.refero-experience :is(p, li, .cine-chapter__line, .bim-lead) {
+  font-family: var(--font-graphik);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: 1.3;
+  color: var(--color-charcoal);
+}
+
+/* Beat FoF white-type overrides inside Refero zone */
+.site-shell.blueprint.fof-template .refero-experience :is(h1, h2, h3, h4, .bp-h2, .patch-section-title, .h-word, .h-letter),
+.site-shell.blueprint.fof-template .refero-experience .thesis-section :is(h2, h3, .bp-h2),
+.site-shell.blueprint.fof-template .refero-experience .cohesion-hero--why-levron .cohesion-hero__subtitle--why,
+.site-shell.blueprint.fof-template .refero-experience .cohesion-hero--why-levron .cohesion-hero__rotate-word {
+  color: var(--color-deep-forest) !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .refero-experience :is(.cine-chapter__line, .bim-lead, .thesis-pillars__card p) {
+  color: var(--color-charcoal) !important;
+  text-shadow: none !important;
+}
+
+/* —— Growth —— */
+
+.refero-experience .india-cine--acts,
+.refero-experience .india-cine--film,
+.refero-experience .growth-film,
+.site-shell.blueprint.fof-template .refero-experience .india-cine--acts {
+  background: var(--color-pale-sage) !important;
+  color: var(--color-deep-forest);
+  border-top: 1px solid var(--refero-line);
+  padding-block: clamp(var(--spacing-56), 7vh, 5rem);
+}
+
+/* Growth film nav target — one full viewport under the header (no band padding) */
+.refero-experience #growth.india-cine--film,
+.refero-experience #growth.india-cine--film .growth-film,
+.site-shell.blueprint.fof-template .refero-experience #growth.india-cine--film,
+.site-shell.blueprint.fof-template .refero-experience #growth.india-cine--film .growth-film {
+  padding-block: 0;
+  min-height: calc(100svh - var(--header-offset, 72px));
+  box-sizing: border-box;
+}
+
+.refero-experience .growth-film__head {
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+
+.refero-experience .growth-act__site-title,
+.site-shell.blueprint.fof-template .refero-experience .growth-act__site-title {
+  color: var(--color-deep-forest) !important;
+  font-size: clamp(var(--text-heading), 5.5vw, var(--text-heading-lg));
+  letter-spacing: -0.031em;
+  line-height: 1.02;
+}
+
+.refero-experience .growth-act__site-tag,
+.site-shell.blueprint.fof-template .refero-experience .growth-act__site-tag {
+  color: var(--color-deep-forest) !important;
+}
+
+.refero-experience .growth-film__intro,
+.site-shell.blueprint.fof-template .refero-experience .growth-film__intro {
+  color: var(--color-charcoal) !important;
+  font-size: var(--text-body-sm);
+}
+
+.refero-experience .growth-act__viewport,
+.refero-experience .growth-film__viewport {
+  border-radius: var(--radius-cards);
+  overflow: hidden;
+  background: var(--color-deep-forest);
+  border: 1px solid var(--refero-line);
+}
+
+/* Keep left photo-slide copy light on imagery (do not force forest text) */
+.refero-experience .growth-act__panel-copy .growth-act__panel-kicker,
+.refero-experience .growth-act__panel-copy .growth-act__panel-title,
+.refero-experience .growth-act__panel-copy .growth-act__panel-statement,
+.site-shell.blueprint.fof-template .refero-experience .growth-act__panel-copy :is(
+  .growth-act__panel-kicker,
+  .growth-act__panel-title,
+  .growth-act__panel-statement
+) {
+  color: var(--color-paper-white) !important;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
+/*
+ * Right-side research card = Forest Stat Card on the film.
+ * Must stay dark with light type — paper-white bg made cream text invisible.
+ */
+.refero-experience .growth-act__panel-research {
+  border-radius: var(--radius-cards) !important;
+  background: var(--color-deep-forest) !important;
+  border: 1px solid rgba(212, 176, 106, 0.4) !important;
+  color: var(--color-paper-white) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  z-index: 5;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.refero-experience .growth-act__panel-research :is(p, span, strong, li, em),
+.site-shell.blueprint.fof-template .refero-experience .growth-act__panel-research :is(p, span, strong, li, em) {
+  color: rgba(252, 252, 252, 0.94) !important;
+  text-shadow: none !important;
+}
+
+.refero-experience .growth-act__panel-research-eyebrow,
+.site-shell.blueprint.fof-template .refero-experience .growth-act__panel-research-eyebrow {
+  color: var(--color-brand-gold) !important;
+}
+
+.refero-experience .growth-act__panel-research-num,
+.site-shell.blueprint.fof-template .refero-experience .growth-act__panel-research-num {
+  color: var(--color-paper-white) !important;
+  font-family: var(--font-graphik) !important;
+  font-weight: 400 !important;
+}
+
+.refero-experience .growth-act__panel-research-label,
+.site-shell.blueprint.fof-template .refero-experience .growth-act__panel-research-label {
+  color: rgba(252, 252, 252, 0.86) !important;
+}
+
+.refero-experience .growth-act__panel-chart-bar.is-now,
+.refero-experience .growth-act__panel-research-list li::before {
+  background: var(--color-brand-gold) !important;
+}
+
+.refero-experience .growth-film__progress-fill,
+.refero-experience .growth-film__tick.is-active,
+.refero-experience .growth-film__tick.is-done {
+  background: var(--color-forest-mid);
+}
+
+.refero-experience .growth-film__btn--play:not(:disabled),
+.refero-experience .growth-film__btn--play.is-playing {
+  border-radius: var(--radius-buttons) !important;
+  background: var(--color-brand-gold) !important;
+  color: var(--color-deep-forest) !important;
+  border: none !important;
+  font-weight: 500 !important;
+}
+
+.refero-experience .growth-film__btn:not(.growth-film__btn--play) {
+  border-radius: var(--radius-buttons) !important;
+  background: transparent !important;
+  color: var(--color-ink-black) !important;
+  border: 1px solid var(--color-ink-black) !important;
+  font-weight: 500 !important;
+}
+
+/* —— Why India / Why Real Estate — content only (no picture cards / buildings) —— */
+
+.refero-experience .re-content {
+  background: transparent !important;
+  color: var(--color-deep-forest) !important;
+  border-top: 1px solid var(--refero-line);
+  padding-block: clamp(var(--spacing-56), 10vh, var(--spacing-88, 88px));
+}
+
+.refero-experience .re-content__shell {
+  width: min(72rem, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+/* Mode forest frames — deep forest shells, gold chips, flat elevation */
+.refero-experience .refero-frame-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-20);
+  margin: var(--spacing-32) 0;
+}
+
+.refero-experience .refero-frame-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.refero-experience .refero-frame {
+  border-radius: var(--radius-cards);
+  background: var(--color-deep-forest) !important;
+  border: none !important;
+  padding: var(--spacing-12);
+  box-shadow: none !important;
+  color: var(--color-paper-white);
+}
+
+.refero-experience .refero-frame--wide {
+  margin-top: var(--spacing-20);
+}
+
+.refero-experience .refero-frame--paper {
+  background: var(--color-paper-white) !important;
+  border: 1px solid var(--refero-line) !important;
+  color: var(--color-deep-forest);
+}
+
+.refero-experience .refero-frame__inner {
+  border-radius: calc(var(--radius-cards) - 4px);
+  background: rgba(252, 252, 252, 0.06);
+  border: 1px solid rgba(212, 176, 106, 0.42);
+  padding: var(--spacing-24);
+  min-height: 100%;
+  box-shadow: none !important;
+}
+
+.refero-experience .refero-frame--paper .refero-frame__inner {
+  background: var(--color-pale-sage);
+  border-color: rgba(4, 63, 46, 0.18);
+}
+
+.refero-experience .refero-frame .refero-badge {
+  margin-bottom: var(--spacing-12);
+}
+
+.refero-experience .refero-frame__title,
+.site-shell.blueprint.fof-template .refero-experience .refero-frame__title {
+  margin: 0 0 var(--spacing-8);
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: clamp(22px, 2.4vw, 28px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-paper-white) !important;
+}
+
+.refero-experience .refero-frame__title--dark,
+.site-shell.blueprint.fof-template .refero-experience .refero-frame__title--dark {
+  color: var(--color-deep-forest) !important;
+}
+
+.refero-experience .refero-frame__lead,
+.refero-experience .refero-frame__list-label,
+.site-shell.blueprint.fof-template .refero-experience .refero-frame__lead {
+  margin: 0 0 var(--spacing-8);
+  font-family: var(--font-graphik);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-brand-gold) !important;
+}
+
+.refero-experience .refero-frame__body,
+.refero-experience .refero-frame__list,
+.refero-experience .refero-frame__note,
+.refero-experience .refero-frame__table-row,
+.site-shell.blueprint.fof-template .refero-experience .refero-frame__body,
+.site-shell.blueprint.fof-template .refero-experience .refero-frame__list {
+  margin: 0;
+  font-family: var(--font-graphik);
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: rgba(252, 252, 252, 0.92) !important;
+}
+
+.refero-experience .refero-frame__body--dark,
+.refero-experience .refero-frame--paper .refero-frame__body,
+.refero-experience .refero-frame--paper .refero-frame__note,
+.refero-experience .refero-frame--paper .refero-frame__table-row,
+.site-shell.blueprint.fof-template .refero-experience .refero-frame__body--dark {
+  color: var(--color-charcoal) !important;
+}
+
+.refero-experience .refero-frame__list {
+  margin: var(--spacing-12) 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.refero-experience .refero-frame__list-label {
+  margin-top: var(--spacing-16);
+  font-size: var(--text-caption);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.refero-experience .refero-frame__note {
+  margin: var(--spacing-12) 0 var(--spacing-16);
+  font-size: var(--text-body-sm);
+}
+
+.refero-experience .refero-frame__table {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(4, 63, 46, 0.14);
+}
+
+.refero-experience .refero-frame__table-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 0.9fr;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) 0;
+  border-bottom: 1px solid rgba(4, 63, 46, 0.1);
+  font-size: var(--text-body-sm);
+}
+
+.refero-experience .refero-frame__table-row--head {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-deep-forest) !important;
+}
+
+@media (max-width: 900px) {
+  .refero-experience .refero-frame-grid,
+  .refero-experience .refero-frame-grid--two {
+    grid-template-columns: 1fr;
+  }
+
+  .refero-experience .refero-frame__table-row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-4);
+  }
+}
+
+.refero-experience .re-content__tag {
+  color: var(--color-deep-forest) !important;
+  background: transparent;
+  border: 1px solid var(--color-ink-black);
+  border-radius: var(--radius-buttons);
+  padding: 4px 10px;
+  font-family: var(--font-graphik) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em;
+}
+
+.refero-experience .re-content__title,
+.site-shell.blueprint.fof-template .refero-experience .re-content__title {
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: clamp(36px, 6vw, var(--text-heading-lg)) !important;
+  letter-spacing: -0.031em !important;
+  line-height: 1.05 !important;
+  color: var(--color-deep-forest) !important;
+  max-width: 18ch;
+}
+
+.refero-experience .re-content__title--long {
+  max-width: 22ch;
+}
+
+.refero-experience .re-content__lead,
+.site-shell.blueprint.fof-template .refero-experience .re-content__lead {
+  font-family: var(--font-graphik) !important;
+  font-size: var(--text-body) !important;
+  line-height: 1.45 !important;
+  color: var(--color-charcoal) !important;
+}
+
+.refero-experience .re-content__block-title,
+.site-shell.blueprint.fof-template .refero-experience .re-content__block-title {
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  color: var(--color-deep-forest) !important;
+}
+
+.refero-experience .re-content__block-lead,
+.refero-experience .re-content__list-label,
+.site-shell.blueprint.fof-template .refero-experience .re-content__block-lead {
+  color: var(--color-deep-forest) !important;
+}
+
+.refero-experience .re-content__block-body,
+.refero-experience .re-content__list,
+.refero-experience .re-content__note,
+.refero-experience .re-content__table-row,
+.site-shell.blueprint.fof-template .refero-experience .re-content__block-body,
+.site-shell.blueprint.fof-template .refero-experience .re-content__list {
+  color: var(--color-charcoal) !important;
+}
+
+.refero-experience .re-content__cta-row {
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-24);
+}
+
+/* Why Real Estate moving letters — same running effect as Why LEVRON */
+.refero-experience #why-real-estate .why-re-marquee-wrap,
+.refero-experience .re-content--real-estate .why-re-marquee-wrap,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(5.5rem, 14vw, 9rem);
+  max-height: clamp(5.5rem, 14vw, 9rem);
+  margin: 0 0 clamp(1rem, 2.5vh, 1.75rem);
+  border-bottom: 1px solid var(--refero-line);
+  pointer-events: none;
+}
+
+.refero-experience #why-real-estate .why-re-marquee-wrap .cohesion-marquee,
+.refero-experience .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.refero-experience #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+.refero-experience .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row span {
+  display: flex !important;
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: clamp(3.75rem, 12vw, 8.25rem) !important;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: rgba(4, 63, 46, 0.42) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  visibility: visible !important;
+}
+
+@media (max-width: 768px) {
+  .refero-experience #why-real-estate .why-re-marquee-wrap,
+  .refero-experience .re-content--real-estate .why-re-marquee-wrap,
+  .site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap {
+    height: clamp(3rem, 10.5vw, 4rem) !important;
+    max-height: clamp(3rem, 10.5vw, 4rem) !important;
+    margin-bottom: 0.55rem !important;
+  }
+
+  .refero-experience #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+  .refero-experience .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+  .site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+  .site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row span {
+    font-size: clamp(1.7rem, 8.8vw, 2.35rem) !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1 !important;
+  }
+}
+
+.refero-experience #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row--a,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row--a {
+  animation: cohesion-marquee-left 26s linear infinite !important;
+}
+
+.refero-experience #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row--b,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row--b {
+  display: none !important;
+}
+
+.refero-experience #why-real-estate .why-re-marquee-wrap .cohesion-marquee--static,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee--static {
+  font-family: var(--font-grenette) !important;
+  font-size: clamp(2.5rem, 8vw, 5rem) !important;
+  color: rgba(4, 63, 46, 0.42) !important;
+  opacity: 1 !important;
+}
+
+/* Plumform-style card motion — Why Real Estate only */
+.refero-experience #why-real-estate.why-re-plum .re-content__shell,
+.refero-experience #why-real-estate.why-re-plum .why-re-plum__pair {
+  overflow: visible;
+}
+
+.refero-experience #why-real-estate.why-re-plum .why-re-plum__pair {
+  perspective: 1200px;
+}
+
+.refero-experience #why-real-estate.why-re-plum .why-re-plum__card {
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: box-shadow 0.35s ease;
+}
+
+.refero-experience #why-real-estate.why-re-plum .why-re-plum__card:hover {
+  box-shadow:
+    0 18px 40px rgba(4, 63, 46, 0.18),
+    0 4px 14px rgba(4, 63, 46, 0.1);
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refero-experience #why-real-estate.why-re-plum .why-re-plum__card {
+    will-change: auto;
+    transition: none;
+  }
+}
+
+/* Why LEVRON moving letters — single row only, no clipped duplicate */
+.refero-experience .why-levron-marquee-wrap,
+.refero-experience .refero-why .why-levron-marquee-wrap {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  height: clamp(5.5rem, 14vw, 9rem);
+  max-height: clamp(5.5rem, 14vw, 9rem);
+  margin: 0;
+  padding-block: 0;
+  pointer-events: none;
+  border-top: 1px solid var(--refero-line);
+}
+
+.refero-experience .why-levron-marquee-wrap .cohesion-marquee,
+.refero-experience .refero-why .why-levron-marquee-wrap .cohesion-marquee {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.refero-experience .why-levron-marquee-wrap .cohesion-marquee__row,
+.refero-experience .refero-why .why-levron-marquee-wrap .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .refero-experience .why-levron-marquee-wrap .cohesion-marquee__row {
+  display: flex !important;
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: clamp(4rem, 12vw, 8.5rem) !important;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(4, 63, 46, 0.38) !important;
+  opacity: 1 !important;
+}
+
+.refero-experience .why-levron-marquee-wrap .cohesion-marquee__row--b,
+.site-shell.blueprint.fof-template .refero-experience .why-levron-marquee-wrap .cohesion-marquee__row--b {
+  display: none !important;
+}
+
+.refero-experience .why-levron-marquee-wrap .cohesion-marquee--static,
+.site-shell.blueprint.fof-template .refero-experience .why-levron-marquee-wrap .cohesion-marquee--static {
+  font-family: var(--font-grenette) !important;
+  font-size: clamp(2.5rem, 8vw, 5rem) !important;
+  color: rgba(4, 63, 46, 0.38) !important;
+  opacity: 1 !important;
+}
+
+/* Safety: never show faded villa / building after Growth inside Refero */
+.refero-experience .re-homy,
+.refero-experience .re-homy__frame,
+.refero-experience .re-homy__hero,
+.refero-experience .re-homy__smoke-field,
+.refero-experience .re-prypco-page,
+.refero-experience .re-env-section,
+.refero-experience .prypco-buildings,
+.refero-experience .re-env-building {
+  display: none !important;
+}
+
+/* —— Why Assets —— */
+
+.refero-experience .thesis-section {
+  background: var(--color-pale-sage);
+  padding-block: clamp(var(--spacing-56), 7vh, 5rem);
+  border-top: 1px solid var(--refero-line);
+  color: var(--color-deep-forest);
+}
+
+.refero-experience .thesis-section .bp-inner {
+  max-width: var(--page-max-width);
+}
+
+.refero-experience .thesis-section .bp-h2,
+.refero-experience .thesis-section .patch-section-title {
+  font-size: clamp(var(--text-heading), 5.5vw, var(--text-heading-lg));
+  letter-spacing: -0.031em;
+  color: var(--color-deep-forest);
+}
+
+.refero-experience .thesis-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  margin-top: var(--spacing-32);
+  max-width: 40rem;
+  border-top: 1px solid var(--refero-line);
+  padding-top: var(--spacing-24);
+}
+
+.refero-experience .thesis-content__item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--spacing-12) var(--spacing-16);
+  align-items: start;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.refero-experience .thesis-content__index {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-deep-forest);
+  padding-top: 0.35rem;
+}
+
+.refero-experience .thesis-content__copy h3 {
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: var(--text-heading-sm);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-deep-forest) !important;
+  margin: 0 0 var(--spacing-8);
+}
+
+.refero-experience .thesis-content__copy p {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.35;
+  color: var(--color-charcoal) !important;
+}
+
+/* —— Why LEVRON hero —— */
+
+.refero-experience .cohesion-hero--why-levron.refero-hero {
+  background: var(--color-pale-sage) !important;
+  color: var(--color-deep-forest) !important;
+  min-height: min(88svh, 820px);
+  border-top: 1px solid var(--refero-line);
+  overflow: clip;
+}
+
+/* Keep floating shapes + motion; only hide unused Shinta curve chrome */
+.refero-experience .shinta-curve {
+  display: none !important;
+}
+
+.refero-experience .cohesion-shapes {
+  display: block;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Moving WHY · LEVRON letter marquee — must stay visible on sage */
+.refero-experience .cohesion-hero--why-levron .cohesion-marquee,
+.refero-experience .refero-hero .cohesion-marquee {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 0;
+}
+
+.refero-experience .cohesion-hero--why-levron .cohesion-marquee__row,
+.refero-experience .refero-hero .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .refero-experience .cohesion-hero--why-levron .cohesion-marquee__row {
+  display: flex !important;
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: clamp(4.5rem, 14vw, 10rem) !important;
+  letter-spacing: -0.04em;
+  color: rgba(4, 63, 46, 0.34) !important;
+  opacity: 1 !important;
+}
+
+.refero-experience .cohesion-hero--why-levron .cohesion-marquee__row--b {
+  color: rgba(4, 63, 46, 0.22) !important;
+}
+
+.refero-experience .cohesion-hero--why-levron .cohesion-marquee--static,
+.site-shell.blueprint.fof-template .refero-experience .cohesion-hero--why-levron .cohesion-marquee--static {
+  color: rgba(4, 63, 46, 0.32) !important;
+  opacity: 1 !important;
+}
+
+.refero-experience .cohesion-hero--why-levron .cohesion-hero__subtitle--why,
+.site-shell.blueprint.fof-template .refero-experience .cohesion-hero--why-levron .cohesion-hero__subtitle--why {
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: clamp(36px, 6vw, 72px) !important;
+  letter-spacing: -0.031em;
+  line-height: 0.95;
+  max-width: 12ch;
+  color: var(--color-deep-forest) !important;
+}
+
+.refero-experience .refero-forest-stat.cohesion-hero__proof--why {
+  background: var(--color-deep-forest) !important;
+  border: none !important;
+  border-radius: var(--radius-cards);
+  padding: var(--spacing-24);
+  max-width: 28rem;
+  backdrop-filter: none;
+}
+
+.refero-experience .refero-forest-stat.cohesion-hero__proof--why p,
+.site-shell.blueprint.fof-template .refero-experience .refero-forest-stat.cohesion-hero__proof--why p {
+  color: rgba(252, 252, 252, 0.94) !important;
+  font-size: var(--text-body-sm);
+}
+
+.refero-experience .cohesion-hero--why-levron .cohesion-hero__avatar {
+  background: var(--color-brand-gold);
+  border: none;
+  color: var(--color-deep-forest);
+}
+
+.refero-experience .refero-pill-card {
+  position: absolute;
+  z-index: 4;
+  top: 8%;
+  right: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-cards);
+  background: var(--color-paper-white);
+  border: 1px solid var(--refero-line);
+}
+
+.refero-experience .refero-pill-card__badge {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-buttons);
+  background: var(--color-deep-forest);
+  color: var(--color-brand-gold);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.refero-experience .refero-pill-card__eyebrow {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.refero-experience .refero-pill-card__body strong {
+  font-family: var(--font-grenette);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--color-deep-forest);
+}
+
+@keyframes refero-float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.refero-experience .refero-float-chip {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 8px 12px;
+  border-radius: var(--radius-buttons);
+  background: var(--color-deep-forest);
+  color: var(--color-paper-white);
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+  animation: refero-float-y 5.5s ease-in-out infinite;
+}
+
+.refero-experience .refero-float-chip span {
+  color: var(--color-brand-gold);
+}
+
+.refero-experience .refero-float-chip--1 {
+  left: 6%;
+  bottom: 28%;
+  animation-delay: 0s;
+}
+
+.refero-experience .refero-float-chip--2 {
+  right: 8%;
+  bottom: 36%;
+  animation-delay: -1.4s;
+}
+
+.refero-experience .refero-float-chip--3 {
+  left: 10%;
+  bottom: 14%;
+  animation-delay: -2.6s;
+}
+
+/* —— Why LEVRON sticky approach (through [04] + Scroll to explore) —— */
+
+.refero-experience .bim-why,
+.refero-experience .refero-why {
+  --bim-cream: var(--color-pale-sage);
+  --bim-cream-soft: var(--color-paper-white);
+  --bim-gold: #b8923f;
+  --bim-gold-light: var(--color-brand-gold);
+  --bim-emerald: var(--color-deep-forest);
+  --bim-emerald-mid: var(--color-emerald-mid);
+  --bim-emerald-bright: var(--color-forest-mid);
+  --bim-white: var(--color-paper-white);
+  --bim-radius: var(--radius-cards);
+  background: var(--color-pale-sage) !important;
+  border-top: 1px solid var(--refero-line);
+  color: var(--color-deep-forest);
+}
+
+.refero-experience .bim-why__values {
+  background: var(--color-pale-sage) !important;
+  padding-block: clamp(var(--spacing-56), 7vh, 5rem);
+  isolation: isolate;
+}
+
+.refero-experience .bim-why__pin,
+.refero-experience .bim-why__sticky,
+.refero-experience .bim-why__pin.is-bim-pin-active .bim-why__sticky {
+  background: var(--color-pale-sage) !important;
+}
+
+.refero-experience .bim-why__shell,
+.refero-experience .portavia-edge__shell {
+  max-width: var(--page-max-width);
+}
+
+.refero-experience .portavia-edge__aside.refero-card--paper {
+  border-radius: var(--radius-cards);
+  padding: var(--spacing-24);
+}
+
+.refero-experience .bim-head {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 0 var(--spacing-16) !important;
+}
+
+.refero-experience .bim-head .bim-title,
+.refero-experience .portavia-edge__aside .bim-title {
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -0.72px;
+  color: var(--color-deep-forest) !important;
+}
+
+.refero-experience .bim-head .bim-tag,
+.refero-experience .portavia-edge__nav-index,
+.site-shell.blueprint.fof-template .refero-experience .bim-why__values :is(.bim-tag, .portavia-edge__nav-index, .bim-card__index) {
+  color: var(--color-deep-forest) !important;
+}
+
+.refero-experience .bim-head .bim-lead,
+.refero-experience .bim-scroll-hint,
+.site-shell.blueprint.fof-template .refero-experience .bim-why__values :is(.bim-lead, .bim-scroll-hint) {
+  color: var(--color-charcoal) !important;
+}
+
+.refero-experience .portavia-edge__nav-title,
+.site-shell.blueprint.fof-template .refero-experience .portavia-edge__nav-title {
+  color: var(--color-deep-forest) !important;
+  font-family: var(--font-graphik);
+  font-weight: 500;
+}
+
+.refero-experience .bim-progress__bar {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.refero-experience .bim-progress__bar i,
+.refero-experience .portavia-edge__nav-bar i,
+.refero-experience .portavia-edge__rail span {
+  background: var(--color-brand-gold);
+}
+
+.refero-experience .portavia-edge__hint {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.refero-experience .portavia-edge__hint-dot {
+  background: var(--color-brand-gold);
+}
+
+/* Keep sticky stacked-card motion (opacity / y / blur) working under Refero styles */
+.refero-experience .portavia-edge--cohesion .portavia-edge__pin.is-bim-pin-active .portavia-edge__stack,
+.refero-experience .bim-why__pin.is-bim-pin-active .portavia-edge__stack {
+  display: block !important;
+  position: relative;
+  width: 100% !important;
+  height: min(28rem, calc(100svh - var(--header-offset, 72px) - 6rem)) !important;
+}
+
+.refero-experience .portavia-edge--cohesion .portavia-edge__card,
+.refero-experience .portavia-edge--cohesion .portavia-edge__pin.is-bim-pin-active .portavia-edge__card {
+  position: absolute !important;
+  inset: 0;
+  flex: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  will-change: opacity, transform, filter;
+}
+
+/* Forest sticky value cards — exact Forest Stat Card anatomy */
+.refero-experience .portavia-edge__card.refero-card--forest {
+  padding: clamp(1.5rem, 3vw, 2.75rem) !important;
+  border-radius: var(--radius-cards);
+  background: var(--color-deep-forest) !important;
+  color: var(--color-paper-white);
+  justify-content: flex-end;
+}
+
+.refero-experience .portavia-edge__card-title,
+.site-shell.blueprint.fof-template .refero-experience .portavia-edge__card-title {
+  font-family: var(--font-grenette) !important;
+  font-weight: 400 !important;
+  font-size: var(--text-heading); /* 36px */
+  letter-spacing: -0.72px;
+  line-height: 1.1;
+  color: var(--color-paper-white) !important;
+  margin: 0 0 var(--spacing-12);
+}
+
+.refero-experience .portavia-edge__card-body,
+.site-shell.blueprint.fof-template .refero-experience .portavia-edge__card-body {
+  font-family: var(--font-graphik);
+  font-size: var(--text-body);
+  line-height: 1.3;
+  color: rgba(252, 252, 252, 0.92) !important;
+  margin: 0;
+}
+
+.refero-experience .portavia-edge__card .bim-card__index {
+  color: var(--color-brand-gold) !important;
+}
+
+.refero-experience .portavia-edge__card .bim-work-card__tag.refero-badge {
+  background: var(--color-brand-gold) !important;
+  color: var(--color-deep-forest) !important;
+}
+
+.refero-experience .portavia-edge__ghost {
+  color: rgba(212, 176, 106, 0.28);
+  font-family: var(--font-grenette);
+  font-weight: 400;
+}
+
+.refero-experience .bim-work-card__shine {
+  display: none;
+}
+
+.refero-experience .bim-work-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-12);
+}
+
+@media (max-width: 900px) {
+  .refero-experience .refero-pill-card {
+    top: 4%;
+    right: 4%;
+    transform: scale(0.92);
+    transform-origin: top right;
+  }
+
+  .refero-experience .refero-float-chip--3 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refero-experience .refero-float-chip {
+    animation: none;
+  }
+}

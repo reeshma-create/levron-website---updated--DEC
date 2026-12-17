@@ -1,0 +1,717 @@
+/*
+ * "Why LEVRON" board (PremiumWhyLevronSection.tsx). Only transform and opacity
+ * animate, which keeps it smooth. The :not(#_) pairs outrank section stylesheets.
+ */
+.lv-why {
+  --seal: 7.5rem;
+  position: relative;
+  z-index: 2;
+  background: #f6f3ea;
+  padding-bottom: 2rem;
+}
+
+.lv-why__screen {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--header-offset, 76px));
+  min-height: 37rem;
+  max-height: 62rem;
+  box-sizing: border-box;
+  padding: 0 clamp(0.6rem, 3vw, 2.5rem) 1rem;
+}
+
+.lv-why .lv-title {
+  flex: none;
+  gap: 0;
+  padding: clamp(0.5rem, 1.5vh, 1.25rem) 0 0.35rem;
+}
+
+.lv-why .lv-title__ornament {
+  display: none;
+}
+
+.lv-why .lv-title h2:not(#_):not(#__) {
+  font-size: clamp(1.8rem, 5vh, 3rem) !important;
+}
+
+.lv-why p:not(#_):not(#__),
+.lv-why h3:not(#_):not(#__) {
+  margin: 0 !important;
+  letter-spacing: normal !important;
+  text-shadow: none !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.lv-why p.lv-why__lead:not(#_):not(#__) {
+  flex: none;
+  max-width: 44rem;
+  margin: 0 auto 0.9rem !important;
+  text-align: center;
+  font: 500 clamp(0.82rem, 2vh, 1rem) / 1.5 Manrope, system-ui, sans-serif !important;
+  color: #2f4a3f !important;
+}
+
+.lv-why__board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  width: min(76rem, 100%);
+  margin: 0 auto;
+  perspective: 1400px;
+}
+
+.lv-why__card {
+  min-width: 0;
+  min-height: 0;
+  /* The corner that faces the centre wraps around the seal. */
+  --corner: calc(var(--seal) / 2 + 0.6rem);
+  transform-style: preserve-3d;
+}
+
+.lv-why__face {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(236, 208, 143, 0.55);
+  border-radius: 22px;
+  background: #06241a;
+  box-shadow: 0 22px 44px -28px rgba(6, 36, 26, 0.8);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s ease-out;
+}
+
+.lv-why__card:nth-child(1) .lv-why__face { border-bottom-right-radius: var(--corner); }
+.lv-why__card:nth-child(2) .lv-why__face { border-bottom-left-radius: var(--corner); }
+.lv-why__card:nth-child(3) .lv-why__face { border-top-right-radius: var(--corner); }
+.lv-why__card:nth-child(4) .lv-why__face { border-top-left-radius: var(--corner); }
+
+.lv-why__face > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lv-why__card:hover .lv-why__face > img {
+  transform: scale(1.07);
+}
+
+/* Shade for the text, plus a light that follows the mouse. */
+.lv-why__face::before,
+.lv-why__face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lv-why__face::before {
+  background: linear-gradient(90deg, rgba(4, 26, 18, 0.94) 30%, rgba(4, 26, 18, 0.45));
+}
+
+.lv-why__face::after {
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), rgba(236, 208, 143, 0.22), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.lv-why__card:hover .lv-why__face::after {
+  opacity: 1;
+}
+
+.lv-why__number {
+  position: absolute;
+  top: 0.3rem;
+  left: 1rem;
+  z-index: 2;
+  font: 500 clamp(2rem, 7vh, 4.5rem) / 1.1 Fraunces, Georgia, serif;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 208, 143, 0.75);
+}
+
+.lv-why__card:nth-child(even) .lv-why__number {
+  left: auto;
+  right: 1rem;
+}
+
+.lv-why__copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  max-width: 24rem;
+  padding: clamp(0.7rem, 2vw, 1.6rem);
+}
+
+/* Keep the text clear of the seal. */
+.lv-why__card:nth-child(1) .lv-why__copy,
+.lv-why__card:nth-child(3) .lv-why__copy {
+  margin-right: auto;
+  padding-right: calc(var(--seal) / 2 - 0.5rem);
+}
+
+.lv-why p.lv-why__tag:not(#_):not(#__) {
+  font: 600 clamp(0.6rem, 1.6vh, 0.7rem) / 1.4 Manrope, system-ui, sans-serif !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #ecd08f !important;
+}
+
+.lv-why h3:not(#_):not(#__) {
+  margin: 0.2rem 0 0.35rem !important;
+  font: 500 clamp(1rem, min(3.2vh, 4.6vw), 1.75rem) / 1.15 Fraunces, Georgia, serif !important;
+  color: #fdfbf4 !important;
+}
+
+.lv-why p.lv-why__body:not(#_):not(#__) {
+  font: 500 clamp(0.72rem, 1.9vh, 0.92rem) / 1.45 Manrope, system-ui, sans-serif !important;
+  color: #dfe7df !important;
+}
+
+.lv-why__seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: var(--seal);
+  height: var(--seal);
+  border-radius: 50%;
+  background: #06241a;
+  box-shadow: 0 0 0 1px #c19a52, 0 0 34px rgba(193, 154, 82, 0.45);
+  pointer-events: none;
+}
+
+.lv-why__seal::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(236, 208, 143, 0.65);
+  animation: lv-why-spin 26s linear infinite;
+}
+
+.lv-why__seal img {
+  width: 52%;
+  height: auto;
+}
+
+@keyframes lv-why-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Entrance: the cards are dealt out from behind the seal. */
+.lv-why__board.is-armed .lv-why__card {
+  opacity: 0;
+  scale: 0.55;
+  translate: var(--from-x) var(--from-y);
+  rotate: var(--from-turn);
+  transition:
+    opacity 0.7s ease,
+    scale 1s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 1s cubic-bezier(0.16, 1, 0.3, 1),
+    rotate 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lv-why__card:nth-child(1) { --from-x: 45%; --from-y: 45%; --from-turn: -10deg; }
+.lv-why__card:nth-child(2) { --from-x: -45%; --from-y: 45%; --from-turn: 10deg; transition-delay: 0.12s !important; }
+.lv-why__card:nth-child(3) { --from-x: 45%; --from-y: -45%; --from-turn: 10deg; transition-delay: 0.24s !important; }
+.lv-why__card:nth-child(4) { --from-x: -45%; --from-y: -45%; --from-turn: -10deg; transition-delay: 0.36s !important; }
+
+.lv-why__board.is-armed.is-in .lv-why__card {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+@media (max-width: 700px) {
+  .lv-why {
+    --seal: 3.6rem;
+  }
+
+  .lv-why__screen {
+    min-height: 34rem;
+  }
+
+  .lv-why__face::before {
+    background: linear-gradient(180deg, rgba(4, 26, 18, 0.35), rgba(4, 26, 18, 0.95) 48%);
+  }
+
+  .lv-why__card:nth-child(1) .lv-why__copy,
+  .lv-why__card:nth-child(3) .lv-why__copy {
+    padding-right: 0.7rem;
+  }
+
+  /* The top cards read upwards from the bottom, so lift their text past the seal. */
+  .lv-why__card:nth-child(-n + 2) .lv-why__copy {
+    padding-bottom: 1.6rem;
+  }
+
+  /* Small numbers, so they never run into a long card's text. */
+  .lv-why__number {
+    font-size: 1.6rem;
+  }
+
+  /* The bottom cards start beneath the seal, so their text sits low. */
+  .lv-why__card:nth-child(n + 3) .lv-why__number {
+    display: none;
+  }
+}
+
+/* Leadership opens as one screen: a heading and four equal portrait cards. */
+#leadership.bp-leaders-show {
+  box-sizing: border-box;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  padding: 1.25rem clamp(0.85rem, 2.5vw, 1.75rem) 1.4rem !important;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+#leadership .bp-inner {
+  flex: 1;
+  min-height: 0;
+  width: min(76rem, 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#leadership .bp-eyebrow {
+  margin-bottom: 0.15rem;
+}
+
+#leadership .bp-h2,
+#leadership .patch-section-title {
+  margin: 0 !important;
+  font-size: clamp(1.45rem, 3.2vh, 2.15rem) !important;
+  line-height: 1.05 !important;
+}
+
+#leadership .bp-eyebrow,
+#leadership .bp-h2,
+#leadership .patch-section-title,
+#leadership .cine-chapter__line,
+#leadership .bp-leader-stack {
+  flex-shrink: 0;
+}
+
+#leadership .cine-chapter__line {
+  max-width: 40rem;
+  margin: 0.3rem 0 0 !important;
+  font-size: clamp(0.75rem, 1.5vh, 0.92rem) !important;
+  line-height: 1.35 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#leadership .bp-leader-stack {
+  flex: none;
+  width: 100%;
+  min-height: 0;
+  max-width: none;
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto;
+  gap: 0.7rem;
+  align-items: stretch;
+}
+
+#leadership .bp-leader-card,
+#leadership .bp-leader-card--flip {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.7rem;
+  gap: 0.45rem;
+  text-align: left;
+  overflow: hidden;
+}
+
+#leadership .bp-leader-card--emerald {
+  background:
+    linear-gradient(165deg, rgba(61, 155, 106, 0.42), rgba(6, 36, 26, 0.94) 58%);
+  border-color: rgba(92, 184, 132, 0.72);
+}
+
+#leadership .bp-leader-card--tangerine {
+  background:
+    linear-gradient(165deg, rgba(255, 138, 61, 0.4), rgba(42, 16, 8, 0.94) 58%);
+  border-color: rgba(255, 138, 61, 0.78);
+}
+
+#leadership .bp-leader-card--flip .bp-leader-card__media,
+#leadership .bp-leader-card--flip .bp-leader-card__copy {
+  order: 0;
+  text-align: left;
+}
+
+#leadership .bp-leader-card--flip .bp-leader-card__eyebrow {
+  margin-inline-start: 0;
+}
+
+#leadership .bp-leader-card__media {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+#leadership .bp-leader-card__frame {
+  display: none;
+}
+
+#leadership .bp-leader-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 18%;
+  opacity: 1;
+}
+
+#leadership .bp-leader-card__copy {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 0.2rem;
+}
+
+#leadership .bp-leader-card__copy h3 {
+  font-size: clamp(0.92rem, 1.5vw, 1.08rem);
+}
+
+#leadership .bp-leader-card__role {
+  margin: 0.15rem 0 0.28rem;
+}
+
+#leadership .bp-leader-card__role::after,
+#leadership .bp-leader-card--flip .bp-leader-card__role::after {
+  display: none;
+}
+
+#leadership .bp-leader-card__bio {
+  display: block;
+  overflow: visible;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+/* Contact keeps its content, without a forced full-screen pad. */
+#contact.section--contact-ui {
+  min-height: 0 !important;
+  padding-block: clamp(1.15rem, 2.5vh, 1.75rem) !important;
+}
+
+.site-shell.blueprint.fof-template .contact-ui {
+  gap: clamp(1rem, 2vw, 1.45rem);
+}
+
+.site-shell.blueprint.fof-template .contact-ui__map-visual,
+.site-shell.blueprint.fof-template .contact-ui__map-iframe {
+  min-height: 0;
+  height: 200px;
+  max-height: 200px;
+}
+
+.site-shell.blueprint.fof-template .contact-ui__map-media {
+  min-height: 0;
+  height: 108px;
+}
+
+@media (max-width: 900px) {
+  #leadership.bp-leaders-show {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 1rem 0.85rem 1.25rem !important;
+  }
+
+  #leadership .bp-leader-stack {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+
+  #leadership .bp-leader-card,
+  #leadership .bp-leader-card--flip {
+    display: grid;
+    grid-template-columns: 7.25rem minmax(0, 1fr);
+    align-items: start;
+    padding: 0.65rem;
+    gap: 0.7rem;
+  }
+
+  #leadership .bp-leader-card__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  #leadership .bp-leader-card__bio {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+}
+
+/* Platform — one card in the frame. Scroll covers it with the next card. */
+@media (min-width: 769px) {
+  #platform.platform-section {
+    min-height: 0;
+    background: #020a06;
+  }
+
+  #platform .platform-cover {
+    position: relative;
+    z-index: 3;
+    height: auto !important;
+    margin-bottom: 0;
+  }
+
+  #platform .platform-cover__pin.platform-capabilities {
+    position: relative;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+    box-sizing: border-box;
+    overflow: visible;
+    background: transparent;
+    border-radius: 0;
+    z-index: 4;
+  }
+
+  #platform .platform-cover .platform-capabilities__inner {
+    display: grid;
+    grid-template-columns: clamp(13.5rem, 22vw, 20rem) minmax(0, 1fr);
+    align-items: start;
+    height: auto;
+    min-height: 0;
+  }
+
+  #platform .platform-cover .platform-capabilities__left {
+    min-height: 0;
+    height: auto;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+
+  #platform .platform-cover .platform-capabilities__head {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: 1.2rem 1.35rem 1.2rem clamp(1.25rem, 2.4vw, 2.1rem);
+  }
+
+  #platform .platform-cover .platform-capabilities__title {
+    margin-bottom: 0.75rem;
+  }
+
+  #platform .platform-cover__deck {
+    position: relative;
+    justify-self: stretch;
+    align-self: start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: auto;
+    aspect-ratio: auto;
+    height: auto;
+    gap: 0.85rem;
+    margin: 0.75rem 0.85rem 0.35rem 0;
+    overflow: visible;
+  }
+
+  #platform .platform-cover .platform-ring__disc {
+    width: min(15.5rem, 100%);
+  }
+
+  #platform .platform-cover__card,
+  #platform .platform-cover__card:not(:first-child) {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    contain: none;
+    transform: none;
+    opacity: 1;
+    will-change: auto;
+  }
+
+  #platform .platform-cover__pin > .section-enquiry-cta {
+    position: relative;
+    z-index: 5;
+    width: calc(100% - 1.7rem);
+    margin: 0.15rem auto 0.85rem;
+  }
+
+  #platform .platform-cover--static {
+    height: auto !important;
+    margin-bottom: 0 !important;
+  }
+
+  #platform .platform-cover--static .platform-cover__pin.platform-capabilities {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    overflow: visible;
+  }
+
+  #platform .platform-cover--static .platform-cover__deck {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: auto;
+    height: auto;
+    gap: 0.75rem;
+    overflow: visible;
+    margin: 1rem;
+  }
+
+  #platform .platform-cover--static .platform-cover__card {
+    grid-area: auto;
+    position: relative;
+    height: auto;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Capability step — small ring, same idea as a process circle, in our colours. */
+#platform.platform-section .platform-ring.experience-platform-card,
+.site-shell.blueprint.fof-template #platform .platform-ring.experience-platform-card {
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #f7f1e4 !important;
+}
+
+.platform-ring__disc {
+  position: relative;
+  width: min(17.25rem, 92%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.platform-ring__arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.platform-ring__track,
+.platform-ring__progress {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.platform-ring__track {
+  stroke: rgba(247, 241, 228, 0.2);
+  stroke-width: 1.15;
+}
+
+.platform-ring__progress {
+  stroke: #d4b06a;
+  stroke-width: 1.8;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.platform-ring__copy {
+  position: relative;
+  z-index: 1;
+  width: 70%;
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+  text-align: center;
+}
+
+#platform .platform-ring__num {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #d4b06a !important;
+}
+
+#platform.platform-section .platform-ring h3,
+.site-shell.blueprint.fof-template #platform .platform-ring h3 {
+  margin: 0;
+  font-size: 1.12rem !important;
+  line-height: 1.12 !important;
+  color: #f7f1e4 !important;
+}
+
+#platform.platform-section .platform-ring .experience-platform-card__eyebrow,
+.site-shell.blueprint.fof-template #platform .platform-ring .experience-platform-card__eyebrow {
+  margin: 0;
+  color: #d4b06a !important;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+}
+
+#platform.platform-section .platform-ring .experience-platform-card__lead,
+#platform.platform-section .platform-ring .experience-platform-card__points li,
+.site-shell.blueprint.fof-template #platform .platform-ring .experience-platform-card__lead,
+.site-shell.blueprint.fof-template #platform .platform-ring .experience-platform-card__points li {
+  color: rgba(247, 241, 228, 0.78) !important;
+}
+
+#platform .platform-ring .experience-platform-card__lead {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+#platform .platform-ring .experience-platform-card__points {
+  gap: 0.12rem;
+  margin-top: 0.15rem;
+}
+
+#platform .platform-ring .experience-platform-card__points li {
+  padding-left: 0;
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+#platform .platform-ring .experience-platform-card__points li::before {
+  display: none;
+}

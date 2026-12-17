@@ -1,0 +1,14 @@
+/* Light scroll reveal. Avoid filter/blur and heavy 3D layers. */
+.scroll-reveal-3d-stage {
+  perspective: none;
+}
+
+.scroll-reveal-3d-card {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-3d-card {
+    will-change: auto;
+  }
+}

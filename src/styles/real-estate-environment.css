@@ -1,0 +1,715 @@
+/* ═══════════════════════════════════════════════════════════════
+   Real Estate — interactive 3D investment environment
+   Cream · white · emerald · gold
+   ═══════════════════════════════════════════════════════════════ */
+
+.re-env-section {
+  position: relative;
+  z-index: 4;
+  background: #f7f5f0;
+  color: #1a1a18;
+  overflow: clip;
+  cursor: crosshair;
+}
+
+.re-env-section__pin {
+  position: relative;
+}
+
+.re-env-section__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+  display: grid;
+  place-items: stretch;
+}
+
+.re-env-section--static {
+  padding: clamp(3rem, 8vh, 5rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.re-env-section__static-inner {
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+.re-env-section__static-list {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.re-env-section__static-list li {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(26, 92, 58, 0.12);
+}
+
+.re-env-section__static-list strong {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f3d28;
+}
+
+.re-env-section__static-list span {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #5a5a56;
+}
+
+/* —— Environment stage —— */
+
+.re-env {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.re-env__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 18%, rgba(255, 255, 255, 0.95), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 82% 28%, rgba(212, 176, 106, 0.1), transparent 52%),
+    radial-gradient(ellipse 45% 38% at 12% 35%, rgba(61, 155, 106, 0.08), transparent 50%),
+    linear-gradient(180deg, #faf8f4 0%, #f7f5f0 55%, #f0ece4 100%);
+}
+
+.re-env__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.re-env__glow--gold {
+  top: 12%;
+  right: 18%;
+  width: min(28vw, 14rem);
+  height: min(28vw, 14rem);
+  background: rgba(212, 176, 106, 0.18);
+}
+
+.re-env__glow--emerald {
+  bottom: 22%;
+  left: 12%;
+  width: min(32vw, 16rem);
+  height: min(32vw, 16rem);
+  background: rgba(61, 155, 106, 0.12);
+}
+
+.re-env__silhouette {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: 18%;
+  height: min(42vh, 20rem);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.re-env__silhouette--far {
+  z-index: 0;
+  bottom: 20%;
+  filter: blur(0.6px);
+}
+
+.re-env__silhouette--mid {
+  z-index: 1;
+  bottom: 17%;
+}
+
+.re-env__silhouette svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.re-env__cluster {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 76%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.re-env__cluster--back {
+  z-index: 2;
+  opacity: 0.62;
+}
+
+.re-env__cluster--hero {
+  z-index: 3;
+  transform-origin: 50% 82%;
+}
+
+.re-env__scene {
+  position: absolute;
+  inset: 0;
+  perspective: 1080px;
+  perspective-origin: 50% 74%;
+  transform-style: preserve-3d;
+}
+
+.re-env__floor {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  z-index: 1;
+  width: min(90%, 54rem);
+  height: 2.75rem;
+  transform: translateX(-50%) rotateX(72deg);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(247, 245, 240, 0.92), rgba(61, 155, 106, 0.1));
+  pointer-events: none;
+}
+
+.re-env__floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  z-index: 1;
+  width: min(78%, 46rem);
+  height: 4rem;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(26, 26, 24, 0.06), transparent 72%);
+  pointer-events: none;
+}
+
+.re-env__accent {
+  position: absolute;
+  z-index: 4;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.re-env__accent--gold {
+  top: 28%;
+  right: 22%;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: linear-gradient(135deg, #f0d89a, #b8923f);
+  box-shadow: 0 0 18px rgba(212, 176, 106, 0.45);
+}
+
+.re-env__accent--emerald {
+  bottom: 38%;
+  left: 18%;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: linear-gradient(135deg, #5ec98a, #246b4a);
+  box-shadow: 0 0 16px rgba(61, 155, 106, 0.35);
+}
+
+/* —— 3D buildings —— */
+
+.re-env-building {
+  position: absolute;
+  left: calc(50% + var(--eb-x, 0%));
+  bottom: calc(18% + var(--eb-y, 0px));
+  width: var(--eb-w);
+  height: var(--eb-h);
+  margin-left: calc(var(--eb-w) / -2);
+  transform: translate3d(var(--eb-px, 0), var(--eb-py, 0), 0);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.re-env-building__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: 110%;
+  height: 14%;
+  transform: translateX(-50%) rotateX(82deg);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.14), transparent 72%);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.re-env-building__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(-28deg + var(--eb-yaw, 0deg))) rotateX(8deg);
+  transform-origin: 50% 100%;
+}
+
+.re-env-building__front,
+.re-env-building__side,
+.re-env-building__top {
+  position: absolute;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+}
+
+.re-env-building__front {
+  inset: 0;
+  transform: translateZ(calc(var(--eb-d) / 2));
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.re-env-building__side {
+  top: 0;
+  left: calc((100% - var(--eb-d)) / 2);
+  width: var(--eb-d);
+  height: 100%;
+  transform: rotateY(90deg) translateZ(calc(var(--eb-w) / 2));
+  border-radius: 0 4px 4px 0;
+}
+
+.re-env-building__top {
+  top: calc((100% - var(--eb-d)) / 2);
+  left: 0;
+  width: 100%;
+  height: var(--eb-d);
+  transform: rotateX(90deg) translateZ(calc(var(--eb-h) / 2));
+}
+
+.re-env-building__sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.38), transparent 48%);
+  pointer-events: none;
+}
+
+.re-env-building__gold-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(212, 176, 106, 0.65), transparent);
+  pointer-events: none;
+}
+
+.re-env-building__windows {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), 1fr);
+  grid-template-rows: repeat(var(--rows, 4), 1fr);
+  gap: 5px;
+  padding: 10px 8px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.re-env-building__pane {
+  display: block;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Tone: cream */
+.re-env-building--cream .re-env-building__front {
+  background: linear-gradient(165deg, #fdfbf7 0%, #f0e8d8 55%, #e2d4bc 100%);
+}
+.re-env-building--cream .re-env-building__side {
+  background: linear-gradient(180deg, #d4c4a8, #b8a888);
+}
+.re-env-building--cream .re-env-building__top {
+  background: linear-gradient(135deg, #ffffff, #f0d89a);
+}
+.re-env-building--cream .re-env-building__pane {
+  background: rgba(61, 155, 106, 0.15);
+}
+
+/* Tone: white */
+.re-env-building--white .re-env-building__front {
+  background: linear-gradient(165deg, #ffffff 0%, #f7f5f0 48%, #ece8e0 100%);
+}
+.re-env-building--white .re-env-building__side {
+  background: linear-gradient(180deg, #e8e4dc, #c8c4bc);
+}
+.re-env-building--white .re-env-building__top {
+  background: linear-gradient(135deg, #ffffff, #f7f5f0);
+}
+.re-env-building--white .re-env-building__pane {
+  background: rgba(61, 155, 106, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(212, 176, 106, 0.15);
+}
+
+/* Tone: emerald */
+.re-env-building--emerald .re-env-building__front {
+  background: linear-gradient(165deg, #5ec98a 0%, #3d9b6a 50%, #246b4a 100%);
+}
+.re-env-building--emerald .re-env-building__side {
+  background: linear-gradient(180deg, #1a5c3a, #0f3d28);
+}
+.re-env-building--emerald .re-env-building__top {
+  background: linear-gradient(135deg, #8ad9ad, #3d9b6a);
+}
+.re-env-building--emerald .re-env-building__pane {
+  background: rgba(253, 251, 247, 0.35);
+}
+
+/* Tone: gold */
+.re-env-building--gold .re-env-building__front {
+  background: linear-gradient(165deg, #f5e6bc 0%, #d4b06a 52%, #a8883a 100%);
+}
+.re-env-building--gold .re-env-building__side {
+  background: linear-gradient(180deg, #a8883a, #6e5520);
+}
+.re-env-building--gold .re-env-building__top {
+  background: linear-gradient(135deg, #fdfbf7, #f0d89a);
+}
+.re-env-building--gold .re-env-building__pane {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.re-env-building--hero {
+  z-index: 2;
+}
+
+.re-env-building--hero:nth-child(3) {
+  z-index: 4;
+}
+
+/* —— Story content integrated in scene —— */
+
+.re-env-story {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* —— Hero + points + floating dock —— */
+
+.re-env-hero {
+  position: absolute;
+  top: clamp(1.75rem, 6vh, 3rem);
+  left: 50%;
+  z-index: 6;
+  width: min(40rem, 92vw);
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  will-change: opacity, transform;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.re-env-hero__title {
+  margin: 0 0 0.55rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(2rem, 5.5vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: #1a1a18;
+  text-transform: uppercase;
+}
+
+.re-env-hero__subtitle {
+  margin: 0 auto;
+  max-width: 34ch;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(0.88rem, 1.55vw, 1rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #6a6a64;
+}
+
+.re-env-points {
+  position: absolute;
+  top: clamp(7.5rem, 18vh, 10rem);
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(0.55rem, 1.5vw, 0.85rem);
+  width: min(52rem, 94vw);
+  justify-content: center;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.re-env-point {
+  pointer-events: auto;
+  min-width: min(10rem, 42vw);
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 24px rgba(26, 26, 24, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.re-env-point.is-active {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(61, 155, 106, 0.28);
+  box-shadow: 0 12px 32px rgba(61, 155, 106, 0.1);
+}
+
+.re-env-point__label {
+  display: block;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3d9b6a;
+  margin-bottom: 0.2rem;
+}
+
+.re-env-point__line {
+  display: block;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #3a3a36;
+}
+
+.re-env-dock-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.35rem, 3.5vh, 2.25rem);
+  z-index: 7;
+  transform: translateX(-50%);
+  width: min(56rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.re-env-dock {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1.2vw, 0.85rem);
+  width: min(56rem, calc(100vw - 2rem));
+  padding: 0.55rem 0.55rem 0.55rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 22px 50px rgba(26, 26, 24, 0.1),
+    0 0 0 1px rgba(61, 155, 106, 0.06) inset;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.re-env-dock--static {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  border-radius: 1rem;
+}
+
+.re-env-dock__mark {
+  flex-shrink: 0;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 0.45rem;
+  background: linear-gradient(135deg, #3d9b6a, #246b4a);
+  box-shadow: 0 4px 12px rgba(61, 155, 106, 0.25);
+}
+
+.re-env-dock__pill {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding-inline: 0.15rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(0.68rem, 1.2vw, 0.78rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #4a4a46;
+}
+
+.re-env-dock__points {
+  display: none;
+}
+
+.re-env-dock__point {
+  display: none;
+}
+
+.re-env-dock__cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.5rem 0.55rem 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #246b4a, #0f3d28);
+  color: #fdfbf7;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(0.68rem, 1.15vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.re-env-dock__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 61, 40, 0.22);
+}
+
+.re-env-dock__cta-icon {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: #fdfbf7;
+  color: #246b4a;
+}
+
+.re-env-dock__cta-icon svg {
+  width: 0.72rem;
+  height: 0.72rem;
+}
+
+.re-env-story__progress {
+  position: absolute;
+  bottom: clamp(0.55rem, 1.5vh, 0.85rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.45rem;
+  z-index: 8;
+}
+
+.re-env-story__dot {
+  width: 1.35rem;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(26, 26, 24, 0.14);
+  transition: background 0.4s ease, transform 0.4s ease;
+}
+
+.re-env-story__dot.is-done {
+  background: rgba(61, 155, 106, 0.45);
+}
+
+.re-env-story__dot.is-active {
+  background: linear-gradient(90deg, #3d9b6a, #d4b06a);
+  transform: scaleX(1.25);
+}
+
+.site-shell.blueprint.fof-template .re-env-section,
+.site-shell.blueprint.fof-template .re-env-section h2,
+.site-shell.blueprint.fof-template .re-env-section p,
+.site-shell.blueprint.fof-template .re-env-section span {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+
+@media (min-width: 901px) {
+  .re-env-points {
+    display: none;
+  }
+
+  .re-env-dock__points {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 0 1 auto;
+  }
+
+  .re-env-dock__point {
+    display: grid;
+    gap: 0.05rem;
+    padding: 0.35rem 0.55rem;
+    border-radius: 0.65rem;
+    background: rgba(247, 245, 240, 0.65);
+    border: 1px solid transparent;
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+
+  .re-env-dock__point strong {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.52rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6a6a64;
+  }
+
+  .re-env-dock__point span {
+    font-family: Outfit, Inter, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 500;
+    color: #8a8a84;
+    white-space: nowrap;
+  }
+
+  .re-env-dock__point.is-active {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(61, 155, 106, 0.22);
+  }
+
+  .re-env-dock__point.is-active strong {
+    color: #3d9b6a;
+  }
+
+  .re-env-dock__point.is-active span {
+    color: #3a3a36;
+  }
+
+  .re-env-dock__point.is-done strong {
+    color: #246b4a;
+  }
+}
+
+@media (max-width: 900px) {
+  .re-env__silhouette {
+    height: min(36vh, 16rem);
+  }
+
+  .re-env-dock-wrap {
+    width: calc(100vw - 1.5rem);
+    bottom: clamp(1rem, 2.5vh, 1.75rem);
+  }
+
+  .re-env-dock {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 1.1rem;
+    padding: 0.75rem;
+  }
+
+  .re-env-dock__pill {
+    width: 100%;
+    text-align: center;
+    padding-inline: 0;
+  }
+
+  .re-env-dock__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .re-env-hero__title {
+    font-size: clamp(1.65rem, 8vw, 2.35rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .re-env-hero,
+  .re-env-point {
+    transition: none;
+  }
+}

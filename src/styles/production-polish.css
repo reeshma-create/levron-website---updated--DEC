@@ -1,0 +1,324 @@
+/**
+ * Production polish: alignment, typography consistency, paint containment.
+ * Does not change brand colors, fonts, or desktop composition — only equalizes
+ * card geometry and improves scroll/paint performance.
+ */
+
+/* —— Alignment: equal card heights in grids —— */
+.bp-why__grid,
+.bp-platform__grid {
+  align-items: stretch;
+}
+
+.bp-why__card,
+.bp-platform__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  contain: layout paint;
+}
+
+.bp-why__card h3,
+.bp-platform__card h3 {
+  min-height: 2.75em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-wrap: balance;
+}
+
+.bp-why__card p,
+.bp-platform__card p {
+  flex: 1 1 auto;
+  text-wrap: pretty;
+}
+
+.phil-chapter__grid > li {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  contain: layout paint;
+}
+
+.phil-chapter__grid > li strong {
+  min-height: 1.5em;
+  text-wrap: balance;
+}
+
+.intel-map__floor {
+  align-items: stretch;
+}
+
+.intel-map__floor-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  contain: layout paint;
+}
+
+.portal-lux__card {
+  contain: layout paint;
+}
+
+/* —— Typography rhythm (same font families; tighter consistency) —— */
+.cine-chapter__line,
+.bp-lead,
+.phil-chapter__body,
+.bp-leader-card__bio {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.bp-h2,
+.patch-section-title,
+.cine-chapter__title {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Nav scroll metrics need real section heights — avoid content-visibility
+   placeholders that make getBoundingClientRect undershoot (half-and-half landings). */
+.cine-journey > section:not(#home):not(.bp-hero):not(.patch-hero),
+.cine-journey > .india-cine,
+.cine-journey .refero-experience > section,
+.cine-journey .premium-experience > section,
+.india-cine,
+.india-cine--film,
+.india-cine--film *,
+.portal-lux,
+.re-content,
+.bim-section,
+.returns-explorer {
+  content-visibility: visible !important;
+  contain-intrinsic-size: none !important;
+}
+
+/* GPU-friendly transforms for reveal without layout thrash */
+.anima,
+.h-anim .h-word,
+.h-anim .h-letter {
+  backface-visibility: hidden;
+}
+
+html.is-cinematic-scroll {
+  /* Lenis owns scroll; avoid competing CSS smooth */
+  scroll-behavior: auto;
+}
+
+/* Reduce layout shift for common media (do not override header logo height clamp) */
+.bp-leader-card__media img,
+.india-cine__frame img,
+.contact-ui__map-media img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Logo-bg header (#FEFEFE = logo plate) — brand flush, no plate/curve. */
+.site-header.blueprint-header,
+.site-header,
+.site-header.blueprint-header.is-scrolled,
+.site-header.is-scrolled {
+  background: #fefefe !important;
+  background-color: #fefefe !important;
+}
+
+.site-header.blueprint-header .site-header__brand,
+.site-header .site-header__brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  line-height: 0 !important;
+}
+
+.site-header.blueprint-header .site-header__logo,
+.site-header .site-header__logo {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: 56px !important;
+  max-height: 56px !important;
+  max-width: min(38vw, 280px) !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anima,
+  .h-anim .h-word,
+  .h-anim .h-letter {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .levron-model__card:hover,
+  .levron-products__card:hover,
+  .bp-why__card:hover,
+  .bp-platform__card:hover,
+  .thesis-pillars__card:hover,
+  .bp-insights__card:hover,
+  .portal-lux__card:hover,
+  .intel-map__floor-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* —— Premium marketing card hover (transform/opacity/shadow only) —— */
+.levron-products__card,
+.levron-model__card,
+.site-shell.blueprint.fof-template .cine-journey .bp-why__card,
+.bp-why__card,
+.bp-platform__card,
+.thesis-pillars__card,
+.bp-insights__card,
+.portal-lux__card,
+.intel-map__floor-card {
+  transition:
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.levron-products__card {
+  /* Prefer solid over scroll-time blur for paint cost */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .levron-products__card:hover,
+  .levron-model__card:hover,
+  .bp-why__card:hover,
+  .bp-platform__card:hover,
+  .thesis-pillars__card:hover,
+  .bp-insights__card:hover,
+  .portal-lux__card:hover,
+  .intel-map__floor-card:hover {
+    border-color: rgba(212, 176, 106, 0.55);
+    transform: translate3d(0, -7px, 0);
+    box-shadow:
+      0 22px 48px rgba(0, 0, 0, 0.28),
+      0 0 0 1px rgba(212, 176, 106, 0.24),
+      0 0 32px rgba(212, 176, 106, 0.14);
+  }
+
+  .levron-products__card:active,
+  .levron-model__card:active,
+  .bp-why__card:active,
+  .bp-platform__card:active,
+  .thesis-pillars__card:active,
+  .bp-insights__card:active,
+  .portal-lux__card:active {
+    transform: translate3d(0, -2px, 0) scale(0.99);
+  }
+}
+
+.site-header.blueprint-header .site-header__cta,
+.bp-btn,
+.growth-thesis__cta {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.site-header.blueprint-header .site-header__cta:hover,
+.bp-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* —— Cinematic lux-reveal (opacity + translateY only) —— */
+[data-lux-reveal]:not(.is-revealed):not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  transition-delay: 0s;
+}
+
+[data-lux-reveal][data-delay='1']:not(.is-revealed):not(.is-in),
+[data-lux-reveal][data-delay='1'].is-revealed,
+[data-lux-reveal][data-delay='1'].is-in {
+  transition-delay: 0.05s;
+}
+
+[data-lux-reveal][data-delay='2']:not(.is-revealed):not(.is-in),
+[data-lux-reveal][data-delay='2'].is-revealed,
+[data-lux-reveal][data-delay='2'].is-in {
+  transition-delay: 0.12s;
+}
+
+[data-lux-reveal][data-delay='3']:not(.is-revealed):not(.is-in),
+[data-lux-reveal][data-delay='3'].is-revealed,
+[data-lux-reveal][data-delay='3'].is-in {
+  transition-delay: 0.2s;
+}
+
+[data-lux-reveal][data-delay='4']:not(.is-revealed):not(.is-in),
+[data-lux-reveal][data-delay='4'].is-revealed,
+[data-lux-reveal][data-delay='4'].is-in {
+  transition-delay: 0.28s;
+}
+
+[data-lux-reveal][data-delay='5']:not(.is-revealed):not(.is-in),
+[data-lux-reveal][data-delay='5'].is-revealed,
+[data-lux-reveal][data-delay='5'].is-in {
+  transition-delay: 0.36s;
+}
+
+[data-lux-reveal].is-revealed,
+[data-lux-reveal].is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Soft image reveal — opacity only once decoded */
+.bp-leader-card__media img,
+.contact-ui__map-media img {
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bp-leader-card__media img.is-decoded,
+.contact-ui__map-media img.is-decoded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-lux-reveal]:not(.is-revealed):not(.is-in),
+  [data-lux-reveal].is-revealed,
+  [data-lux-reveal].is-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .bp-leader-card__media img,
+  .contact-ui__map-media img {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+

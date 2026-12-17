@@ -1,0 +1,68 @@
+import { assetUrl } from '@/assets'
+
+export const leadership = {
+  id: 'leadership',
+  label: 'Our people',
+  title: 'Leadership',
+  intro: 'Experienced leadership guiding LEVRON with a focus on governance, disciplined execution and long term value creation.',
+  cta: { label: 'Meet Our Leadership', href: '#leadership' },
+  founder: {
+    name: 'Praneeth Reddy',
+    fullName: 'Praneeth Kumar Reddy Lingareddy',
+    role: 'Founder & Managing Director',
+    eyebrow: 'Founder',
+    visionTitle: 'A vision for borderless capital',
+    vision:
+      'Praneeth founded Levron so capital can move with confidence across borders, guided by trust, structure, and compliance.',
+    bio: 'Founder and Managing Director of LEVRON, bringing 19+ years of experience across technology, real estate, business development, and strategic leadership. He leads the company’s vision, growth strategy, and long term investment direction.',
+    journey: [
+      'Path spans real estate, investments and growth.',
+      'That experience shaped Levron from DIFC.',
+    ],
+    quote: 'Capital creates opportunity. Trust creates longevity.',
+    image: assetUrl('/brand/leaders/leader-praneeth.jpg'),
+    linkedIn: '',
+  },
+  people: [
+    {
+      id: 'praneeth',
+      navLabel: 'Praneeth',
+      name: 'Praneeth Reddy',
+      role: 'Founder & Managing Director',
+      bio: 'Founder and Managing Director of LEVRON, bringing 19+ years of experience across technology, real estate, business development, and strategic leadership. He leads the company’s vision, growth strategy, and long term investment direction.',
+      pending: false,
+      featured: true,
+      image: assetUrl('/brand/leaders/leader-praneeth.jpg'),
+    },
+    {
+      id: 'shailesh',
+      navLabel: 'Shailesh',
+      name: 'Shailesh Bhojak',
+      role: 'Director',
+      bio: 'A seasoned business and investment professional with over 20 years of experience working across international markets and building longstanding client and investor relationships. At LEVRON, he focuses on business development, investor engagement, and market expansion.',
+      pending: false,
+      featured: false,
+      image: assetUrl('/brand/leaders/leader-shailesh.jpg'),
+    },
+    {
+      id: 'philipp',
+      navLabel: 'Philipp',
+      name: 'Philipp Rulf',
+      role: 'Director',
+      bio: 'An experienced international trading professional with a strong background in physical commodities, market risk management, and global commercial operations. At LEVRON, he contributes to market intelligence, investment development, and international trading strategy.',
+      pending: false,
+      featured: false,
+      image: assetUrl('/brand/leaders/leader-philipp.jpg'),
+    },
+    {
+      id: 'dragan',
+      navLabel: 'Dragan',
+      name: 'Dragan Kilibarda',
+      role: 'Director',
+      bio: 'A seasoned global commercial professional with more than two decades of experience in international business development, procurement, and cross border trade. At LEVRON, he focuses on commercial partnerships, market access, and strategic business initiatives.',
+      pending: false,
+      featured: false,
+      image: assetUrl('/brand/leaders/leader-dragan.jpg'),
+    },
+  ],
+} as const

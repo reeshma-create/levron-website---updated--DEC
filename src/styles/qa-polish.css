@@ -1,0 +1,183 @@
+/* QA polish — small refinements only; no redesign */
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.65rem 1rem;
+  background: #0a1f18;
+  color: #f5f0e6;
+  border: 1px solid rgba(212, 176, 106, 0.55);
+  font-family: Outfit, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid #d4b06a;
+  outline-offset: 2px;
+}
+
+/* Consistent focus-visible across interactive controls */
+.phase2 a:focus-visible,
+.phase2 button:focus-visible,
+.phase2 input:focus-visible,
+.phase2 textarea:focus-visible,
+.phase2 select:focus-visible {
+  outline: 2px solid rgba(212, 176, 106, 0.85);
+  outline-offset: 3px;
+}
+
+.phase2 .btn:focus-visible,
+.phase2 .site-header__cta:focus-visible,
+.phase2 .sticky-contact:focus-visible,
+.phase2 .feature-tab:focus-visible,
+.phase2 .h-pin__labels button:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Tap targets & button rhythm */
+.phase2 .btn,
+.phase2 .site-header__cta,
+.phase2 .product-preview__cta,
+.phase2 .refine-cta__btn {
+  min-height: 2.75rem;
+}
+
+.phase2 .sticky-contact {
+  min-height: 2.75rem;
+}
+
+/* Align section inners consistently */
+.phase2 .refine-section__inner,
+.phase2 .section__inner--pillars-sanny {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+@media (max-width: 720px) {
+  .phase2 .refine-section__inner,
+  .phase2 .section__inner--pillars-sanny {
+    width: min(1120px, calc(100% - 1.5rem));
+  }
+
+  .phase2 .refine-section {
+    padding-block: clamp(3.75rem, 12vw, 5.5rem);
+  }
+
+  /* Keep floating contact clear of content */
+  .phase2 .site-main {
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* Horizontal pin — stack on tablet/mobile (QA responsiveness) */
+.h-pin.is-stacked {
+  height: auto !important;
+}
+
+.h-pin.is-stacked .h-pin__sticky {
+  position: relative;
+  height: auto;
+  min-height: 0;
+}
+
+.h-pin.is-stacked .h-pin__track {
+  transform: none !important;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.h-pin.is-stacked .h-pin__panel {
+  width: 100% !important;
+  min-height: auto;
+}
+
+.h-pin.is-stacked .h-pin__hint {
+  display: none;
+}
+
+.h-pin.is-stacked .h-pin__progress {
+  display: none;
+}
+
+.h-pin.is-stacked .h-pin__labels {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 5;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(10, 31, 24, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+/* Founder media readability */
+.founder-feature__veil {
+  background: linear-gradient(
+    105deg,
+    rgba(8, 28, 22, 0.15) 0%,
+    transparent 40%,
+    transparent 55%,
+    rgba(8, 28, 22, 0.45) 100%
+  ),
+  linear-gradient(180deg, transparent 40%, rgba(8, 28, 22, 0.55));
+}
+
+@media (max-width: 860px) {
+  .founder-feature__copy {
+    padding-top: 0.25rem;
+  }
+}
+
+/* Contact methods: Visit us city link should feel like other actions */
+.contact-ui__method a {
+  word-break: break-word;
+}
+
+.contact-ui__text-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.contact-ui__text-link:hover {
+  color: #a8843a;
+}
+
+/* Modal panel scroll comfort on short screens */
+.calc-modal__panel {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prefer quieter gold ambient on low-power / coarse pointers */
+@media (pointer: coarse) {
+  .gold-ambient {
+    opacity: 0.22;
+  }
+}
+
+/* Ensure FAQ answers don't clip when open */
+.contact-ui__faq-list article > div {
+  overflow: hidden;
+}
+
+/* Typography: keep lead measure consistent */
+.phase2 .section-lead,
+.phase2 .hero-brand__lead,
+.phase2 .pillars-sanny__lead {
+  max-width: 40rem;
+}

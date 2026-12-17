@@ -1,0 +1,491 @@
+/**
+ * Experimental compact Why India / Why Real Estate presentation.
+ * Original stacked card sections stay intact; this only styles the tabbed experiment.
+ */
+
+.products-why-compact__shell {
+  display: grid;
+  gap: clamp(1.25rem, 3vh, 2rem);
+}
+
+.products-why-compact__frame {
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid rgba(212, 176, 106, 0.32);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(61, 155, 106, 0.22), transparent 32%),
+    linear-gradient(150deg, #043f2e, #08271e);
+  box-shadow: 0 22px 52px rgba(4, 63, 46, 0.18);
+}
+
+.products-why-compact__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(212, 176, 106, 0.22);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.products-why-compact__tab,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.55rem 0.9rem;
+  font-family: Outfit, Inter, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(247, 241, 228, 0.68) !important;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.products-why-compact__tab:hover,
+.products-why-compact__tab:focus-visible {
+  color: #f7f1e4 !important;
+  border-color: rgba(212, 176, 106, 0.35);
+}
+
+.products-why-compact__tab.is-active,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__tab.is-active {
+  background: rgba(212, 176, 106, 0.18);
+  border-color: rgba(212, 176, 106, 0.55);
+  color: #d4b06a !important;
+}
+
+.products-why-compact__panels {
+  min-height: 18rem;
+}
+
+.products-why-compact__panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1.1rem, 2.8vw, 1.75rem);
+}
+
+.products-why-compact__panel h3,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__panel h3,
+.products-why-compact__city h3,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__city h3,
+.products-why-compact__side h3,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__side h3,
+.products-why-compact__copy h3,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__copy h3 {
+  margin: 0;
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-size: clamp(22px, 2.4vw, 28px) !important;
+  font-weight: 400 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #f7f1e4 !important;
+  text-shadow: none !important;
+}
+
+.products-why-compact__panel p,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__panel p,
+.products-why-compact__city p,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__city p,
+.products-why-compact__side p,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__side p,
+.products-why-compact__copy p,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__copy p,
+.products-why-compact__chips li,
+.products-why-compact__side li,
+.products-why-compact__table-row span,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__table-row span {
+  margin: 0;
+  max-width: 58rem;
+  font-family: Outfit, Inter, system-ui, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  color: rgba(247, 241, 228, 0.82) !important;
+  text-shadow: none !important;
+}
+
+.products-why-compact__note {
+  opacity: 0.88;
+}
+
+.products-why-compact__city-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 1180px) {
+  .products-why-compact__city-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.why-india-card__skyline {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.why-india-card__skyline path {
+  fill: none;
+  stroke: rgba(236, 208, 143, 0.7);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.products-why-compact__city,
+.products-why-compact__side {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 0;
+  min-height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(212, 176, 106, 0.2);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.products-why-compact__copy {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 1rem;
+}
+
+#why-india.products-why-compact .products-why-compact__city .why-india-card__media,
+#why-real-estate.products-why-compact .products-why-compact__side .why-re-card__media {
+  height: 7.75rem;
+  min-height: 7.75rem;
+  border-bottom: 1px solid rgba(212, 176, 106, 0.22);
+}
+
+#why-real-estate.products-why-compact .products-why-compact__side .why-re-card__media--traditional,
+#why-real-estate.products-why-compact .products-why-compact__side .why-re-card__media--structured {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  background: #031910;
+}
+
+#why-real-estate.products-why-compact
+  .products-why-compact__panel--split
+  > .why-re-card__media,
+#why-india.products-why-compact
+  .products-why-compact__panel--split
+  > .products-why-compact__media,
+#why-real-estate.products-why-compact
+  .products-why-compact__panel--split
+  > .products-why-compact__media {
+  min-height: 16rem;
+  height: auto;
+  align-self: stretch;
+  border-bottom: 0;
+}
+
+.products-why-compact .why-india-card__index,
+.products-why-compact .why-re-card__index,
+.site-shell.blueprint.fof-template .site-main .products-why-compact .why-india-card__index,
+.site-shell.blueprint.fof-template .site-main .products-why-compact .why-re-card__index {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+}
+
+.products-why-compact__side .why-re-card__icon {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.products-why-compact__side .why-re-card__icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.products-why-compact__side .why-re-card__icon::before {
+  inset: -0.5rem;
+}
+
+.products-why-compact__side .why-re-card__icon::after {
+  inset: -1rem;
+}
+
+.products-why-compact__panel--split {
+  display: grid;
+  grid-template-columns: minmax(12.5rem, 0.4fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.products-why-compact__panel--split > .products-why-compact__media,
+.products-why-compact__panel--split > .why-re-card__media {
+  min-height: 16rem;
+  height: 100%;
+  border: 1px solid rgba(212, 176, 106, 0.22);
+  border-radius: 0.85rem;
+}
+
+.products-why-compact__media--topic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(61, 155, 106, 0.22), transparent 32%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #031d15;
+  background-size: auto, 2rem 2rem, 2rem 2rem, auto;
+}
+
+.products-why-compact__media--topic svg {
+  width: 100%;
+  height: 100%;
+  padding: 1.1rem 0.9rem 2.1rem;
+}
+
+.products-why-compact__media--topic svg > circle:first-child {
+  fill: rgba(212, 176, 106, 0.1);
+  stroke: rgba(212, 176, 106, 0.42);
+  stroke-width: 1.5;
+}
+
+.products-why-compact__media--topic path {
+  fill: none;
+  stroke: rgba(247, 241, 228, 0.58);
+  stroke-width: 1.8;
+}
+
+.products-why-compact__media--markets path:first-of-type {
+  stroke: rgba(61, 155, 106, 0.9);
+  stroke-dasharray: 8 10;
+}
+
+.products-why-compact__media--topic figcaption,
+.site-shell.blueprint.fof-template
+  .site-main
+  .products-why-compact__media--topic
+  figcaption {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.7rem;
+  left: 0.9rem;
+  font-family: Outfit, Inter, system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(232, 213, 163, 0.78) !important;
+}
+
+.products-why-compact__lead,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__lead {
+  font-weight: 600 !important;
+  color: #d4b06a !important;
+}
+
+.products-why-compact__chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.products-why-compact__chips li {
+  position: relative;
+  padding: 0.7rem 0.75rem 0.75rem 1.7rem;
+  border: 1px solid rgba(212, 176, 106, 0.18);
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  list-style: none;
+}
+
+.products-why-compact__chips li::before {
+  content: '';
+  position: absolute;
+  top: 0.95rem;
+  left: 0.7rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: #d4b06a;
+}
+
+.products-why-compact__table {
+  display: grid;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(212, 176, 106, 0.2);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.products-why-compact__table-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.4fr) minmax(7rem, 0.7fr);
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid rgba(247, 241, 228, 0.1);
+}
+
+.products-why-compact__table-row:last-child {
+  border-bottom: 0;
+}
+
+.products-why-compact__table-row--head {
+  background: rgba(11, 58, 44, 0.95);
+}
+
+.products-why-compact__table-row--head span,
+.site-shell.blueprint.fof-template
+  .site-main
+  .products-why-compact__table-row--head
+  span {
+  color: #d4b06a !important;
+  font-size: 0.68rem !important;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3 !important;
+}
+
+.products-why-compact__compare .products-why-compact__split {
+  align-items: stretch;
+}
+
+#why-real-estate.products-why-compact
+  .products-why-compact__compare
+  .products-why-compact__side
+  .why-re-card__media--traditional,
+#why-real-estate.products-why-compact
+  .products-why-compact__compare
+  .products-why-compact__side
+  .why-re-card__media--structured {
+  width: 100%;
+  height: 16rem;
+  min-height: 16rem;
+  aspect-ratio: auto;
+  background: #031910;
+}
+
+.products-why-compact__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.products-why-compact__side--accent {
+  background: rgba(212, 176, 106, 0.08);
+  border-color: rgba(212, 176, 106, 0.34);
+}
+
+.products-why-compact__side .products-why-compact__copy {
+  gap: 0.55rem;
+}
+
+.products-why-compact__list-label,
+.site-shell.blueprint.fof-template .site-main .products-why-compact__list-label {
+  margin: 0.25rem 0 0 !important;
+  font-size: 0.68rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  color: #d4b06a !important;
+}
+
+.products-why-compact__side ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.products-why-compact__side li {
+  position: relative;
+  padding: 0.45rem 0.2rem 0.45rem 1.15rem;
+  list-style: none;
+}
+
+.products-why-compact__side li::before {
+  content: '';
+  position: absolute;
+  top: 0.78rem;
+  left: 0.15rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #d4b06a;
+}
+
+.products-why-compact .refero-source-links,
+.site-shell.blueprint.fof-template .site-main .products-why-compact .refero-source-links {
+  margin-top: 0.35rem;
+}
+
+.products-why-compact .refero-source-links > span,
+.site-shell.blueprint.fof-template
+  .site-main
+  .products-why-compact
+  .refero-source-links
+  > span {
+  color: #b8923f !important;
+}
+
+#why-india.products-why-compact .refero-source-links a,
+#why-real-estate.products-why-compact .refero-source-links a,
+.site-shell.blueprint.fof-template
+  .site-main
+  #why-india.products-why-compact
+  .refero-source-links
+  a,
+.site-shell.blueprint.fof-template
+  .site-main
+  #why-real-estate.products-why-compact
+  .refero-source-links
+  a {
+  color: #ffffff !important;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 900px) {
+  .products-why-compact__city-grid,
+  .products-why-compact__split,
+  .products-why-compact__chips,
+  .products-why-compact__panel--split {
+    grid-template-columns: 1fr;
+  }
+
+  .products-why-compact__panel--split > .products-why-compact__media,
+  .products-why-compact__panel--split > .why-re-card__media {
+    min-height: 10rem;
+    height: 10rem;
+  }
+
+  .products-why-compact__table-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .products-why-compact__tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .products-why-compact__tab {
+    white-space: nowrap;
+  }
+}

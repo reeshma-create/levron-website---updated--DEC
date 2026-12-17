@@ -1,0 +1,142 @@
+/**
+ * Cohesion island — exact template palette + LEVRON green cursor / scroll dot.
+ * Reference: https://cohesion.framer.ai
+ */
+
+.cohesion-island {
+  --cohesion-bg: #f3f2ee;
+  --cohesion-surface: #ebeae6;
+  --cohesion-card: #ffffff;
+  --cohesion-ink: #111111;
+  --cohesion-muted: #6b6b6b;
+  --cohesion-line: rgba(17, 17, 17, 0.1);
+  --cohesion-accent: #0a1f16;
+  --cohesion-green: #3d9b6a;
+  --cohesion-green-deep: #1a5c3a;
+  --cohesion-gold: #b8923f;
+
+  position: relative;
+  z-index: 4;
+  background: var(--cohesion-bg);
+  color: var(--cohesion-ink);
+}
+
+/* Hide default cursor in Cohesion / Shinta zone (desktop) */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  body.is-cohesion-zone .cohesion-island,
+  body.is-cohesion-zone .cohesion-island *,
+  body.is-shinta-zone .shinta-experience,
+  body.is-shinta-zone .shinta-experience * {
+    cursor: none !important;
+  }
+}
+
+/* Bottom scroll pill → light + green in Cohesion zone */
+body.is-cohesion-zone .scroll-line {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(17, 17, 17, 0.1);
+}
+
+body.is-cohesion-zone .scroll-line__inner::before {
+  display: none;
+}
+
+body.is-cohesion-zone .scroll-line__inner {
+  background: linear-gradient(90deg, var(--cohesion-green) 0%, var(--cohesion-green-deep) 100%);
+}
+
+/* —— Green dot cursor —— */
+.cohesion-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+body.is-cohesion-zone .cohesion-cursor,
+body.is-shinta-zone .cohesion-cursor {
+  opacity: 1;
+}
+
+.cohesion-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cohesion-green);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+  will-change: transform;
+}
+
+.cohesion-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(61, 155, 106, 0.35);
+  will-change: transform;
+}
+
+/* —— Right scroll rail (Cohesion orange dot → LEVRON green) —— */
+.cohesion-scroll-rail {
+  position: fixed;
+  top: calc(var(--header-offset, 72px) + 1.5rem);
+  right: clamp(0.65rem, 1.5vw, 1.15rem);
+  bottom: clamp(5rem, 12vh, 7rem);
+  z-index: 60;
+  width: 2px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.08);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+body.is-cohesion-zone .cohesion-scroll-rail {
+  opacity: 1;
+}
+
+.cohesion-scroll-rail__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--cohesion-green), var(--cohesion-green-deep));
+  transition: height 0.08s linear;
+}
+
+.cohesion-scroll-rail__dot {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cohesion-green);
+  box-shadow:
+    0 0 0 3px rgba(61, 155, 106, 0.18),
+    0 0 14px rgba(61, 155, 106, 0.45);
+  transform: translate(-50%, -50%);
+  transition: top 0.08s linear;
+}
+
+@media (max-width: 900px) {
+  .cohesion-scroll-rail {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cohesion-cursor,
+  .cohesion-scroll-rail {
+    display: none !important;
+  }
+}

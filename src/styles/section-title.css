@@ -1,0 +1,60 @@
+/* Chapter titles (SectionTitle.tsx). */
+.lv-title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(74rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vw, 3rem) 0 clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.lv-title__ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.lv-title__ornament::before,
+.lv-title__ornament::after {
+  content: '';
+  width: clamp(3rem, 12vw, 7rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c19a52);
+}
+
+.lv-title__ornament::after {
+  transform: scaleX(-1);
+}
+
+.lv-title__ornament img {
+  width: 34px;
+  height: auto;
+}
+
+/*
+ * Section stylesheets restyle every h2 inside them, by id and with !important.
+ * The :not(#_) pairs raise specificity enough to win.
+ */
+.lv-title h2:not(#_):not(#__) {
+  margin: 0 !important;
+  font-family: Fraunces, Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(1.9rem, 5vw, 3.5rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  text-wrap: balance;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.lv-title--light h2:not(#_):not(#__) {
+  color: #073d2c !important;
+}
+
+.lv-title--dark h2:not(#_):not(#__) {
+  color: #f3e3b5 !important;
+}

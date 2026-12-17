@@ -1,0 +1,58 @@
+/* About LEVRON is a distinct content band, separate from the transparent hero scene. */
+.site-shell.blueprint.fof-template .site-main #about.about-section {
+  position: relative;
+  isolation: isolate;
+  background: #f7f1e4 !important;
+  color: #043f2e !important;
+  border-block: 1px solid rgba(4, 63, 46, 0.14) !important;
+}
+
+.site-shell.blueprint.fof-template .site-main #about.about-section .bp-about__copy {
+  max-width: 38rem;
+}
+
+/* Phone-only running title; desktop keeps the stacked heading */
+#about.about-section .about-marquee-wrap {
+  display: none;
+}
+
+.site-shell.blueprint.fof-template .site-main #about.about-section .bp-h2,
+.site-shell.blueprint.fof-template .site-main #about.about-section .bp-h2 span {
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-size: clamp(2.25rem, 6vw, 3.5rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #043f2e !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .site-main #about.about-section p {
+  font-family: Outfit, Inter, system-ui, sans-serif !important;
+  font-size: clamp(0.95rem, 1.35vw, 1.05rem) !important;
+  line-height: 1.55 !important;
+  color: #043f2e !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .site-main #about.about-section .section-enquiry-cta__copy > p {
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-size: clamp(1rem, 1.8vw, 1.25rem) !important;
+  line-height: 1.35 !important;
+  color: rgba(247, 241, 228, 0.92) !important;
+}
+
+.site-shell.blueprint.fof-template .site-main #about.about-section .bp-lead {
+  margin: 1rem 0 0.8rem;
+  font-weight: 500;
+}
+
+.site-shell.blueprint.fof-template .site-main #about.about-section .bp-about__copy > p:last-child {
+  margin: 0;
+  color: rgba(4, 63, 46, 0.84) !important;
+}
+
+.site-shell.blueprint.fof-template .site-main #about.about-section .bp-about__visual {
+  border: 1px solid rgba(4, 63, 46, 0.14);
+  background-color: #043f2e;
+}

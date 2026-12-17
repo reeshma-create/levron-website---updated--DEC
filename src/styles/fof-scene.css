@@ -1,0 +1,496 @@
+/* Emerald glass scene + high-contrast type / icons */
+
+.fof-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #031610;
+  opacity: 1;
+  visibility: visible;
+  transform: translateZ(0);
+}
+
+/* Phones: hold the largest viewport height, so the canvas does not resize
+   (and flash) each time the browser toolbar slides away. */
+@media (hover: none) and (pointer: coarse), (max-width: 1024px) {
+  .fof-scene {
+    bottom: auto;
+    height: 100vh;
+    height: 100lvh;
+  }
+}
+
+.fof-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.site-shell.blueprint.fof-template {
+  background: transparent;
+  color: #ffffff;
+}
+
+.site-shell.blueprint.fof-template .site-main {
+  position: relative;
+  z-index: 1;
+}
+
+.site-shell.blueprint.fof-template .site-header {
+  z-index: 300;
+  position: fixed;
+}
+
+.site-shell.blueprint.fof-template .sticky-contact {
+  z-index: 50;
+}
+
+.site-shell.blueprint.fof-template .scroll-line {
+  z-index: 55;
+}
+
+.site-shell.blueprint.fof-template .ai-orb {
+  z-index: 90;
+}
+
+body:has(.calc-modal) .ai-orb,
+body:has(.calc-modal) .sticky-contact,
+body:has(.calc-modal) .scroll-line,
+body:has(.enquiry-modal) .ai-orb,
+body:has(.enquiry-modal) .sticky-contact,
+body:has(.enquiry-modal) .scroll-line {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-shell.blueprint.fof-template .bp-hero,
+.site-shell.blueprint.fof-template .bp-section,
+.site-shell.blueprint.fof-template .bp-section--grey,
+.site-shell.blueprint.fof-template .bp-section--navy,
+.site-shell.blueprint.fof-template .bp-quote,
+.site-shell.blueprint.fof-template .bp-leaders-pin,
+.site-shell.blueprint.fof-template .bp-leaders-pin__sticky,
+.site-shell.blueprint.fof-template #contact.section,
+.site-shell.blueprint.fof-template .ceo-video,
+.site-shell.blueprint.fof-template .section {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .bp-hero,
+.site-shell.blueprint.fof-template .patch-hero {
+  min-height: 100svh;
+  height: 100svh;
+  max-height: 100svh;
+  background: transparent !important;
+}
+
+.site-shell.blueprint.fof-template .bp-hero__logo,
+.site-shell.blueprint.fof-template .bp-hero__aurora,
+.site-shell.blueprint.fof-template .bp-hero__ribs {
+  display: none !important;
+}
+
+/* Scene fonts */
+.site-shell.blueprint.fof-template .site-main,
+.site-shell.blueprint.fof-template .site-main p,
+.site-shell.blueprint.fof-template .site-main span,
+.site-shell.blueprint.fof-template .site-main li,
+.site-shell.blueprint.fof-template .bp-lead,
+.site-shell.blueprint.fof-template .bp-muted,
+.site-shell.blueprint.fof-template .bp-eyebrow,
+.site-shell.blueprint.fof-template .bp-kicker,
+.site-shell.blueprint.fof-template .bp-label,
+.site-shell.blueprint.fof-template .patch-hero__sub,
+.site-shell.blueprint.fof-template .patch-hero__scroll,
+.site-shell.blueprint.fof-template blockquote,
+.site-shell.blueprint.fof-template cite {
+  color: #ffffff !important;
+}
+
+.site-shell.blueprint.fof-template h1,
+.site-shell.blueprint.fof-template h2,
+.site-shell.blueprint.fof-template h3,
+.site-shell.blueprint.fof-template h4,
+.site-shell.blueprint.fof-template .bp-h2,
+.site-shell.blueprint.fof-template .patch-hero__brand,
+.site-shell.blueprint.fof-template .patch-hero__heading,
+.site-shell.blueprint.fof-template .patch-section-title,
+.site-shell.blueprint.fof-template .patch-pitch__heading,
+.site-shell.blueprint.fof-template .h-word,
+.site-shell.blueprint.fof-template .h-letter {
+  color: #ffffff !important;
+  text-shadow: 0 2px 22px rgba(3, 22, 16, 0.65);
+}
+
+.site-shell.blueprint.fof-template .bp-eyebrow,
+.site-shell.blueprint.fof-template .bp-kicker,
+.site-shell.blueprint.fof-template .contact-ui__kicker {
+  color: #3d9b6a !important;
+}
+
+/* Scene icons */
+.site-shell.blueprint.fof-template .site-main svg,
+.site-shell.blueprint.fof-template .site-main svg * ,
+.site-shell.blueprint.fof-template .bp-platform__icon,
+.site-shell.blueprint.fof-template .bp-platform__icon svg,
+.site-shell.blueprint.fof-template .contact-ui__method-icon,
+.site-shell.blueprint.fof-template .contact-ui__method-icon svg,
+.site-shell.blueprint.fof-template .contact-ui__office svg,
+.site-shell.blueprint.fof-template .sticky-contact svg,
+.site-shell.blueprint.fof-template .sticky-contact__icon {
+  color: #3d9b6a !important;
+  stroke: #3d9b6a !important;
+  fill: none !important;
+}
+
+.site-shell.blueprint.fof-template .bp-platform__icon {
+  background: rgba(61, 155, 106, 0.14) !important;
+  border: 1px solid rgba(61, 155, 106, 0.35) !important;
+  color: #3d9b6a !important;
+}
+
+.site-shell.blueprint.fof-template .contact-ui__method-icon {
+  color: #3d9b6a !important;
+  background: rgba(61, 155, 106, 0.12) !important;
+  border-color: rgba(61, 155, 106, 0.35) !important;
+}
+
+.site-shell.blueprint.fof-template .bp-btn--navy {
+  background: #ffffff !important;
+  color: #031610 !important;
+  border-color: #ffffff !important;
+}
+
+/* Hero CTAs — gold primary + clear ghost on the dark globe */
+.site-shell.blueprint.fof-template .patch-hero__actions .bp-btn {
+  min-height: 2.75rem;
+  padding: 0.75rem 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.site-shell.blueprint.fof-template .patch-hero__actions .patch-hero__cta-primary {
+  background: linear-gradient(135deg, #f0e0b8 0%, #d4b06a 48%, #b8923f 100%) !important;
+  color: #0a1f16 !important;
+  border-color: rgba(212, 176, 106, 0.65) !important;
+  box-shadow:
+    0 0 0 1px rgba(212, 176, 106, 0.35),
+    0 12px 32px rgba(212, 176, 106, 0.28);
+}
+
+.site-shell.blueprint.fof-template .patch-hero__actions .patch-hero__cta-primary:hover {
+  background: linear-gradient(135deg, #f5ebd0, #e8d5a3 40%, #d4b06a) !important;
+  color: #0a1f16 !important;
+}
+
+.site-shell.blueprint.fof-template .patch-hero__actions .patch-hero__cta-secondary {
+  background: rgba(3, 22, 16, 0.42) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.52) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.site-shell.blueprint.fof-template .patch-hero__actions .patch-hero__cta-secondary:hover {
+  background: rgba(61, 155, 106, 0.22) !important;
+  border-color: rgba(125, 206, 160, 0.65) !important;
+  color: #ffffff !important;
+}
+
+.site-shell.blueprint.fof-template .bp-btn--ghost {
+  color: #ffffff !important;
+  border-color: rgba(61, 155, 106, 0.55) !important;
+}
+
+.site-shell.blueprint.fof-template .bp-btn--ghost:hover {
+  background: rgba(125, 206, 160, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.site-shell.blueprint.fof-template .bp-why__card,
+.site-shell.blueprint.fof-template .bp-platform__card,
+.site-shell.blueprint.fof-template .bp-insights__card,
+.site-shell.blueprint.fof-template .bp-leader,
+.site-shell.blueprint.fof-template .live-charts,
+.site-shell.blueprint.fof-template .ceo-video__frame {
+  background: linear-gradient(165deg, rgba(10, 31, 22, 0.55), rgba(3, 22, 16, 0.72)) !important;
+  border: 1px solid rgba(212, 176, 106, 0.28) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.site-shell.blueprint.fof-template .bp-why__card h3,
+.site-shell.blueprint.fof-template .bp-platform__card h3,
+.site-shell.blueprint.fof-template .bp-insights__card h3,
+.site-shell.blueprint.fof-template .bp-leader__body h3,
+.site-shell.blueprint.fof-template .bp-why__card p,
+.site-shell.blueprint.fof-template .bp-platform__card p,
+.site-shell.blueprint.fof-template .bp-insights__card p,
+.site-shell.blueprint.fof-template .bp-leader__body p,
+.site-shell.blueprint.fof-template .bp-insights__card span {
+  color: #ffffff !important;
+}
+
+/* Header: logo plate #FEFEFE, dark nav + gold liquid pill */
+.site-shell.blueprint.fof-template .site-header.blueprint-header,
+.site-shell.blueprint.fof-template .site-header.blueprint-header.is-scrolled {
+  background: #fefefe !important;
+  border-bottom-color: rgba(10, 31, 22, 0.08) !important;
+}
+
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__nav > button,
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__nav .site-header__link {
+  color: rgba(10, 31, 22, 0.78) !important;
+}
+
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__nav > button.is-active,
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__nav > button:hover,
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__nav .site-header__link.is-active,
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__nav .site-header__link:hover {
+  color: #0a1f16 !important;
+}
+
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__gold-pill {
+  background: linear-gradient(135deg, #f0e0b8 0%, #d4b06a 48%, #b8923f 100%) !important;
+}
+
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__drawer,
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__toggle {
+  background: #fefefe !important;
+}
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__drawer button,
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__drawer-topic {
+  color: rgba(10, 31, 22, 0.88) !important;
+}
+
+.site-shell.blueprint.fof-template .site-header.blueprint-header .site-header__toggle span {
+  background: #0a1f16 !important;
+}
+
+/* Contact dark-scene copy */
+.site-shell.blueprint.fof-template .contact-ui__hero h2,
+.site-shell.blueprint.fof-template .contact-ui__hero p,
+.site-shell.blueprint.fof-template .contact-ui__method h3,
+.site-shell.blueprint.fof-template .contact-ui__method p,
+.site-shell.blueprint.fof-template .contact-ui__faq-head h3,
+.site-shell.blueprint.fof-template .contact-ui__faq-head p,
+.site-shell.blueprint.fof-template .contact-ui__faq-list button,
+.site-shell.blueprint.fof-template .contact-ui__faq-list button span,
+.site-shell.blueprint.fof-template .contact-ui__faq-list button i,
+.site-shell.blueprint.fof-template .contact-ui__faq-list p,
+.site-shell.blueprint.fof-template .contact-ui__footer p,
+.site-shell.blueprint.fof-template .contact-ui__footer strong,
+.site-shell.blueprint.fof-template .contact-ui__footer button,
+.site-shell.blueprint.fof-template .contact-ui__disclaimer {
+  color: #ffffff !important;
+}
+
+.site-shell.blueprint.fof-template .contact-ui__method a,
+.site-shell.blueprint.fof-template .contact-ui__text-link {
+  color: #3d9b6a !important;
+  font-weight: 600;
+}
+
+.site-shell.blueprint.fof-template .contact-ui__faq-list article {
+  border-color: rgba(61, 155, 106, 0.3) !important;
+  background: rgba(3, 22, 16, 0.55) !important;
+}
+
+/* White panels: dark ink */
+.site-shell.blueprint.fof-template .site-main .contact-ui__form,
+.site-shell.blueprint.fof-template .site-main .contact-ui__office,
+.site-shell.blueprint.fof-template .site-main .contact-ui__map-card {
+  background: #ffffff !important;
+  color: #0a1f16 !important;
+  border: 1px solid rgba(61, 155, 106, 0.35) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+}
+
+.site-shell.blueprint.fof-template .site-main .contact-ui__form h3,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form p,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form span,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form label,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form strong,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form em,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form li,
+.site-shell.blueprint.fof-template .site-main .contact-ui__office strong,
+.site-shell.blueprint.fof-template .site-main .contact-ui__office span,
+.site-shell.blueprint.fof-template .site-main .contact-ui__map-card strong,
+.site-shell.blueprint.fof-template .site-main .contact-ui__map-card span,
+.site-shell.blueprint.fof-template .site-main .contact-ui__map-card p {
+  color: #0a1f16 !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .site-main .contact-ui__form-head p,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form label em,
+.site-shell.blueprint.fof-template .site-main .contact-ui__office span {
+  color: rgba(11, 18, 32, 0.65) !important;
+}
+
+.site-shell.blueprint.fof-template .site-main .contact-ui__form input,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form textarea,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form select {
+  color: #0a1f16 !important;
+  background: #f3f8f5 !important;
+  border: 1px solid rgba(11, 18, 32, 0.2) !important;
+}
+
+.site-shell.blueprint.fof-template .site-main .contact-ui__form input::placeholder,
+.site-shell.blueprint.fof-template .site-main .contact-ui__form textarea::placeholder {
+  color: rgba(11, 18, 32, 0.4) !important;
+}
+
+.site-shell.blueprint.fof-template .site-main .contact-ui__map-card a {
+  color: #1f6b45 !important;
+  font-weight: 600;
+}
+
+/* Icons inside white cards stay dark green */
+.site-shell.blueprint.fof-template .site-main .contact-ui__form svg,
+.site-shell.blueprint.fof-template .site-main .contact-ui__office svg,
+.site-shell.blueprint.fof-template .site-main .contact-ui__map-card svg {
+  color: #1f6b45 !important;
+  stroke: #1f6b45 !important;
+}
+
+.site-shell.blueprint.fof-template .ai-orb__quick button {
+  color: #f7f1e4 !important;
+  background: #12352c !important;
+}
+
+.site-shell.blueprint.fof-template .ai-orb__msg--user {
+  color: #ffffff !important;
+}
+
+
+/* Returns section */
+.site-shell.blueprint.fof-template .returns-explorer,
+.site-shell.blueprint.fof-template .returns-explorer .eyebrow,
+.site-shell.blueprint.fof-template .returns-explorer h2,
+.site-shell.blueprint.fof-template .returns-explorer .section-lead,
+.site-shell.blueprint.fof-template .returns-explorer__note,
+.site-shell.blueprint.fof-template .returns-explorer__meta,
+.site-shell.blueprint.fof-template .returns-explorer__panel-head strong,
+.site-shell.blueprint.fof-template .returns-explorer__panel-head span {
+  color: #ffffff !important;
+}
+
+.site-shell.blueprint.fof-template .returns-explorer__panel {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(61, 155, 106, 0.35) !important;
+  color: #ffffff !important;
+}
+
+.site-shell.blueprint.fof-template .returns-explorer__bars i {
+  background: linear-gradient(180deg, #3d9b6a, #3d9b6a) !important;
+}
+
+.site-shell.blueprint.fof-template .returns-explorer__actions .btn,
+.site-shell.blueprint.fof-template .returns-explorer__actions .btn--gold {
+  background: linear-gradient(135deg, #f0e0b8, #d4b06a 55%, #b8923f) !important;
+  color: #0a1f16 !important;
+  border-color: rgba(212, 176, 106, 0.9) !important;
+  font-weight: 650;
+}
+
+.site-shell.blueprint.fof-template .calc-guide__bubble strong {
+  color: #f0e0b8 !important;
+}
+
+.site-shell.blueprint.fof-template .calc-guide__bubble span,
+.site-shell.blueprint.fof-template .calc-guide__bubble p {
+  color: rgba(247, 241, 228, 0.85) !important;
+}
+
+.site-shell.blueprint.fof-template .returns-explorer__actions .btn svg {
+  color: #031610 !important;
+  stroke: #031610 !important;
+}
+
+/* Calculator modal (portaled to body — not under .site-shell) */
+.calc-modal__panel {
+  background: #ffffff !important;
+  color: #0a1f16 !important;
+}
+
+.calc-modal__panel h2,
+.calc-modal__panel h3,
+.calc-modal__panel p,
+.calc-modal__panel label,
+.calc-modal__panel span,
+.calc-modal__panel strong {
+  color: #0a1f16 !important;
+  text-shadow: none !important;
+}
+
+.calc-modal__close {
+  color: #0a1f16 !important;
+  background: #fff !important;
+}
+
+/* Journey chapters stay readable on glass scene */
+.site-shell.blueprint.fof-template .cine-chapter__title,
+.site-shell.blueprint.fof-template .cine-chapter__line,
+.site-shell.blueprint.fof-template .india-cine__statement,
+.site-shell.blueprint.fof-template .journey-close__line,
+.site-shell.blueprint.fof-template .portal-lux__title,
+.site-shell.blueprint.fof-template .intel-map__title {
+  color: #ffffff !important;
+  text-shadow: 0 2px 22px rgba(3, 22, 16, 0.55);
+}
+
+@media (max-width: 800px) {
+  .fof-scene {
+    /* Keep pattern visible but don’t let it dominate / clip UI */
+    opacity: 0.92;
+  }
+
+  .site-shell.blueprint.fof-template .site-main {
+    padding-bottom: max(4.5rem, calc(env(safe-area-inset-bottom, 0px) + 3.5rem));
+  }
+
+  .site-shell.blueprint.fof-template .sticky-contact {
+    right: 0.65rem;
+    bottom: max(5.6rem, calc(env(safe-area-inset-bottom, 0px) + 4.8rem));
+    top: auto;
+    transform: none;
+  }
+
+  .site-shell.blueprint.fof-template .ai-orb {
+    right: 0.65rem;
+    bottom: max(1.1rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem));
+  }
+
+  .site-shell.blueprint.fof-template .bp-leader__photo {
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .site-shell.blueprint.fof-template .site-main h1,
+  .site-shell.blueprint.fof-template .site-main h2,
+  .site-shell.blueprint.fof-template .site-main h3,
+  .site-shell.blueprint.fof-template .site-main p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fof-scene {
+    display: none;
+  }
+
+  .site-shell.blueprint.fof-template {
+    background: #031610;
+  }
+}

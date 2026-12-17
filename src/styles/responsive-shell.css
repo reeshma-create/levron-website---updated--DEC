@@ -1,0 +1,630 @@
+/* Global shell: sticky header + responsive / no-overlap across devices */
+
+:root {
+  --header-h: 76px;
+  --header-offset: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  --float-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  --float-bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.site-shell.blueprint.fof-template,
+.site-shell.blueprint.fof-template .site-main,
+.site-shell.blueprint.fof-template .cine-journey {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 900px) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* —— Header always fixed & visible after boot —— */
+.site-header,
+.site-header.blueprint-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 300 !important;
+  padding-top: env(safe-area-inset-top, 0px);
+  transform: none !important;
+  will-change: auto;
+  overflow: visible;
+}
+
+.site-shell.is-booted .site-header,
+.site-shell.is-booted .site-header.blueprint-header {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+
+.site-header__bar {
+  height: var(--header-h);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+
+.site-main {
+  padding-top: var(--header-offset) !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Anchors land flush under the sticky header (JS scroll uses the same offset) */
+#home {
+  scroll-margin-top: 0;
+}
+
+#about,
+#uae-advantage,
+#growth,
+#why-levron,
+#why-india,
+#why-indian-real-estate,
+#why-real-estate,
+#why-assets,
+#levron-model,
+#levron-products,
+#investment-calculator,
+#aif,
+#credit-linked-note,
+#platform,
+#leadership,
+#portal,
+#contact,
+#outlook,
+#returns,
+#world,
+#philosophy,
+[id^='why-'],
+[id^='platform-'],
+[id^='leader-'] {
+  scroll-margin-top: var(--header-offset);
+}
+
+/* Full-frame sections — open as one screen, not half-and-half */
+#growth.india-cine--film,
+#why-india.re-content,
+#why-real-estate.re-content,
+#why-levron.bim-section,
+#why-levron.bp-section,
+#levron-products.bim-section,
+#investment-calculator.returns-explorer,
+#outlook.intel-map,
+#platform.platform-section,
+#platform.bp-section {
+  min-height: calc(100svh - var(--header-offset));
+  box-sizing: border-box;
+}
+
+#contact.section--contact-ui {
+  min-height: 0;
+  padding-top: clamp(1.15rem, 2.5vh, 1.75rem);
+  padding-bottom: clamp(1.15rem, 2.5vh, 1.75rem);
+}
+
+#contact .contact-ui {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-top: 0;
+}
+
+/* Map: keep chrome + stage + floor inside one viewport frame */
+#outlook.intel-map,
+#platform.platform-section > .intel-map {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(1rem, 2.5vh, 1.75rem) !important;
+  padding-bottom: clamp(1rem, 2.5vh, 1.75rem) !important;
+  overflow: hidden;
+}
+
+#outlook.intel-map .intel-map__chrome,
+#platform.platform-section > .intel-map .intel-map__chrome {
+  margin-bottom: 0.75rem;
+}
+
+#outlook.intel-map .intel-map__stage,
+#platform.platform-section > .intel-map .intel-map__stage {
+  max-height: min(48vh, 480px);
+  width: min(1220px, calc(100% - 1.5rem));
+  flex: 0 1 auto;
+}
+
+#outlook.intel-map .intel-map__floor,
+#platform.platform-section > .intel-map .intel-map__floor {
+  margin-top: 0.65rem;
+}
+
+#outlook.intel-map .intel-map__bridge,
+#outlook.intel-map .intel-map__disclaimer {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+/* Sticky cinematic stages sit under the header, never over it */
+.india-cine__sticky,
+.portal-lux__sticky,
+.bp-leaders-pin__sticky {
+  top: var(--header-offset) !important;
+  min-height: calc(100svh - var(--header-offset)) !important;
+  z-index: 1;
+}
+
+.india-cine__stage {
+  min-height: calc(100svh - var(--header-offset));
+}
+
+/* Floating UI — dedicated lanes, no stacking fights */
+.sticky-contact {
+  z-index: 80 !important;
+}
+
+.ai-orb {
+  z-index: 75 !important;
+}
+
+.scroll-line {
+  z-index: 55 !important;
+  pointer-events: none;
+}
+
+.fof-scene {
+  z-index: 0 !important;
+}
+
+/* —— Tablet (portrait / small laptop) —— */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .site-header.blueprint-header .site-header__nav > button,
+  .site-header.blueprint-header .site-header__nav .site-header__link {
+    padding: 0.38rem 0.45rem;
+    font-size: 0.76rem;
+  }
+
+  .site-header.blueprint-header .site-header__logo {
+    width: auto !important;
+    max-width: min(48vw, 180px) !important;
+    height: 48px !important;
+    max-height: 48px !important;
+  }
+
+  .bp-why__grid,
+  .bp-platform__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intel-map__floor {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intel-map__floor-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* —— Mobile & small tablet —— */
+@media (max-width: 900px) {
+  #outlook.intel-map,
+  #contact.section--contact-ui,
+  #platform.bp-section,
+  #why-levron.bp-section {
+    min-height: auto;
+    overflow: visible;
+  }
+
+  #outlook.intel-map .intel-map__stage {
+    max-height: min(42vh, 320px);
+  }
+
+  .site-header.blueprint-header .site-header__gold-pill {
+    display: none !important;
+  }
+
+  .site-header.blueprint-header .site-header__nav {
+    display: none !important;
+  }
+
+  .site-header.blueprint-header .site-header__dropdown {
+    display: none !important;
+  }
+
+  .site-header.blueprint-header .site-header__toggle {
+    display: grid !important;
+    margin-left: auto;
+  }
+
+  .site-header.blueprint-header.is-open .site-header__drawer {
+    display: flex !important;
+    max-height: min(78dvh, 36rem);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-header.blueprint-header .site-header__drawer > button {
+    min-height: 2.35rem;
+  }
+
+  .site-header.blueprint-header .site-header__bar {
+    padding-inline: max(0.85rem, env(safe-area-inset-left, 0px))
+      max(0.85rem, env(safe-area-inset-right, 0px));
+  }
+
+  .bp-why__grid,
+  .bp-platform__grid,
+  .bp-insights__grid,
+  .bp-about__grid,
+  .bp-platform__stage,
+  .intel-map__floor,
+  .phil-chapter__grid,
+  .portal-lux__grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .bp-why__card,
+  .bp-platform__card,
+  .bp-insights__card {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+    overflow-wrap: break-word;
+    padding: 1.25rem 1.1rem !important;
+  }
+
+  .bp-why__card p,
+  .bp-platform__card p,
+  .site-shell.blueprint.fof-template .cine-journey .bp-why__card p {
+    max-width: none !important;
+    font-size: 0.95rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .bp-why__card h3,
+  .bp-platform__card h3 {
+    font-size: clamp(1.15rem, 4.5vw, 1.35rem) !important;
+  }
+
+  .bp-leader-card,
+  .bp-leader {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bp-leader-card__bio {
+    overflow-wrap: break-word;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .bp-leaders-show .bp-inner,
+  .bp-section .bp-inner {
+    width: min(1100px, calc(100% - 1.35rem));
+  }
+
+  .contact-ui__card,
+  .portal-lux__card {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .intel-map__chrome {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .intel-map__chrome-right {
+    justify-items: start;
+    width: 100%;
+  }
+
+  .intel-map__tabs {
+    justify-content: flex-start;
+    max-width: 100%;
+  }
+
+  .intel-map__stage {
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .intel-map__focus-card {
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    width: auto;
+    max-width: none;
+  }
+
+  /* Phone/tablet Growth: breathe like Mac — clear lanes, less stacking */
+  .india-cine__stage {
+    padding-bottom: 0.5rem;
+  }
+
+  .india-cine__copy {
+    top: max(4.85rem, calc(var(--header-offset, 4.25rem) + 0.25rem));
+    left: 2.85rem;
+    right: 1.1rem;
+    bottom: auto;
+    max-width: min(22rem, calc(100% - 3.5rem));
+  }
+
+  .india-cine__statement {
+    max-width: min(20ch, 92%);
+    font-size: clamp(1.4rem, 6vw, 1.9rem);
+    line-height: 1.2;
+  }
+
+  .india-cine__chapter-title {
+    font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+    margin-bottom: 0.35rem;
+  }
+
+  .india-cine__kicker {
+    margin-bottom: 0.55rem;
+  }
+
+  .india-cine__progress {
+    margin-top: 0.65rem;
+    max-width: 10rem;
+  }
+
+  /* Inset card — not edge-to-edge / congested */
+  .india-cine__research {
+    top: auto !important;
+    left: 1rem !important;
+    right: 1rem !important;
+    bottom: max(5.85rem, calc(env(safe-area-inset-bottom, 0px) + 5.15rem)) !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: min(40vh, 18.5rem) !important;
+    height: auto !important;
+    transform: none !important;
+    padding: 1rem 1.05rem !important;
+    border-radius: 1rem !important;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .india-cine__research-eyebrow {
+    font-size: 0.76rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .india-cine__research-stat {
+    margin-bottom: 0.55rem !important;
+    padding-bottom: 0.55rem !important;
+  }
+
+  .india-cine__research-stat-num {
+    font-size: clamp(1.95rem, 6.4vw, 2.35rem) !important;
+  }
+
+  .india-cine__research-stat-label {
+    font-size: 0.9rem !important;
+  }
+
+  .india-cine__research-body {
+    font-size: 1rem !important;
+    line-height: 1.48 !important;
+    margin-bottom: 0.55rem !important;
+  }
+
+  .india-cine__research-list {
+    gap: 0.45rem !important;
+  }
+
+  .india-cine__research-list li {
+    font-size: 0.94rem !important;
+    line-height: 1.42 !important;
+  }
+
+  .india-cine__chart,
+  .india-cine__threshold {
+    margin-bottom: 0.55rem !important;
+    padding: 0.55rem 0.6rem !important;
+  }
+
+  .india-cine__rail {
+    left: max(0.55rem, env(safe-area-inset-left, 0px));
+    width: auto;
+    gap: 0.7rem;
+  }
+
+  .india-cine__tick-label {
+    display: none !important;
+  }
+
+  .india-cine__stepper {
+    left: max(2.65rem, calc(env(safe-area-inset-left, 0px) + 2.4rem)) !important;
+    bottom: max(0.9rem, calc(env(safe-area-inset-bottom, 0px) + 0.7rem)) !important;
+    padding: 0.28rem 0.35rem !important;
+  }
+
+  .india-cine__step-scroll {
+    display: none !important;
+  }
+
+  .india-cine--scroll {
+    --growth-chapter-vh: 1.05;
+  }
+
+  .india-cine__threshold,
+  .india-cine__chart {
+    max-width: 100%;
+  }
+
+  /* Large phones / small tablets: same top line as Mac */
+  @media (min-width: 640px) {
+    .india-cine__stage {
+      --india-panel-top: max(5.25rem, calc(var(--header-offset, 4.25rem) + 0.65rem));
+    }
+
+    .india-cine__copy {
+      top: var(--india-panel-top) !important;
+      bottom: auto !important;
+      left: 3rem !important;
+      right: min(48%, 22rem) !important;
+      max-width: 22rem;
+    }
+
+    .india-cine__research {
+      top: var(--india-panel-top) !important;
+      right: 1.5rem !important;
+      left: auto !important;
+      bottom: auto !important;
+      width: min(21rem, 44vw) !important;
+      max-height: min(64vh, calc(100% - 9rem)) !important;
+    }
+
+    .india-cine__stepper {
+      left: max(3rem, 8vw) !important;
+    }
+  }
+
+  .india-cine__threshold-scale {
+    gap: 0.35rem;
+    font-size: 0.55rem;
+  }
+
+  .india-cine__scroll-pet {
+    display: none !important;
+  }
+
+  .fof-scene {
+    opacity: 0.92;
+  }
+
+  /* Floats: Palm bottom-right, Contact above it, scroll-line clear */
+  .sticky-contact {
+    top: auto !important;
+    right: var(--float-right) !important;
+    bottom: calc(var(--float-bottom) + 5.5rem) !important;
+    transform: none !important;
+  }
+
+  .ai-orb {
+    right: var(--float-right) !important;
+    bottom: var(--float-bottom) !important;
+    left: auto !important;
+  }
+
+  .ai-orb__peek {
+    max-width: min(12.5rem, calc(100vw - 5.5rem));
+  }
+
+  .scroll-line {
+    display: none !important;
+  }
+
+  .site-main {
+    padding-bottom: max(5.5rem, calc(env(safe-area-inset-bottom, 0px) + 4.5rem));
+  }
+
+  .bp-h2,
+  .patch-section-title,
+  .cine-chapter__title,
+  .intel-map__title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .bp-inner,
+  .cine-chapter__inner {
+    width: min(1100px, calc(100% - 1.5rem));
+  }
+}
+
+/* —— Narrow phones —— */
+@media (max-width: 480px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  .site-header__logo {
+    width: auto !important;
+    max-width: min(52vw, 156px) !important;
+    height: 46px !important;
+    max-height: 46px !important;
+  }
+
+  .bp-why__grid,
+  .bp-platform__grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .india-cine__copy {
+    left: 2.65rem;
+    right: 1rem;
+    top: max(4.55rem, calc(var(--header-offset, 4rem) + 0.2rem));
+    bottom: auto;
+    max-width: min(20rem, calc(100% - 3.25rem));
+  }
+
+  .india-cine__statement {
+    max-width: min(18ch, 90%);
+    font-size: clamp(1.22rem, 6.2vw, 1.55rem);
+  }
+
+  .india-cine__research {
+    left: 0.9rem !important;
+    right: 0.9rem !important;
+    bottom: max(5.65rem, calc(env(safe-area-inset-bottom, 0px) + 4.95rem)) !important;
+    max-height: min(38vh, 17.5rem) !important;
+    padding: 0.95rem 1rem !important;
+  }
+
+  .india-cine__pager-btn {
+    min-width: 3.1rem;
+    min-height: 2.4rem;
+    padding: 0.42rem 0.55rem;
+  }
+
+  .intel-map__pin.is-active {
+    width: min(220px, calc(100% - 1.5rem));
+  }
+
+  .sticky-contact__label {
+    font-size: 0.68rem;
+  }
+
+  .site-header.blueprint-header.is-open .site-header__drawer {
+    max-height: min(82dvh, 40rem);
+  }
+}
+
+/* —— Large desktop breathing room —— */
+@media (min-width: 1400px) {
+  .site-header__bar {
+    width: min(1280px, 100%);
+  }
+}
+
+/* Open mobile drawer above scene / sticky chapters */
+.site-header.is-open {
+  z-index: 320 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header.blueprint-header .site-header__gold-pill {
+    transition: none !important;
+  }
+}

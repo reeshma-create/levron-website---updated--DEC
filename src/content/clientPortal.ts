@@ -1,0 +1,23 @@
+export const clientPortal = {
+  id: 'portal',
+  label: 'Access',
+  title: 'Private Subscriber Access',
+  line: 'An exclusive environment for long term partners and subscribers.',
+  badge: 'Preview · Access by invitation',
+  enterHint: 'Scroll to enter',
+  enterCta: 'Begin subscriber access',
+  loginLabel: 'Secure Login',
+  clientIdLabel: 'Subscriber ID',
+  passwordLabel: 'Password',
+  authNote: 'Illustrative access sequence. Not a live login.',
+  modules: [
+    'Portfolio Overview',
+    'Investment Allocation',
+    'Performance',
+    'Investment Reports',
+    'Document Vault',
+    'Statements',
+    'Announcements',
+  ],
+  previewNote: 'Illustrative interface only. Not live account data.',
+} as const

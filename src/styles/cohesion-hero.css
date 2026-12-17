@@ -1,0 +1,641 @@
+/**
+ * Cohesion home hero — exact template layout (https://cohesion.framer.ai)
+ * Palm replaces portrait; green accents replace orange.
+ */
+
+.cohesion-why {
+  background: #f3f2ee;
+}
+
+.cohesion-hero {
+  position: relative;
+  min-height: min(105svh, 960px);
+  padding: clamp(5rem, 12vh, 7rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 6vh, 4rem);
+  overflow: clip;
+  background: #f3f2ee;
+}
+
+.cohesion-hero__stage-wrap {
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* —— Moving letter marquee (Cohesion LARRY effect → WHY · LEVRON) —— */
+.cohesion-marquee {
+  position: absolute;
+  inset: 22% 0 auto;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cohesion-marquee--static {
+  inset: 30% 0 auto;
+  text-align: center;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(4rem, 16vw, 10rem);
+  font-weight: 800;
+  color: rgba(17, 17, 17, 0.08);
+}
+
+.cohesion-marquee__row {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  white-space: nowrap;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(5.5rem, 19vw, 14rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: #111111;
+  opacity: 0.07;
+}
+
+.cohesion-marquee__row span {
+  padding-right: 0.35em;
+}
+
+.cohesion-marquee__row--a {
+  animation: cohesion-marquee-left 26s linear infinite;
+}
+
+.cohesion-marquee__row--b {
+  margin-top: -0.08em;
+  opacity: 0.045;
+  animation: cohesion-marquee-right 32s linear infinite;
+}
+
+@keyframes cohesion-marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes cohesion-marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.cohesion-stagger {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.cohesion-stagger__char {
+  transform-origin: 50% 100%;
+}
+
+.cohesion-hero__rotate-char {
+  white-space: pre;
+}
+
+.cohesion-hero__stage {
+  position: relative;
+  z-index: 1;
+  max-width: min(68rem, 100%);
+  min-height: clamp(34rem, 72vh, 44rem);
+  margin-inline: auto;
+}
+
+.cohesion-hero__head {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  margin-bottom: clamp(0.5rem, 2vh, 1rem);
+}
+
+.cohesion-hero__title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2em 0.28em;
+  line-height: 0.95;
+}
+
+.cohesion-hero__greeting {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(2.4rem, 6.5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.cohesion-hero__name {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.cohesion-hero__subtitle {
+  margin: 0.55rem 0 0;
+  min-height: 1.6em;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 500;
+  color: #6b6b6b;
+}
+
+.cohesion-hero__rotate-slot {
+  display: inline-grid;
+  place-items: center;
+  min-width: 12ch;
+}
+
+.cohesion-hero__rotate-word {
+  grid-area: 1 / 1;
+}
+
+/* —— Center portrait tile (palm) —— */
+.cohesion-hero__portrait {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  margin-top: clamp(0.5rem, 2vh, 1.25rem);
+}
+
+.cohesion-hero__portrait-tile {
+  width: min(42vw, 15.5rem);
+  aspect-ratio: 1;
+  border-radius: clamp(1.35rem, 3vw, 2rem);
+  background: linear-gradient(145deg, #1a5c3a 0%, #0a1f16 55%, #062a18 100%);
+  box-shadow:
+    0 28px 60px rgba(17, 17, 17, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cohesion-hero__palm {
+  width: 72%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.22));
+}
+
+.cohesion-hero__proof {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+}
+
+.cohesion-hero__avatars {
+  display: flex;
+}
+
+.cohesion-hero__avatar {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-left: -0.35rem;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(145deg, #3d9b6a, #1a5c3a);
+}
+
+.cohesion-hero__avatar:first-child {
+  margin-left: 0;
+}
+
+.cohesion-hero__proof p {
+  margin: 0;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #6b6b6b;
+  white-space: nowrap;
+}
+
+.cohesion-hero__cta {
+  position: relative;
+  z-index: 4;
+  display: block;
+  margin: clamp(1.35rem, 3vh, 2rem) auto 0;
+  padding: 0.95rem 1.85rem;
+  border: 0;
+  border-radius: 999px;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  font-weight: 600;
+  color: #111111;
+  background: #ffffff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 16px 40px rgba(17, 17, 17, 0.12);
+  cursor: pointer;
+  transition: box-shadow 0.25s ease;
+}
+
+.cohesion-hero__cta:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 22px 48px rgba(17, 17, 17, 0.16);
+}
+
+/* —— Floating 3D shapes —— */
+.cohesion-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cohesion-shape {
+  position: absolute;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+
+.cohesion-shape__body {
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.cohesion-shape--1 {
+  top: 10%;
+  left: 8%;
+}
+
+.cohesion-shape--2 {
+  top: 42%;
+  left: 5%;
+}
+
+.cohesion-shape--3 {
+  bottom: 20%;
+  left: 10%;
+}
+
+.cohesion-shape--4 {
+  top: 12%;
+  right: 7%;
+}
+
+.cohesion-shape--5 {
+  top: 44%;
+  right: 5%;
+}
+
+.cohesion-shape--6 {
+  bottom: 18%;
+  right: 9%;
+}
+
+/* Gold pyramid */
+.cohesion-shape--pyramid .cohesion-shape__body {
+  width: 0;
+  height: 0;
+  border-left: 2.1rem solid transparent;
+  border-right: 2.1rem solid transparent;
+  border-bottom: 3.4rem solid #d4b06a;
+  filter: drop-shadow(0 12px 20px rgba(184, 146, 63, 0.35));
+  transform: rotate(-18deg) rotateX(18deg) rotateY(-24deg);
+}
+
+/* Cream / emerald sphere */
+.cohesion-shape--sphere .cohesion-shape__body {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fcfcfc, #f7f1e4 58%, #1a5240 100%);
+  box-shadow: 0 16px 28px rgba(4, 63, 46, 0.28);
+}
+
+/* Emerald cylinder */
+.cohesion-shape--cylinder .cohesion-shape__body {
+  width: 2.2rem;
+  height: 3.8rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, #1a5240 0%, #123028 55%, #043f2e 100%);
+  box-shadow: 0 16px 28px rgba(4, 63, 46, 0.32);
+  transform: rotate(12deg) rotateY(22deg);
+}
+
+/* Gold star */
+.cohesion-shape--star .cohesion-shape__body {
+  width: 3.6rem;
+  height: 3.6rem;
+  background: linear-gradient(145deg, #e8d5a3, #d4b06a 55%, #b8923f 100%);
+  clip-path: polygon(
+    50% 0%,
+    61% 33%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 72%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 33%
+  );
+  filter: drop-shadow(0 14px 22px rgba(184, 146, 63, 0.35));
+  transform: rotate(8deg);
+}
+
+/* Rounded cubes */
+.cohesion-shape--cube .cohesion-shape__body {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  transform: rotate(16deg) rotateX(24deg) rotateY(-18deg);
+}
+
+.cohesion-shape--green .cohesion-shape__body {
+  background: linear-gradient(145deg, #f7f1e4, #1a5240 52%, #043f2e 100%);
+  box-shadow: 0 16px 28px rgba(4, 63, 46, 0.32);
+}
+
+.cohesion-shape--yellow .cohesion-shape__body {
+  background: linear-gradient(145deg, #e8d5a3, #d4b06a 52%, #b8923f 100%);
+  box-shadow: 0 16px 28px rgba(184, 146, 63, 0.32);
+}
+
+/* Services block follows hero */
+.cohesion-flow--services {
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+@media (max-width: 900px) {
+  .cohesion-hero {
+    min-height: auto;
+    padding-top: clamp(4.5rem, 14vw, 6rem);
+  }
+
+  .cohesion-marquee__row {
+    font-size: clamp(3.5rem, 24vw, 6rem);
+  }
+
+  .cohesion-hero__stage {
+    min-height: auto;
+  }
+
+  .cohesion-shape--1 {
+    top: 6%;
+    left: 2%;
+    transform: scale(0.72);
+  }
+
+  .cohesion-shape--2 {
+    top: 38%;
+    left: 0;
+    transform: scale(0.68);
+  }
+
+  .cohesion-shape--3 {
+    bottom: 28%;
+    left: 2%;
+    transform: scale(0.7);
+  }
+
+  .cohesion-shape--4 {
+    top: 8%;
+    right: 0;
+    transform: scale(0.72);
+  }
+
+  .cohesion-shape--5 {
+    top: 40%;
+    right: -1%;
+    transform: scale(0.68);
+  }
+
+  .cohesion-shape--6 {
+    bottom: 26%;
+    right: 1%;
+    transform: scale(0.7);
+  }
+
+  .cohesion-hero__proof p {
+    white-space: normal;
+    max-width: 14ch;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 520px) {
+  .cohesion-shape {
+    opacity: 0.85;
+    transform: scale(0.58) !important;
+  }
+
+  .cohesion-hero__title {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cohesion-shape {
+    animation: none !important;
+  }
+}
+
+/* —— Why LEVRON variant — Refero sage editorial (dark cinematic retired) —— */
+.cohesion-hero--why-levron {
+  min-height: min(88svh, 820px);
+  padding-block: clamp(4.5rem, 11vh, 6.5rem);
+  background:
+    radial-gradient(ellipse 50% 40% at 90% 8%, rgba(212, 176, 106, 0.22), transparent 55%),
+    linear-gradient(165deg, #f7f1e4 0%, #f3ebda 50%, #fcfcfc 100%);
+  color: #043f2e;
+}
+
+.cohesion-hero--why-levron .cohesion-marquee {
+  inset: 42% 0 auto;
+  z-index: 0;
+}
+
+.cohesion-hero--why-levron .cohesion-marquee__row {
+  font-size: clamp(4.5rem, 15vw, 11rem);
+  color: rgba(4, 63, 46, 0.34);
+  opacity: 1;
+}
+
+.cohesion-hero--why-levron .cohesion-marquee--static {
+  color: rgba(4, 63, 46, 0.32);
+}
+
+.cohesion-hero__stage-wrap--why {
+  position: relative;
+  z-index: 3;
+}
+
+.cohesion-hero--why-levron .cohesion-shapes {
+  z-index: 1;
+  opacity: 0.55;
+}
+
+.cohesion-hero--why-levron .cohesion-shape {
+  transform: scale(0.68);
+}
+
+.cohesion-hero--why-levron .cohesion-shape--1 {
+  top: 14%;
+  left: 6%;
+}
+
+.cohesion-hero--why-levron .cohesion-shape--4 {
+  top: 16%;
+  right: 6%;
+}
+
+.cohesion-hero--why-levron .cohesion-shape--3 {
+  bottom: 22%;
+  left: 8%;
+}
+
+.cohesion-hero--why-levron .cohesion-shape--6 {
+  bottom: 20%;
+  right: 8%;
+}
+
+.cohesion-hero--why-levron .cohesion-shape--2,
+.cohesion-hero--why-levron .cohesion-shape--5 {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cohesion-hero__stage--why {
+  position: relative;
+  z-index: 4;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.5vh, 1.35rem);
+  padding-block: clamp(2rem, 8vh, 4rem);
+  text-align: center;
+}
+
+.cohesion-hero--why-levron .cohesion-hero__subtitle--why {
+  position: relative;
+  z-index: 4;
+  margin: 0;
+  max-width: 14ch;
+  font-family: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 5.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.031em;
+  text-align: center;
+  color: #043f2e;
+  font-weight: 400;
+}
+
+.cohesion-hero--why-levron .cohesion-hero__proof--why {
+  position: relative;
+  z-index: 4;
+  margin: 0;
+  background: #fcfcfc;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 16px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.cohesion-hero--why-levron .cohesion-hero__proof--why p {
+  color: #242423;
+}
+
+.cohesion-hero--why-levron .cohesion-hero__avatar {
+  border-color: #000000;
+  background: #043f2e;
+  color: #fcfcfc;
+}
+
+.cohesion-hero--why-levron .cohesion-hero__cta--why {
+  position: relative;
+  z-index: 4;
+  margin: 0;
+  color: #0a1f16;
+  background: #d4b06a;
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.cohesion-hero--why-levron .cohesion-hero__cta--why:hover {
+  background: #043f2e;
+  color: #f7f1e4;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .cohesion-hero--why-levron {
+    min-height: min(78svh, 680px);
+  }
+
+  .cohesion-hero--why-levron .cohesion-marquee {
+    inset: 46% 0 auto;
+  }
+
+  .cohesion-hero--why-levron .cohesion-marquee__row {
+    font-size: clamp(3.2rem, 22vw, 5.5rem);
+  }
+
+  .cohesion-hero--why-levron .cohesion-shape {
+    transform: scale(0.52);
+    opacity: 0.45;
+  }
+}
+
+/* Cream / emerald / gold floating shapes (Why LEVRON) */
+.cohesion-shapes--cream-green .cohesion-shape--pyramid .cohesion-shape__body {
+  border-bottom-color: #1a5240;
+  filter: drop-shadow(0 12px 20px rgba(4, 63, 46, 0.28));
+}
+
+.cohesion-shapes--cream-green .cohesion-shape--sphere .cohesion-shape__body {
+  background: radial-gradient(circle at 32% 28%, #fcfcfc, #f7f1e4 58%, #d4b06a 100%);
+  box-shadow: 0 16px 28px rgba(184, 146, 63, 0.28);
+}
+
+.cohesion-shapes--cream-green .cohesion-shape--cylinder .cohesion-shape__body {
+  background: linear-gradient(180deg, #f7f1e4 0%, #1a5240 55%, #043f2e 100%);
+  box-shadow: 0 16px 28px rgba(4, 63, 46, 0.28);
+}
+
+.cohesion-shapes--cream-green .cohesion-shape--star .cohesion-shape__body {
+  background: linear-gradient(145deg, #e8d5a3, #d4b06a 55%, #b8923f 100%);
+  filter: drop-shadow(0 14px 22px rgba(184, 146, 63, 0.28));
+}
+
+.cohesion-shapes--cream-green .cohesion-shape--green .cohesion-shape__body {
+  background: linear-gradient(145deg, #f7f1e4, #123028 52%, #043f2e 100%);
+  box-shadow: 0 16px 28px rgba(4, 63, 46, 0.3);
+}
+
+.cohesion-shapes--cream-green .cohesion-shape--yellow .cohesion-shape__body {
+  background: linear-gradient(145deg, #f7f1e4, #e8d5a3 52%, #d4b06a 100%);
+  box-shadow: 0 16px 28px rgba(212, 176, 106, 0.28);
+}

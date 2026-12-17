@@ -1,0 +1,309 @@
+/**
+ * Why LEVRON — Why Real Estate–matched cream band + running letters + 2×2 cards.
+ */
+
+#why-levron.why-levron-launch,
+.refero-experience #why-levron.why-levron-launch.bim-section {
+  --wl-radius-card: 1.25rem;
+  --wl-ink: #0a1f16;
+  --wl-mist: #1a3328;
+  --wl-gold: #d4b06a;
+  --wl-gold-deep: #b8923f;
+  --wl-cream: #f7f1e4;
+  --wl-paper: #ffffff;
+  --wl-forest: #043f2e;
+  --font-wl: Outfit, Inter, system-ui, sans-serif;
+  --font-wl-display: Fraunces, 'Source Serif 4', Georgia, serif;
+  background:
+    radial-gradient(90% 60% at 92% 8%, rgba(212, 176, 106, 0.1), transparent 50%),
+    linear-gradient(180deg, #f7f1e4 0%, #f4ecdc 100%) !important;
+  padding: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 7vh, 4.5rem) !important;
+  overflow: clip;
+  border-top: 1px solid rgba(10, 31, 22, 0.14);
+}
+
+/* Kill faded atmos / old chrome — keep moving title marquee */
+#why-levron.why-levron-launch--stack-only .wl-atmos,
+#why-levron.why-levron-launch--stack-only .wl-launch__tag,
+#why-levron.why-levron-launch--stack-only .bim-why__pin,
+#why-levron.why-levron-launch--stack-only .portavia-edge__rail,
+#why-levron.why-levron-launch--stack-only .bim-rail,
+#why-levron.why-levron-launch--stack-only .wl-stage-glow,
+#why-levron.why-levron-launch--stack-only .wl-strida-float {
+  display: none !important;
+}
+
+/* Running letters — match Why Real Estate marquee exactly */
+#why-levron.why-levron-launch .wl-title-marquee,
+#why-levron.why-levron-launch .why-levron-marquee-wrap,
+.refero-experience #why-levron.why-levron-launch .wl-title-marquee,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-title-marquee {
+  display: block !important;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(5.5rem, 14vw, 9rem);
+  max-height: clamp(5.5rem, 14vw, 9rem);
+  margin: 0 0 clamp(1rem, 2.5vh, 1.75rem);
+  border-bottom: 1px solid rgba(4, 63, 46, 0.12);
+  pointer-events: none;
+}
+
+#why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee,
+.refero-experience #why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row,
+#why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row span,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row span {
+  display: flex !important;
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(3.75rem, 12vw, 8.25rem) !important;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: rgba(4, 63, 46, 0.42) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  visibility: visible !important;
+  white-space: nowrap;
+}
+
+#why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row--a,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row--a {
+  animation: cohesion-marquee-left 26s linear infinite !important;
+}
+
+#why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row--b {
+  display: none !important;
+}
+
+#why-levron.why-levron-launch .wl-launch {
+  position: relative;
+  z-index: 2;
+  width: min(72rem, calc(100% - 2rem));
+  margin-inline: auto;
+  min-height: 0;
+}
+
+#why-levron.why-levron-launch .wl-launch__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+  width: 100%;
+  margin: 0;
+}
+
+#why-levron.why-levron-launch .wl-launch__head {
+  width: 100%;
+}
+
+#why-levron.why-levron-launch .wl-launch__lead-panel {
+  margin: 0;
+  padding: clamp(1.15rem, 2.7vw, 1.75rem) clamp(1rem, 2.5vw, 2rem);
+  border-left: 2px solid rgba(184, 146, 63, 0.68);
+  border-block: 1px solid rgba(4, 63, 46, 0.14);
+  background: linear-gradient(90deg, rgba(212, 176, 106, 0.08), transparent 72%);
+}
+
+#why-levron.why-levron-launch .wl-launch__lead,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-launch__lead {
+  margin: 0;
+  max-width: 56ch;
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-size: clamp(0.675rem, 1.3vw, 1rem) !important;
+  font-weight: 400;
+  line-height: 1.3 !important;
+  letter-spacing: -0.018em !important;
+  color: #043f2e !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+#why-levron.why-levron-launch .wl-launch__grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2vw, 1.35rem);
+  width: 100%;
+}
+
+/* Light cream/gold-beige cards — same family as Why Real Estate paper frames */
+#why-levron.why-levron-launch .wl-seat-card {
+  min-width: 0;
+}
+
+#why-levron.why-levron-launch .wl-seat-card__shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--wl-radius-card);
+  overflow: hidden;
+  background: #fcf8ef !important;
+  border: 1px solid rgba(4, 63, 46, 0.16) !important;
+  box-shadow:
+    0 1px 0 rgba(10, 31, 22, 0.04),
+    0 14px 32px rgba(10, 31, 22, 0.06);
+  color: #043f2e !important;
+}
+
+#why-levron.why-levron-launch .wl-seat-card__media {
+  position: relative;
+  height: 7.5rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #f3e8d4 !important;
+  border-bottom: 1px solid rgba(4, 63, 46, 0.1);
+}
+
+#why-levron.why-levron-launch .wl-seat-card__media .wl-pictorial {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#why-levron.why-levron-launch .wl-seat-card__copy {
+  padding: 1rem 1.1rem 1.2rem;
+  background: #fcf8ef !important;
+}
+
+#why-levron.why-levron-launch .wl-seat-card__title,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-seat-card__title,
+.site-shell.blueprint.fof-template #why-levron.why-levron-launch .wl-seat-card__title {
+  margin: 0;
+  font-family: var(--font-wl-display) !important;
+  font-size: clamp(1.15rem, 1.9vw, 1.35rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  color: #043f2e !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+#why-levron.why-levron-launch .wl-seat-card__stage,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-seat-card__stage {
+  margin: 0.3rem 0 0.45rem;
+  font-family: var(--font-wl) !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  color: #b8923f !important;
+  opacity: 1 !important;
+}
+
+#why-levron.why-levron-launch .wl-seat-card__body,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-seat-card__body,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-seat-card__copy p {
+  margin: 0;
+  font-family: var(--font-wl) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.45 !important;
+  color: rgba(10, 31, 22, 0.78) !important;
+  opacity: 1 !important;
+}
+
+/* Pictorials on light cards — cream / gold / soft emerald (beat FoF mint) */
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-pictorial,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-pictorial *,
+#why-levron.why-levron-launch .wl-pictorial,
+#why-levron.why-levron-launch .wl-pictorial * {
+  stroke: none !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__bg,
+#why-levron.why-levron-launch .wl-pictorial__bg--mid {
+  fill: #f3e8d4 !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__panel {
+  fill: #fcf8ef !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__panel--framed {
+  stroke: #b8923f !important;
+  stroke-width: 2 !important;
+  fill: #fcf8ef !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__gold-stroke {
+  stroke: #b8923f !important;
+  fill: none !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__cream-stroke {
+  stroke: #043f2e !important;
+  fill: none !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__gold-fill,
+#why-levron.why-levron-launch .wl-pictorial__gold-soft {
+  fill: #d4b06a !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__gold-soft {
+  opacity: 0.65;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__cream-fill {
+  fill: #043f2e !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__bar--a {
+  fill: #043f2e !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__bar--b {
+  fill: #d4b06a !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__bar--c {
+  fill: #ffffff !important;
+}
+
+#why-levron.why-levron-launch .wl-pictorial__label,
+#why-levron.why-levron-launch .wl-pictorial__label--cream,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-pictorial__label,
+.site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-pictorial__label--cream {
+  fill: #043f2e !important;
+  stroke: none !important;
+  font-family: Outfit, Inter, sans-serif !important;
+  font-size: 11px !important;
+  letter-spacing: 0.12em;
+  opacity: 1 !important;
+}
+
+@media (max-width: 960px) {
+  #why-levron.why-levron-launch .wl-launch__intro {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #why-levron.why-levron-launch {
+    padding: 2rem 0 2.75rem;
+  }
+
+  #why-levron.why-levron-launch .wl-launch {
+    width: calc(100% - 1.25rem);
+  }
+
+  #why-levron.why-levron-launch .wl-launch__grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  #why-levron.why-levron-launch .wl-seat-card__media {
+    height: 6.5rem;
+  }
+}

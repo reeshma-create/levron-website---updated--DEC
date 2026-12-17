@@ -1,0 +1,1720 @@
+/**
+ * LEVRON premium journey — strict palette only:
+ * emerald · gold · cream · white type
+ */
+
+.premium-experience {
+  --bim-cream: #f6f1e8;
+  --bim-cream-soft: #faf7f0;
+  --bim-gold: #b8923f;
+  --bim-gold-light: #d4b06a;
+  --bim-emerald: #0a1f16;
+  --bim-emerald-mid: #1a5c3a;
+  --bim-emerald-bright: #3d9b6a;
+  --bim-white: #ffffff;
+  --bim-white-soft: rgba(255, 255, 255, 0.88);
+  --bim-ink: #0a1f16;
+  --bim-charcoal-text: #242423;
+  --bim-emerald-grad: linear-gradient(155deg, #1a5c3a 0%, #0a1f16 100%);
+  --bim-emerald-grad-deep: linear-gradient(155deg, #0a1f16 0%, #031610 100%);
+  /* Editorial type — match Why Real Estate / Refero Grenette + Graphik */
+  --bim-font-display: Fraunces, 'Source Serif 4', Georgia, serif;
+  --bim-font-body: Outfit, Inter, system-ui, sans-serif;
+  /* legacy aliases — palette is emerald · gold · cream · white only */
+  --bim-charcoal: var(--bim-white);
+  --bim-muted: var(--bim-white-soft);
+  --bim-ivory: var(--bim-emerald-grad);
+  --bim-line: rgba(184, 146, 63, 0.28);
+  --bim-radius: 1.25rem;
+
+  position: relative;
+  z-index: 4;
+  background: var(--bim-cream);
+  color: var(--bim-white);
+  overflow: clip;
+  font-family: var(--bim-font-body);
+}
+
+/* FoF scene — Products zone only (Why LEVRON lives in .refero-experience) */
+.site-shell.blueprint.fof-template .premium-experience {
+  background: var(--bim-cream) !important;
+  color: var(--bim-white) !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .premium-experience :is(h1, h2, h3, h4, p, span, strong, em, dt, dd, li, button, a, .bim-title, .bim-lead, .bim-tag, .bim-product-showcase__name, .bim-product-showcase__body, .bim-product-showcase__disclaimer, .bim-product-showcase__meta, .bim-product-showcase__tags span, .portavia-edge__card-title, .portavia-edge__card-body, .portavia-edge__nav-title, .bim-work-card h3, .bim-work-card p, .bim-scroll-hint, .bim-progress__item em, .bim-card__index) {
+  color: var(--bim-white) !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .premium-experience :is(.bim-tag, .bim-product-showcase__meta, .portavia-edge__nav-index, .bim-card__index, .bim-work-card__tag, .cln-stack__details-label) {
+  color: var(--bim-gold-light) !important;
+  text-shadow: none !important;
+}
+
+.site-shell.blueprint.fof-template .premium-experience :is(.bim-lead, .bim-product-showcase__body, .bim-product-showcase__disclaimer, .portavia-edge__card-body, .bim-work-card p, .bim-scroll-hint, .bim-product-showcase__stat span) {
+  color: var(--bim-white-soft) !important;
+}
+
+.site-shell.blueprint.fof-template .premium-experience .bim-product-showcase__stat strong {
+  color: var(--bim-white) !important;
+}
+
+body.is-premium-zone .scroll-line {
+  background: rgba(250, 247, 240, 0.95);
+  border-color: var(--bim-line);
+}
+
+body.is-premium-zone .scroll-line__inner::before {
+  display: none;
+}
+
+body.is-premium-zone .scroll-line__inner {
+  background: linear-gradient(270deg, var(--bim-gold-light), var(--bim-emerald-bright));
+}
+
+/* —— Shared Bima typography —— */
+.bim-section {
+  padding: clamp(3.5rem, 8vh, 6rem) clamp(1.15rem, 3.5vw, 2.5rem);
+}
+
+.bim-section__inner {
+  max-width: min(76rem, 100%);
+  margin-inline: auto;
+}
+
+.bim-head {
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  border-radius: var(--bim-radius);
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+  box-shadow: 0 20px 48px rgba(10, 31, 22, 0.18);
+}
+
+.bim-tag {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light) !important;
+}
+
+.bim-title {
+  margin: 0 0 0.75rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(2.2rem, 4.8vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--bim-white) !important;
+}
+
+.bim-lead {
+  margin: 0;
+  max-width: 42ch;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 1.58;
+  color: var(--bim-white-soft) !important;
+}
+
+.bim-scroll-hint {
+  margin: 1rem 0 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bim-white-soft);
+}
+
+.bim-rail {
+  margin-top: 1.15rem;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.bim-rail span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bim-emerald), var(--bim-emerald-bright));
+  transition: width 0.1s linear;
+}
+
+.bim-rail--gold span {
+  background: linear-gradient(90deg, var(--bim-gold), var(--bim-gold-light));
+}
+
+.bim-cta {
+  display: block;
+  margin: clamp(2rem, 4vh, 2.75rem) auto 0;
+  padding: 0.95rem 1.85rem;
+  border: 1px solid rgba(184, 146, 63, 0.45);
+  border-radius: 999px;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--bim-white);
+  background: var(--bim-emerald-grad);
+  box-shadow: 0 16px 40px rgba(10, 31, 22, 0.15);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bim-cta:hover {
+  box-shadow: 0 22px 48px rgba(10, 31, 22, 0.22);
+}
+
+/* —— Bima card base —— */
+.bim-card__index {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--bim-gold-light);
+}
+
+.bim-card {
+  padding: clamp(1.25rem, 2.5vw, 1.65rem);
+  border-radius: var(--bim-radius);
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+  box-shadow: 0 16px 40px rgba(10, 31, 22, 0.12);
+  color: var(--bim-white);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.bim-card:hover {
+  border-color: rgba(184, 146, 63, 0.45);
+  box-shadow: 0 24px 56px rgba(10, 31, 22, 0.18);
+}
+
+.bim-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.bim-card__arrow {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--bim-white);
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.bim-card:hover .bim-card__arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.bim-card__arrow svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.bim-card__tag {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light);
+  background: rgba(184, 146, 63, 0.16);
+}
+
+.bim-card__title {
+  margin: 0 0 0.45rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--bim-white);
+}
+
+.bim-card__body {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--bim-white-soft);
+}
+
+/* —— Products / CLN Stack (Cohesion #stack) —— */
+.bim-products {
+  border-top: 1px solid var(--bim-line);
+}
+
+/* Products section head — editorial Fraunces display on cream */
+.premium-experience .bim-products .bim-tag,
+.bim-products.bim-product-showcase .bim-tag {
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bim-gold) !important;
+}
+
+.premium-experience .bim-products .bim-title,
+.bim-products.bim-product-showcase .bim-title {
+  font-family: var(--bim-font-display, Fraunces, 'Source Serif 4', Georgia, serif) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--bim-ink, #0a1f16) !important;
+}
+
+.premium-experience .bim-products .bim-lead,
+.bim-products.bim-product-showcase .bim-lead {
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif) !important;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--bim-charcoal-text, #242423) !important;
+}
+
+.site-shell.blueprint.fof-template .premium-experience .bim-products .bim-title {
+  color: var(--bim-ink, #0a1f16) !important;
+}
+
+.site-shell.blueprint.fof-template .premium-experience .bim-products .bim-lead {
+  color: var(--bim-charcoal-text, #242423) !important;
+}
+
+.site-shell.blueprint.fof-template .premium-experience .bim-products .bim-tag {
+  color: var(--bim-gold) !important;
+}
+
+/* —— Product showcase (all stack items, readable on cream) —— */
+.bim-product-showcase__inner {
+  display: grid;
+  gap: clamp(1.25rem, 3vh, 2rem);
+}
+
+.bim-product-showcase__list {
+  display: grid;
+  gap: clamp(1rem, 2.5vh, 1.5rem);
+}
+
+.bim-product-showcase__row {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(1rem, 2.5vw, 1.65rem);
+  align-items: stretch;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border-radius: calc(var(--bim-radius) + 0.15rem);
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+  box-shadow: 0 20px 48px rgba(10, 31, 22, 0.14);
+  color: var(--bim-white);
+}
+
+.bim-product-showcase__row.is-featured {
+  border-color: rgba(184, 146, 63, 0.55);
+  box-shadow:
+    0 28px 64px rgba(10, 31, 22, 0.18),
+    0 0 0 1px rgba(184, 146, 63, 0.2) inset;
+}
+
+.bim-product-media {
+  position: relative;
+  display: grid;
+  min-height: clamp(20rem, 34vw, 27rem);
+  margin: 0;
+  border-radius: var(--bim-radius);
+  border: 1px solid rgba(184, 146, 63, 0.22);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 75% 18%, rgba(212, 176, 106, 0.18), transparent 30%),
+    linear-gradient(145deg, #031610 0%, #0a281d 58%, #123d2c 100%);
+}
+
+.bim-product-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  mask-image: linear-gradient(to bottom, #000, transparent 88%);
+}
+
+.bim-product-media__art {
+  align-self: center;
+  width: 100%;
+  height: auto;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  overflow: visible;
+}
+
+.bim-product-media__sun {
+  fill: rgba(212, 176, 106, 0.13);
+  stroke: rgba(212, 176, 106, 0.45);
+  stroke-width: 2;
+}
+
+.bim-product-media__route,
+.bim-product-media__orbit,
+.bim-product-media__skyline,
+.bim-product-media__windows,
+.bim-product-media__document,
+.bim-product-media__credit-nodes {
+  fill: none;
+  stroke: url('#media-glow-0');
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.bim-product-media--credit
+  :is(
+    .bim-product-media__route,
+    .bim-product-media__orbit,
+    .bim-product-media__document,
+    .bim-product-media__credit-nodes
+  ) {
+  stroke: url('#media-glow-1');
+}
+
+.bim-product-media__route {
+  stroke-dasharray: 10 12;
+  animation: product-media-route 8s linear infinite;
+}
+
+.bim-product-media__skyline {
+  stroke: rgba(247, 241, 228, 0.72);
+  stroke-width: 2.4;
+}
+
+.bim-product-media__windows {
+  stroke: rgba(212, 176, 106, 0.58);
+  stroke-width: 4;
+}
+
+.bim-product-media__node {
+  fill: #d4b06a;
+  stroke: rgba(247, 241, 228, 0.8);
+  stroke-width: 3;
+}
+
+.bim-product-media__orbit {
+  stroke: rgba(212, 176, 106, 0.38);
+  stroke-dasharray: 3 10;
+}
+
+.bim-product-media__orbit.is-inner {
+  stroke: rgba(61, 155, 106, 0.62);
+}
+
+.bim-product-media__document {
+  stroke: rgba(247, 241, 228, 0.75);
+  stroke-width: 2.6;
+}
+
+.bim-product-media__credit-nodes {
+  fill: rgba(212, 176, 106, 0.12);
+  stroke: rgba(212, 176, 106, 0.72);
+}
+
+.bim-product-media__caption {
+  position: absolute;
+  right: clamp(1rem, 2vw, 1.4rem);
+  bottom: clamp(1rem, 2vw, 1.4rem);
+  left: clamp(1rem, 2vw, 1.4rem);
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(247, 241, 228, 0.18);
+}
+
+.site-shell.blueprint.fof-template
+  .premium-experience
+  .bim-product-media__caption
+  span {
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light) !important;
+}
+
+.site-shell.blueprint.fof-template
+  .premium-experience
+  .bim-product-media__caption
+  strong {
+  font-family: var(--bim-font-display, Fraunces, 'Source Serif 4', Georgia, serif);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 400;
+  color: var(--bim-white) !important;
+}
+
+@keyframes product-media-route {
+  to {
+    stroke-dashoffset: -88;
+  }
+}
+
+.bim-product-showcase__index {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.65rem;
+  font-family: var(--bim-font-display, Fraunces, 'Source Serif 4', Georgia, serif);
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: rgba(184, 146, 63, 0.18);
+  pointer-events: none;
+  user-select: none;
+}
+
+.bim-product-showcase__stats {
+  display: grid;
+  gap: 0.55rem;
+  position: relative;
+  z-index: 1;
+}
+
+.bim-product-showcase__stat {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(184, 146, 63, 0.18);
+}
+
+.bim-product-showcase__stat span {
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light);
+}
+
+.bim-product-showcase__stat strong {
+  font-family: var(--bim-font-display, Fraunces, 'Source Serif 4', Georgia, serif);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  font-weight: 400;
+  color: var(--bim-white);
+}
+
+.bim-product-showcase__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(0.65rem, 1.7vw, 1.2rem);
+}
+
+.bim-product-showcase__name {
+  margin: 0 0 0.65rem;
+  font-family: var(--bim-font-display, Fraunces, 'Source Serif 4', Georgia, serif);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--bim-white) !important;
+}
+
+.bim-product-showcase__body {
+  margin: 0 0 0.85rem;
+  max-width: 42ch;
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif);
+  font-size: clamp(0.92rem, 1.4vw, 1rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--bim-white-soft) !important;
+}
+
+.bim-product-showcase__details {
+  margin-bottom: 1rem;
+}
+
+.site-shell.blueprint.fof-template
+  .premium-experience
+  .bim-product-showcase__details-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light) !important;
+}
+
+.bim-product-showcase__meta {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light) !important;
+}
+
+.bim-product-showcase__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bim-product-showcase__tags span {
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--bim-white) !important;
+  background: rgba(184, 146, 63, 0.16);
+  border: 1px solid rgba(184, 146, 63, 0.32);
+}
+
+.bim-product-showcase__facts,
+.bim-product-showcase__highlights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.bim-product-showcase__copy .bim-product-showcase__facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.bim-product-showcase__facts li,
+.bim-product-showcase__highlights li {
+  position: relative;
+  padding-left: 0.85rem;
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--bim-white-soft) !important;
+}
+
+.bim-product-showcase__facts li::before,
+.bim-product-showcase__highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 50%;
+  background: var(--bim-gold-light);
+}
+
+.bim-product-showcase__terms {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.bim-product-showcase__copy .bim-product-showcase__terms {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.bim-product-showcase__term {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(184, 146, 63, 0.16);
+}
+
+.bim-product-showcase__term dt {
+  margin: 0;
+  font-family: var(--bim-font-body, Outfit, Inter, sans-serif);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light);
+}
+
+.bim-product-showcase__term dd {
+  margin: 0;
+  font-family: var(--bim-font-display, Fraunces, 'Source Serif 4', Georgia, serif);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--bim-white);
+}
+
+.bim-product-showcase__disclaimer {
+  margin: clamp(0.4rem, 1.2vh, 0.7rem) 0 0;
+  max-width: none;
+  width: 100%;
+  padding: 0.42rem 0.85rem;
+  border-radius: 0.65rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--bim-white-soft) !important;
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+}
+
+@media (max-width: 768px) {
+  .bim-product-showcase__carousel,
+  .bim-product-showcase__stage,
+  .bim-product-showcase__frame,
+  .bim-product-showcase__viewport {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible;
+  }
+
+  .bim-product-showcase__list {
+    transform: none !important;
+  }
+
+  .bim-product-showcase__row,
+  .bim-product-showcase__row.is-reversed {
+    grid-template-columns: minmax(0, 1fr);
+    direction: ltr;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bim-product-media {
+    min-height: clamp(12rem, 52vw, 16rem);
+    height: auto;
+  }
+
+  .bim-product-showcase__copy .bim-product-showcase__terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .bim-product-showcase__copy .bim-product-showcase__facts,
+  .bim-product-showcase__copy .bim-product-showcase__terms {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bim-product-media__route {
+    animation: none;
+  }
+}
+
+.cln-stack__inner {
+  display: grid;
+  gap: clamp(1rem, 2.5vh, 1.5rem);
+}
+
+.cln-stack__hint {
+  margin: -0.25rem 0 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light);
+}
+
+.cln-stack__pin {
+  position: relative;
+  height: 220vh;
+  margin-top: clamp(1rem, 3vh, 2rem);
+}
+
+.cln-stack__sticky {
+  position: sticky;
+  top: calc(var(--header-offset, 72px) + 1rem);
+  height: calc(100svh - var(--header-offset, 72px) - 2rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: center;
+  gap: clamp(1rem, 2.5vh, 1.5rem);
+  overflow: hidden;
+}
+
+.cln-stack__details {
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border-radius: var(--bim-radius);
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+  box-shadow: 0 16px 40px rgba(10, 31, 22, 0.14);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  color: var(--bim-white);
+}
+
+.cln-stack__details.is-open {
+  pointer-events: auto;
+}
+
+.cln-stack__details-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bim-gold);
+}
+
+.cln-stack__terms {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.25rem;
+}
+
+.cln-stack__term {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.cln-stack__term dt {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light);
+}
+
+.cln-stack__term dd {
+  margin: 0;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(0.92rem, 1.5vw, 1rem);
+  font-weight: 600;
+  color: var(--bim-white);
+}
+
+.cln-stack__deck {
+  position: relative;
+  width: min(28rem, 100%);
+  margin-inline: auto;
+  min-height: clamp(16rem, 38vh, 22rem);
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+.cln-stack__card {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  padding: clamp(1.35rem, 2.8vw, 1.85rem);
+  border-radius: calc(var(--bim-radius) + 0.2rem);
+  border: 1px solid var(--bim-line);
+  text-align: left;
+  cursor: default;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  box-shadow:
+    0 28px 64px rgba(10, 31, 22, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  transition: box-shadow 0.35s ease;
+}
+
+.cln-stack__card.is-main {
+  cursor: pointer;
+}
+
+.cln-stack__card.is-main:hover,
+.cln-stack__card.is-main:focus-visible {
+  box-shadow:
+    0 36px 72px rgba(10, 31, 22, 0.16),
+    0 0 0 1px rgba(184, 146, 63, 0.12) inset;
+}
+
+.cln-stack__card.is-main:focus-visible {
+  outline: 2px solid rgba(184, 146, 63, 0.65);
+  outline-offset: 3px;
+}
+
+.cln-stack__card--light {
+  background: var(--bim-emerald-grad);
+  color: var(--bim-white);
+}
+
+.cln-stack__card--gold {
+  background: linear-gradient(155deg, #1a5c3a 0%, #0a1f16 100%);
+  color: var(--bim-cream);
+  border-color: rgba(184, 146, 63, 0.25);
+}
+
+.cln-stack__card--emerald {
+  background: linear-gradient(155deg, #0a1f16 0%, #031610 100%);
+  color: var(--bim-cream);
+  border-color: rgba(61, 155, 106, 0.22);
+}
+
+.cln-stack__card-tag {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bim-emerald-mid);
+  background: rgba(61, 155, 106, 0.1);
+}
+
+.cln-stack__card-title {
+  margin: 0 0 0.35rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.cln-stack__card-brand {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bim-muted);
+}
+
+.cln-stack__card--gold .cln-stack__card-brand,
+.cln-stack__card--emerald .cln-stack__card-brand {
+  color: rgba(246, 241, 232, 0.62);
+}
+
+.cln-stack__card-body {
+  margin: 0 0 1.15rem;
+  max-width: 38ch;
+  font-size: clamp(0.92rem, 1.5vw, 1rem);
+  line-height: 1.55;
+  color: var(--bim-muted);
+}
+
+.cln-stack__card--gold .cln-stack__card-body,
+.cln-stack__card--emerald .cln-stack__card-body {
+  color: rgba(246, 241, 232, 0.78);
+}
+
+.cln-stack__card-action {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bim-emerald);
+}
+
+.cln-stack__card-terms {
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.cln-stack__card-term {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.cln-stack__card-term dt {
+  margin: 0;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.cln-stack__card-term dd {
+  margin: 0;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  font-weight: 600;
+}
+
+.cln-stack__sticky--static {
+  position: relative;
+  top: auto;
+  height: auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.cln-stack__card.is-main {
+  position: relative;
+  inset: auto;
+}
+
+button.cln-stack__card {
+  font: inherit;
+  appearance: none;
+}
+
+.cln-stack__disclaimer {
+  margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+  max-width: 48ch;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--bim-muted);
+}
+
+/* Legacy services grid (unused) */
+.bim-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2vw, 1.15rem);
+  margin-top: clamp(2rem, 5vh, 3rem);
+}
+
+.bim-service {
+  padding: clamp(1.25rem, 2.5vw, 1.65rem);
+  border-radius: var(--bim-radius);
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+  box-shadow: 0 14px 36px rgba(10, 31, 22, 0.12);
+  color: var(--bim-white);
+  cursor: default;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.bim-service:hover {
+  border-color: rgba(184, 146, 63, 0.32);
+  box-shadow: 0 22px 52px rgba(10, 31, 22, 0.09);
+}
+
+.bim-service__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.bim-service .pj-product-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.85rem;
+}
+
+.bim-service .pj-product-icon svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.bim-service h3 {
+  margin: 0 0 0.45rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-weight: 600;
+  color: var(--bim-white);
+}
+
+.bim-service p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--bim-white-soft);
+}
+
+.bim-service:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  max-width: calc(50% - 0.575rem);
+}
+
+/* —— Why LEVRON — Cohesion hero + horizontal value cards —— */
+.bim-why {
+  --bim-cream: #f6f1e8;
+  --bim-cream-soft: #faf7f0;
+  --bim-gold: #b8923f;
+  --bim-gold-light: #d4b06a;
+  --bim-emerald: #0a1f16;
+  --bim-emerald-mid: #1a5c3a;
+  --bim-emerald-bright: #3d9b6a;
+  --bim-white: #ffffff;
+  --bim-white-soft: rgba(255, 255, 255, 0.78);
+  --bim-emerald-grad: linear-gradient(155deg, #1a5c3a 0%, #0a1f16 100%);
+  --bim-emerald-grad-deep: linear-gradient(155deg, #0a1f16 0%, #031610 100%);
+  --bim-charcoal: var(--bim-white);
+  --bim-muted: var(--bim-white-soft);
+  --bim-ivory: var(--bim-emerald-grad);
+  --bim-line: rgba(184, 146, 63, 0.28);
+  --bim-radius: 1.25rem;
+
+  padding: 0;
+  border-top: 1px solid var(--bim-line);
+  background: var(--bim-cream);
+}
+
+.bim-why__values {
+  padding: clamp(3.5rem, 8vh, 6rem) clamp(1.15rem, 3.5vw, 2.5rem);
+  background: linear-gradient(180deg, var(--bim-cream), var(--bim-cream-soft));
+  color: var(--bim-white);
+}
+
+.portavia-edge__aside {
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border-radius: var(--bim-radius);
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+  box-shadow: 0 20px 48px rgba(10, 31, 22, 0.14);
+}
+
+.bim-why__pin {
+  position: relative;
+}
+
+.bim-why__sticky {
+  padding-inline: 0;
+}
+
+.bim-why__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.22fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: min(82rem, 100%);
+  margin-inline: auto;
+  align-items: start;
+}
+
+.bim-progress {
+  display: grid;
+  gap: 0.48rem;
+  margin-top: 1.35rem;
+}
+
+.bim-progress__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.6rem;
+  row-gap: 0.22rem;
+  align-items: center;
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+
+.bim-progress__item.is-active,
+.bim-progress__item.is-done {
+  opacity: 1;
+}
+
+.bim-progress__item > span {
+  grid-row: 1 / span 2;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.68rem;
+  color: var(--bim-gold);
+}
+
+.bim-progress__bar {
+  display: block;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.bim-progress__bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bim-gold), var(--bim-gold-light));
+  transition: width 0.1s linear;
+}
+
+.bim-progress__item em {
+  font-style: normal;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bim-white);
+}
+
+.bim-why__stage {
+  min-width: 0;
+}
+
+.bim-why__viewport {
+  min-width: 0;
+  overflow: visible;
+}
+
+.bim-why__track {
+  display: grid;
+  gap: 1rem;
+}
+
+.bim-work-card {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  min-height: 14rem;
+  border-radius: calc(var(--bim-radius) + 0.15rem);
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+  box-shadow: 0 20px 48px rgba(10, 31, 22, 0.14);
+  color: var(--bim-white);
+  overflow: hidden;
+  cursor: default;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.bim-work-card.is-active {
+  border-color: rgba(184, 146, 63, 0.55);
+  box-shadow:
+    0 28px 64px rgba(10, 31, 22, 0.18),
+    0 0 0 1px rgba(184, 146, 63, 0.2) inset;
+}
+
+.bim-work-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.bim-work-card__tag {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bim-gold-light);
+  background: rgba(184, 146, 63, 0.16);
+}
+
+.bim-work-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.65rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--bim-white) !important;
+}
+
+.bim-work-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 30ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--bim-white-soft) !important;
+}
+
+.bim-work-card__shine {
+  position: absolute;
+  inset: auto -20% -40% auto;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 146, 63, 0.12), transparent 68%);
+  pointer-events: none;
+}
+
+/* —— Portavia-style OUR EDGE scroll —— */
+.portavia-edge__values {
+  padding-block: clamp(4rem, 9vh, 6.5rem);
+}
+
+.portavia-edge__shell {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.portavia-edge__nav {
+  gap: 0;
+  margin-top: clamp(1.5rem, 3vh, 2rem);
+  border-top: 1px solid rgba(184, 146, 63, 0.22);
+}
+
+.portavia-edge__nav-item {
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.75rem;
+  row-gap: 0.35rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid rgba(184, 146, 63, 0.22);
+  opacity: 0.38;
+  transition: opacity 0.4s ease;
+}
+
+.portavia-edge__nav-item.is-active {
+  opacity: 1;
+}
+
+.portavia-edge__nav-item.is-done {
+  opacity: 0.72;
+}
+
+.portavia-edge__nav-index {
+  grid-row: 1 / span 2;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--bim-gold);
+}
+
+.portavia-edge__nav-bar {
+  align-self: center;
+  height: 1px;
+}
+
+.portavia-edge__nav-title {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bim-white);
+  transition: font-size 0.35s ease, font-weight 0.35s ease;
+}
+
+.portavia-edge__nav-item.is-active .portavia-edge__nav-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.portavia-edge__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: clamp(1.25rem, 2.5vh, 1.75rem);
+  animation: portavia-hint-pulse 2.4s ease-in-out infinite;
+}
+
+.portavia-edge__hint-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--bim-emerald);
+  box-shadow: 0 0 0 0 rgba(61, 155, 106, 0.35);
+  animation: portavia-hint-ring 2.4s ease-out infinite;
+}
+
+@keyframes portavia-hint-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes portavia-hint-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(61, 155, 106, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 0.45rem rgba(61, 155, 106, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(61, 155, 106, 0);
+  }
+}
+
+.portavia-edge__card {
+  will-change: transform, opacity;
+  transform-origin: center center;
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.portavia-edge__ghost {
+  position: absolute;
+  top: clamp(0.75rem, 2vh, 1.25rem);
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 0;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(4.5rem, 12vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(184, 146, 63, 0.14);
+  pointer-events: none;
+  user-select: none;
+}
+
+.portavia-edge__card-head {
+  position: relative;
+  z-index: 1;
+}
+
+.portavia-edge__card-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.85rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--bim-white) !important;
+}
+
+.portavia-edge__card-body {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 34ch;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+  line-height: 1.62;
+  color: var(--bim-white-soft) !important;
+}
+
+.portavia-edge__rail {
+  margin-top: clamp(1rem, 2vh, 1.35rem);
+}
+
+/* Cohesion About — in-place stack (no horizontal track) */
+.portavia-edge--cohesion .portavia-edge__stack {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: min(28rem, calc(100svh - var(--header-offset, 72px) - 6rem));
+}
+
+.portavia-edge--cohesion .portavia-edge__card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  will-change: opacity, transform;
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.portavia-edge--cohesion .portavia-edge__card.is-active {
+  z-index: 2;
+}
+
+.portavia-edge--cohesion .portavia-edge__card.is-visible {
+  z-index: 3;
+}
+
+/* —— Subscriber Journey —— */
+.bim-journey {
+  border-top: 1px solid var(--bim-line);
+}
+
+.bim-journey__pin {
+  position: relative;
+}
+
+.bim-journey__sticky {
+  padding-inline: clamp(1.15rem, 3.5vw, 2.5rem);
+  max-width: min(82rem, 100%);
+  margin-inline: auto;
+}
+
+.bim-journey__stage {
+  margin-top: clamp(1.75rem, 4vh, 2.5rem);
+}
+
+.bim-journey__viewport {
+  overflow: visible;
+}
+
+.bim-journey__track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.bim-step-card {
+  position: relative;
+  padding: 1.15rem 1rem 1.35rem;
+  border-radius: var(--bim-radius);
+  background: var(--bim-emerald-grad);
+  border: 1px solid var(--bim-line);
+  box-shadow: 0 14px 32px rgba(10, 31, 22, 0.12);
+  overflow: hidden;
+  cursor: default;
+  color: var(--bim-white);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.bim-step-card.is-active {
+  border-color: rgba(184, 146, 63, 0.35);
+  box-shadow: 0 24px 48px rgba(10, 31, 22, 0.1);
+}
+
+.bim-step-card.is-done {
+  border-color: rgba(61, 155, 106, 0.22);
+}
+
+.bim-step-card .bim-card__index {
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+.bim-step-card h3 {
+  margin: 0 0 0.35rem;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bim-white);
+}
+
+.bim-step-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--bim-white-soft);
+}
+
+.bim-step-card__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--bim-emerald-bright), var(--bim-gold-light));
+  transform-origin: left center;
+  transition: transform 0.12s linear;
+}
+
+/* Desktop pin scroll */
+@media (min-width: 901px) {
+  .bim-why__pin.is-bim-pin-active .bim-why__sticky {
+    position: sticky;
+    top: var(--header-offset, 72px);
+    height: calc(100svh - var(--header-offset, 72px));
+    min-height: calc(100svh - var(--header-offset, 72px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding-block: clamp(1rem, 2vh, 1.75rem);
+  }
+
+  .bim-why__pin.is-bim-pin-active .bim-why__shell {
+    height: 100%;
+    align-items: stretch;
+  }
+
+  .bim-why__pin.is-bim-pin-active .bim-why__aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .bim-why__pin.is-bim-pin-active .bim-why__stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    flex: 1;
+  }
+
+  .bim-why__pin.is-bim-pin-active .bim-why__viewport {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .bim-why__pin.is-bim-pin-active .bim-why__track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: clamp(1rem, 2vw, 1.35rem);
+    width: max-content;
+    height: min(22rem, calc(100svh - var(--header-offset, 72px) - 8rem));
+  }
+
+  .bim-why__pin.is-bim-pin-active .bim-work-card {
+    flex: 0 0 min(24rem, calc(100vw - 26rem));
+    width: min(24rem, calc(100vw - 26rem));
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .portavia-edge__pin.is-bim-pin-active .bim-why__track {
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    height: min(28rem, calc(100svh - var(--header-offset, 72px) - 6rem));
+  }
+
+  .portavia-edge__pin.is-bim-pin-active .portavia-edge__card {
+    flex: 0 0 calc(100% - 1.5rem);
+    width: calc(100% - 1.5rem);
+    min-height: min(26rem, calc(100svh - var(--header-offset, 72px) - 7rem));
+    padding: clamp(2rem, 4vw, 2.75rem);
+    justify-content: flex-end;
+  }
+
+  .portavia-edge__pin.is-bim-pin-active .portavia-edge__card.is-active {
+    border-color: rgba(61, 155, 106, 0.35);
+    box-shadow:
+      0 32px 72px rgba(10, 31, 22, 0.12),
+      0 0 0 1px rgba(184, 146, 63, 0.12) inset;
+  }
+
+  .portavia-edge__pin.is-bim-pin-active .portavia-edge__aside {
+    padding-right: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .portavia-edge--cohesion .portavia-edge__pin.is-bim-pin-active .portavia-edge__stack {
+    display: block;
+    width: 100%;
+    height: min(28rem, calc(100svh - var(--header-offset, 72px) - 6rem));
+  }
+
+  .portavia-edge--cohesion .portavia-edge__pin.is-bim-pin-active .portavia-edge__card {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    padding: clamp(2rem, 4vw, 2.75rem);
+    justify-content: flex-end;
+  }
+
+  .bim-journey__pin.is-bim-timeline-active .bim-journey__sticky {
+    position: sticky;
+    top: var(--header-offset, 72px);
+    height: calc(100svh - var(--header-offset, 72px));
+    min-height: calc(100svh - var(--header-offset, 72px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding-block: clamp(1rem, 2vh, 1.75rem);
+  }
+
+  .bim-journey__pin.is-bim-timeline-active .bim-journey__stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .bim-journey__pin.is-bim-timeline-active .bim-journey__viewport {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .bim-journey__pin.is-bim-timeline-active .bim-journey__track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: clamp(0.85rem, 1.5vw, 1.15rem);
+    width: max-content;
+  }
+
+  .bim-journey__pin.is-bim-timeline-active .bim-step-card {
+    flex: 0 0 min(11.5rem, calc((100vw - 8rem) / 4));
+    width: min(11.5rem, calc((100vw - 8rem) / 4));
+  }
+}
+
+@media (max-width: 900px) {
+  .cln-stack__pin {
+    height: 160vh;
+  }
+
+  .cln-stack__terms {
+    grid-template-columns: 1fr;
+  }
+
+  .cln-stack__hint {
+    display: none;
+  }
+
+  .cln-stack__deck {
+    width: 100%;
+    min-height: 14rem;
+  }
+
+  .bim-services {
+    grid-template-columns: 1fr;
+  }
+
+  .bim-service:last-child:nth-child(odd) {
+    max-width: none;
+  }
+
+  .bim-why__shell {
+    grid-template-columns: 1fr;
+  }
+
+  .bim-progress,
+  .bim-scroll-hint {
+    display: none;
+  }
+
+  .bim-why__track,
+  .bim-journey__track {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .bim-journey__track {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .cln-stack__pin {
+    height: auto;
+  }
+
+  .cln-stack__sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding-bottom: 1rem;
+  }
+
+  .cln-stack__details {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .bim-journey__track {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cln-stack__card {
+    will-change: auto;
+  }
+
+  .bim-progress__bar i,
+  .bim-rail span,
+  .bim-step-card__progress {
+    transition: none;
+  }
+}

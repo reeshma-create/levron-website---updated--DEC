@@ -1,0 +1,793 @@
+/**
+ * Editorial interlocking step geometry — Why Real Estate / Why LEVRON.
+ * Why India uses why-india-editorial.css exclusively (.wi-* under .re-content--india).
+ * Shape template (clip-path / grid / overlap). Levron cream · emerald · gold.
+ * Does NOT cascade into Growth film, calculator, globe, Platform, or Why India.
+ *
+ * Shapes are clip-path based (notches, steps, L-cuts) + asymmetric CSS grid + negative margins.
+ */
+
+.re-content--real-estate,
+.refero-why,
+.refero-experience .re-content--real-estate,
+.refero-experience .refero-why {
+  --step-cream: #f7f1e4;
+  --step-cream-elev: #fcf8ef;
+  --step-emerald: #0a1f16;
+  --step-emerald-mid: #123028;
+  --step-forest: #043f2e;
+  --step-gold: #d4b06a;
+  --step-gold-soft: #e0c48a;
+  --step-ink: #0a1f16;
+  --step-muted: rgba(10, 31, 22, 0.8);
+  --step-line: rgba(10, 31, 22, 0.14);
+  --step-notch: clamp(1.75rem, 3.5vw, 2.75rem);
+  --step-step: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+/* Continuous story band — must beat .refero-experience .re-content { background: transparent } */
+.refero-experience .re-content--real-estate,
+.re-content--real-estate {
+  background:
+    radial-gradient(120% 80% at 8% 0%, rgba(212, 176, 106, 0.12), transparent 55%),
+    linear-gradient(180deg, #f7f1e4 0%, #f3ebda 48%, #f7f1e4 100%) !important;
+  border-top: 1px solid var(--step-line);
+}
+
+.refero-experience .refero-why,
+.refero-why {
+  background:
+    radial-gradient(90% 60% at 92% 8%, rgba(212, 176, 106, 0.1), transparent 50%),
+    linear-gradient(180deg, #f7f1e4 0%, #f4ecdc 100%) !important;
+}
+
+/* Gold CTAs / badges — LEVRON brand lead inside Why Real Estate / Why LEVRON only */
+.re-content--real-estate .refero-btn--filled,
+.refero-experience .re-content--real-estate .refero-btn--filled,
+.re-content--real-estate .re-content__cta--primary,
+.refero-experience .re-content--real-estate .re-content__cta--primary {
+  background: var(--step-gold) !important;
+  color: var(--step-emerald) !important;
+}
+
+.re-content--real-estate .refero-badge,
+.refero-experience .re-content--real-estate .refero-badge {
+  background: var(--step-gold) !important;
+  color: var(--step-emerald) !important;
+}
+
+.re-content--real-estate .refero-btn--filled:hover,
+.refero-experience .re-content--real-estate .refero-btn--filled:hover {
+  background: #b8923f !important;
+  color: var(--step-cream) !important;
+}
+
+.re-content--real-estate .re-content__shell--wide {
+  width: min(74rem, 100%);
+}
+
+.re-content--real-estate .re-content__title,
+.site-shell.blueprint.fof-template .re-content--real-estate .re-content__title {
+  color: var(--step-forest) !important;
+  max-width: 16ch;
+}
+
+.re-content--real-estate .re-content__lead {
+  color: var(--step-muted) !important;
+  max-width: 38rem;
+}
+
+.re-content--real-estate .re-content__tag {
+  border-color: var(--step-forest);
+  color: var(--step-forest) !important;
+  background: transparent;
+}
+
+/* Why Real Estate — moving letters (same energy as Why LEVRON marquee) */
+.re-content--real-estate .why-re-marquee-wrap,
+.refero-experience .re-content--real-estate .why-re-marquee-wrap {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(5rem, 12vw, 8.5rem);
+  max-height: clamp(5rem, 12vw, 8.5rem);
+  margin: 0 0 clamp(1.25rem, 3vh, 2rem);
+  border-bottom: 1px solid rgba(4, 63, 46, 0.12);
+  pointer-events: none;
+}
+
+.re-content--real-estate .why-re-marquee-wrap .cohesion-marquee,
+.refero-experience .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+.refero-experience .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+.site-shell.blueprint.fof-template .refero-experience .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row {
+  display: flex !important;
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(3.5rem, 11vw, 7.5rem) !important;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: rgba(4, 63, 46, 0.28) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+  .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+  .refero-experience .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+  .site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row,
+  .site-shell.blueprint.fof-template .refero-experience .re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row {
+    font-size: clamp(1.7rem, 8.8vw, 2.35rem) !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1 !important;
+  }
+}
+
+.re-content--real-estate .why-re-marquee-wrap .cohesion-marquee__row--b,
+.site-shell.blueprint.fof-template .site-main #why-real-estate .why-re-marquee-wrap .cohesion-marquee__row--b {
+  display: none !important;
+}
+
+/* —— Composition stage —— */
+
+.mode-compose {
+  position: relative;
+  display: grid;
+  width: 100%;
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0;
+  isolation: isolate;
+}
+
+.mode-compose--cities {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(11rem, auto) minmax(9rem, auto) minmax(10rem, auto);
+  gap: 0;
+  min-height: clamp(28rem, 52vh, 38rem);
+}
+
+.mode-compose--markets {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+}
+
+.mode-compose--compare {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.mode-compose--asset {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 0;
+  min-height: clamp(22rem, 42vh, 32rem);
+}
+
+.mode-compose--asset-band {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 0;
+}
+
+/* —— Step blocks (shape template) —— */
+
+.step-block {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: clamp(1.35rem, 2.6vw, 2rem) clamp(1.25rem, 2.4vw, 1.85rem);
+  border: none;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  color: var(--step-cream);
+  background: var(--step-emerald);
+  will-change: transform, opacity;
+}
+
+.step-block__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.step-block--cream {
+  background: var(--step-cream-elev);
+  color: var(--step-forest);
+}
+
+.step-block--emerald {
+  background: var(--step-emerald);
+  color: var(--step-cream);
+}
+
+.step-block--emerald-mid {
+  background: var(--step-emerald-mid);
+  color: var(--step-cream);
+}
+
+.step-block--gold {
+  background: linear-gradient(145deg, #e0c48a 0%, #d4b06a 55%, #b8923f 100%);
+  color: var(--step-emerald);
+}
+
+.step-block--forest {
+  background: var(--step-forest);
+  color: var(--step-cream);
+}
+
+/* Cut-out / notched corners */
+.step-block--notch-tr {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--step-notch)) 0,
+    calc(100% - var(--step-notch)) var(--step-notch),
+    100% var(--step-notch),
+    100% 100%,
+    0 100%
+  );
+}
+
+.step-block--notch-tl {
+  clip-path: polygon(
+    var(--step-notch) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--step-notch),
+    var(--step-notch) var(--step-notch)
+  );
+}
+
+.step-block--notch-br {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--step-notch)),
+    calc(100% - var(--step-notch)) calc(100% - var(--step-notch)),
+    calc(100% - var(--step-notch)) 100%,
+    0 100%
+  );
+}
+
+.step-block--notch-bl {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--step-notch) 100%,
+    var(--step-notch) calc(100% - var(--step-notch)),
+    0 calc(100% - var(--step-notch))
+  );
+}
+
+/* Stepped edges */
+.step-block--step-br {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - calc(var(--step-step) * 2)),
+    calc(100% - var(--step-step)) calc(100% - calc(var(--step-step) * 2)),
+    calc(100% - var(--step-step)) calc(100% - var(--step-step)),
+    calc(100% - calc(var(--step-step) * 2)) calc(100% - var(--step-step)),
+    calc(100% - calc(var(--step-step) * 2)) 100%,
+    0 100%
+  );
+}
+
+.step-block--step-tl {
+  clip-path: polygon(
+    calc(var(--step-step) * 2) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(var(--step-step) * 2),
+    var(--step-step) calc(var(--step-step) * 2),
+    var(--step-step) var(--step-step),
+    calc(var(--step-step) * 2) var(--step-step)
+  );
+}
+
+.step-block--step-tr {
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(var(--step-step) * 2)) 0,
+    calc(100% - calc(var(--step-step) * 2)) var(--step-step),
+    calc(100% - var(--step-step)) var(--step-step),
+    calc(100% - var(--step-step)) calc(var(--step-step) * 2),
+    100% calc(var(--step-step) * 2),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* L-shapes — pocket for a neighboring block */
+.step-block--l-br {
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 62% 58%, 62% 100%, 0 100%);
+}
+
+.step-block--l-tl {
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%, 0 42%, 38% 42%);
+}
+
+.step-block--l-tr {
+  clip-path: polygon(0 0, 62% 0, 62% 42%, 100% 42%, 100% 100%, 0 100%);
+}
+
+/* City interlocking placement — NOT equal thirds */
+.mode-compose--cities .step-block--city-a {
+  grid-column: 1 / 8;
+  grid-row: 1 / 3;
+  z-index: 3;
+  min-height: clamp(18rem, 36vh, 26rem);
+  padding-right: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.mode-compose--cities .step-block--city-a .step-block__title {
+  font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+}
+
+.mode-compose--cities .step-block--city-b {
+  grid-column: 7 / 13;
+  grid-row: 1 / 2;
+  z-index: 2;
+  margin-left: calc(var(--step-notch) * -0.35);
+  min-height: clamp(10rem, 20vh, 14rem);
+  padding-left: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.mode-compose--cities .step-block--city-c {
+  grid-column: 6 / 13;
+  grid-row: 2 / 4;
+  z-index: 4;
+  margin-top: calc(var(--step-step) * -1.15);
+  margin-left: calc(var(--step-step) * -0.4);
+  min-height: clamp(12rem, 24vh, 16rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Markets / wide bands */
+.mode-compose--markets .step-block--span-8 {
+  grid-column: 1 / 9;
+  z-index: 2;
+}
+
+.mode-compose--markets .step-block--span-4 {
+  grid-column: 8 / 13;
+  z-index: 3;
+  margin-left: calc(var(--step-notch) * -0.55);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  align-self: start;
+  min-height: 70%;
+}
+
+.mode-compose--compare .step-block--span-12 {
+  grid-column: 1 / -1;
+}
+
+.mode-compose--compare .step-block--span-7 {
+  grid-column: 1 / 8;
+  z-index: 2;
+}
+
+.mode-compose--compare .step-block--span-5 {
+  grid-column: 7 / 13;
+  z-index: 3;
+  margin-left: calc(var(--step-notch) * -0.65);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* Asset pair — tall + short interlocking */
+.mode-compose--asset .step-block--trad {
+  grid-column: 1 / 8;
+  grid-row: 1 / 3;
+  z-index: 2;
+  min-height: clamp(20rem, 40vh, 28rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.mode-compose--asset .step-block--levron {
+  grid-column: 6 / 13;
+  grid-row: 1 / 2;
+  z-index: 3;
+  margin-left: calc(var(--step-notch) * -0.45);
+  min-height: clamp(14rem, 28vh, 20rem);
+  padding-left: clamp(1.85rem, 3.5vw, 2.85rem);
+}
+
+.mode-compose--asset-band .step-block--span-7 {
+  grid-column: 1 / 8;
+  z-index: 2;
+}
+
+.mode-compose--asset-band .step-block--span-5 {
+  grid-column: 7 / 13;
+  z-index: 3;
+  margin-left: calc(var(--step-notch) * -0.55);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Type inside step blocks */
+.step-block .step-chip,
+.step-block .refero-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: 2px;
+  background: var(--step-gold);
+  color: var(--step-emerald);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+
+.step-block--cream .step-chip,
+.step-block--cream .refero-badge,
+.step-block--gold .step-chip,
+.step-block--gold .refero-badge {
+  background: var(--step-emerald);
+  color: var(--step-cream);
+}
+
+.step-block__title,
+.site-shell.blueprint.fof-template .step-block__title {
+  margin: 0;
+  font-family: Fraunces, 'Source Serif 4', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--step-cream) !important;
+  text-shadow: none !important;
+}
+
+.step-block--cream .step-block__title,
+.step-block--gold .step-block__title,
+.site-shell.blueprint.fof-template .step-block--cream .step-block__title,
+.site-shell.blueprint.fof-template .step-block--gold .step-block__title {
+  color: var(--step-forest) !important;
+}
+
+.step-block__lead {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--step-gold-soft);
+}
+
+.step-block--cream .step-block__lead {
+  color: var(--step-forest);
+}
+
+.step-block--gold .step-block__lead {
+  color: var(--step-emerald-mid);
+}
+
+.step-block__body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(247, 241, 228, 0.94);
+}
+
+.step-block--cream .step-block__body,
+.step-block--gold .step-block__body {
+  color: var(--step-muted);
+}
+
+.step-block__list {
+  margin: 0.35rem 0 0;
+  padding: 0 0 0 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 16px;
+  line-height: 1.35;
+  color: rgba(247, 241, 228, 0.94);
+}
+
+.step-block--cream .step-block__list,
+.step-block--gold .step-block__list {
+  color: var(--step-muted);
+}
+
+.step-block__list-label {
+  margin: 0.5rem 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--step-gold);
+}
+
+.step-block--cream .step-block__list-label {
+  color: var(--step-forest);
+}
+
+.step-block__note {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--step-muted);
+}
+
+.step-block__table {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--step-line);
+  margin-top: 0.35rem;
+}
+
+.step-block__table-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 0.9fr;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--step-line);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--step-muted);
+}
+
+.step-block__table-row--head {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--step-forest);
+}
+
+.re-content--real-estate .re-content__cta--primary {
+  background: var(--step-gold) !important;
+  color: var(--step-emerald) !important;
+  border: none !important;
+  border-radius: 2px !important;
+}
+
+.re-content--real-estate .re-content__cta--primary:hover {
+  background: var(--step-gold-soft) !important;
+}
+
+/* —— Why LEVRON interlocking shells (keep sticky [01]–[04]) —— */
+
+.refero-experience .refero-why .bim-why__values,
+.refero-why .bim-why__values,
+.refero-why .bim-why__pin,
+.refero-why .bim-why__sticky,
+.refero-why .bim-why__pin.is-bim-pin-active .bim-why__sticky {
+  background: transparent !important;
+}
+
+.refero-why .bim-why__shell.portavia-edge__shell,
+.refero-why .mode-compose--why-levron {
+  gap: 0;
+  align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.95fr) minmax(0, 1.35fr);
+}
+
+.refero-experience .refero-why .portavia-edge__aside.step-block,
+.refero-why .portavia-edge__aside.step-block,
+.refero-why .step-block--why-nav {
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: var(--step-cream-elev) !important;
+  color: var(--step-forest);
+  padding: clamp(1.35rem, 2.4vw, 2rem) !important;
+  margin-right: calc(var(--step-notch) * -0.35);
+  z-index: 2;
+  /* Cut-out top-right + stepped bottom-right — interlocking with stage */
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--step-notch)) 0,
+    calc(100% - var(--step-notch)) var(--step-notch),
+    100% var(--step-notch),
+    100% calc(100% - calc(var(--step-step) * 2)),
+    calc(100% - var(--step-step)) calc(100% - calc(var(--step-step) * 2)),
+    calc(100% - var(--step-step)) calc(100% - var(--step-step)),
+    calc(100% - calc(var(--step-step) * 2)) calc(100% - var(--step-step)),
+    calc(100% - calc(var(--step-step) * 2)) 100%,
+    0 100%
+  );
+}
+
+.refero-why .bim-why__stage.portavia-edge__stage {
+  z-index: 3;
+  margin-left: calc(var(--step-step) * -0.25);
+  padding-left: clamp(0.5rem, 1.5vw, 1rem);
+  min-width: 0;
+}
+
+.refero-experience .refero-why .portavia-edge__card.step-block,
+.refero-why .portavia-edge__card.step-block,
+.refero-why .step-block--why-panel {
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: var(--step-emerald) !important;
+  padding: clamp(1.5rem, 3vw, 2.75rem) !important;
+  /* Stepped left + notched top-right — layered cut geometry */
+  clip-path: polygon(
+    var(--step-step) 0,
+    calc(100% - var(--step-notch)) 0,
+    calc(100% - var(--step-notch)) var(--step-notch),
+    100% var(--step-notch),
+    100% 100%,
+    calc(var(--step-step) * 2) 100%,
+    calc(var(--step-step) * 2) calc(100% - var(--step-step)),
+    var(--step-step) calc(100% - var(--step-step)),
+    var(--step-step) calc(100% - calc(var(--step-step) * 2)),
+    0 calc(100% - calc(var(--step-step) * 2)),
+    0 var(--step-step),
+    var(--step-step) var(--step-step)
+  );
+  will-change: transform, opacity;
+}
+
+.refero-why .portavia-edge__card-title {
+  color: var(--step-cream) !important;
+}
+
+.refero-why .portavia-edge__card-body {
+  color: rgba(247, 241, 228, 0.94) !important;
+}
+
+.refero-why .bim-card__index,
+.refero-why .portavia-edge__card .bim-work-card__tag.refero-badge,
+.refero-why .portavia-edge__card .step-chip {
+  background: var(--step-gold) !important;
+  color: var(--step-emerald) !important;
+}
+
+.refero-why .bim-card__index {
+  background: transparent !important;
+  color: var(--step-gold) !important;
+  padding: 0;
+}
+
+.refero-why .portavia-edge__ghost {
+  color: rgba(212, 176, 106, 0.16);
+}
+
+.refero-why .bim-progress__bar i,
+.refero-why .portavia-edge__nav-bar i,
+.refero-why .portavia-edge__rail span {
+  background: var(--step-gold) !important;
+}
+
+.refero-why .portavia-edge__hint-dot {
+  background: var(--step-gold) !important;
+}
+
+.refero-why .why-levron-marquee-wrap {
+  border-top-color: var(--step-line);
+}
+
+.refero-why .why-levron-marquee-wrap .cohesion-marquee__row {
+  color: rgba(10, 31, 22, 0.36) !important;
+}
+
+.refero-why .why-levron-marquee-wrap .cohesion-marquee__row--b {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .refero-why .bim-why__shell.portavia-edge__shell,
+  .refero-why .mode-compose--why-levron {
+    grid-template-columns: 1fr;
+  }
+
+  .refero-why .portavia-edge__aside.step-block,
+  .refero-why .step-block--why-nav {
+    margin-right: 0;
+  }
+
+  .refero-why .bim-why__stage.portavia-edge__stage {
+    margin-left: 0;
+    margin-top: calc(var(--step-notch) * -0.45);
+    padding-left: 0;
+  }
+
+  .mode-compose--cities,
+  .mode-compose--markets,
+  .mode-compose--compare,
+  .mode-compose--asset,
+  .mode-compose--asset-band {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    min-height: 0;
+    gap: 0;
+  }
+
+  .mode-compose--cities .step-block--city-a,
+  .mode-compose--cities .step-block--city-b,
+  .mode-compose--cities .step-block--city-c,
+  .mode-compose--markets .step-block--span-8,
+  .mode-compose--markets .step-block--span-4,
+  .mode-compose--compare .step-block--span-12,
+  .mode-compose--compare .step-block--span-7,
+  .mode-compose--compare .step-block--span-5,
+  .mode-compose--asset .step-block--trad,
+  .mode-compose--asset .step-block--levron,
+  .mode-compose--asset-band .step-block--span-7,
+  .mode-compose--asset-band .step-block--span-5 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin: 0;
+    min-height: 0;
+  }
+
+  /* Keep interlocking notches on mobile via alternating cut + overlap */
+  .mode-compose--cities .step-block--city-b {
+    margin-top: calc(var(--step-notch) * -0.55);
+    margin-left: 12%;
+    width: 88%;
+    justify-self: end;
+  }
+
+  .mode-compose--cities .step-block--city-c {
+    margin-top: calc(var(--step-step) * -0.75);
+    margin-right: 10%;
+    width: 90%;
+  }
+
+  .mode-compose--asset .step-block--levron {
+    margin-top: calc(var(--step-notch) * -0.65);
+    margin-left: 10%;
+    width: 90%;
+    justify-self: end;
+  }
+
+  .mode-compose--markets .step-block--span-4,
+  .mode-compose--compare .step-block--span-5,
+  .mode-compose--asset-band .step-block--span-5 {
+    margin-top: calc(var(--step-notch) * -0.55);
+    margin-left: 8%;
+    width: 92%;
+    justify-self: end;
+  }
+
+  .step-block__table-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .step-block--l-br,
+  .step-block--l-tl,
+  .step-block--l-tr {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--step-notch)),
+      calc(100% - var(--step-notch)) calc(100% - var(--step-notch)),
+      calc(100% - var(--step-notch)) 100%,
+      0 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-block {
+    will-change: auto;
+  }
+}

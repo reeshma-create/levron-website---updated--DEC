@@ -1,0 +1,6 @@
+/* Live site.css already includes compiled Tailwind + Levron styles.
+   Keep this file for shared tokens only. */
+:root {
+  --font-display: "Cormorant Garamond", "Fraunces", Georgia, serif;
+  --font-body: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+}

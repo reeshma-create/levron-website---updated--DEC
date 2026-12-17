@@ -1,0 +1,416 @@
+/**
+ * Phone / tablet polish for Netlify CEO preview.
+ * Loads last. Desktop (≥901px) mostly untouched.
+ */
+
+@media (max-width: 900px) {
+  /* Marquees — fit the strip, don't clip serifs */
+  #why-levron .wl-title-marquee,
+  #why-levron .why-levron-marquee-wrap {
+    height: 4.25rem !important;
+    max-height: 4.25rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  #why-levron .wl-title-marquee .cohesion-marquee__row,
+  #why-levron .wl-title-marquee .cohesion-marquee__row span {
+    font-size: clamp(2.35rem, 11vw, 3.25rem) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Why LEVRON — single column earlier */
+  #why-levron.why-levron-launch .wl-launch__intro {
+    grid-template-columns: 1fr !important;
+  }
+
+  #why-levron.why-levron-launch .wl-launch__grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.85rem !important;
+  }
+
+  #why-levron.why-levron-launch .wl-seat-card__media {
+    height: 6.25rem !important;
+  }
+
+  /* Platform cards — stack, don't swipe-clip */
+  #platform .experience-hscroll__track,
+  .platform-section .experience-hscroll__track {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    overflow: visible !important;
+    gap: 0.85rem !important;
+    padding-bottom: 0 !important;
+  }
+
+  #platform .experience-platform-card,
+  .platform-section .experience-platform-card {
+    flex: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+  }
+
+  #platform.platform-section {
+    overflow: visible !important;
+  }
+
+  /* Growth film — keep horizontal advance; leave room for floats */
+  .growth-film__stage {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding-bottom: 5.5rem !important;
+  }
+
+  .growth-film__viewport {
+    height: min(52svh, 22rem) !important;
+    min-height: 16rem !important;
+  }
+
+  /* Keep horizontal track so film JS translate3d still works */
+  .growth-film__track {
+    flex-direction: row !important;
+    width: max-content !important;
+  }
+
+  .growth-film__track .growth-act__panel {
+    flex: 0 0 min(88vw, 28rem) !important;
+    width: min(88vw, 28rem) !important;
+    min-height: min(48svh, 20rem) !important;
+  }
+
+  .growth-film__controls {
+    margin-bottom: 0.5rem;
+    padding-right: 4.5rem;
+  }
+
+  /* Comparison table — keep readable labels */
+  .refero-frame__table-row {
+    grid-template-columns: 1fr !important;
+    gap: 0.2rem 0.5rem !important;
+    padding-block: 0.75rem !important;
+  }
+
+  .refero-frame__table-row span:nth-child(1)::before {
+    content: 'Market · ';
+    font-weight: 600;
+    color: #b8923f;
+  }
+
+  .refero-frame__table-row span:nth-child(2)::before {
+    content: 'Drivers · ';
+    font-weight: 600;
+    color: #b8923f;
+  }
+
+  .refero-frame__table-row span:nth-child(3)::before {
+    content: 'Focus · ';
+    font-weight: 600;
+    color: #b8923f;
+  }
+
+  .refero-frame__table-row--head span::before {
+    content: none !important;
+  }
+
+  /* Floats — don't cover primary CTAs */
+  .sticky-contact {
+    right: 0.65rem !important;
+    bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .ai-orb {
+    right: 0.65rem !important;
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .sticky-contact__label {
+    display: none !important;
+  }
+
+  /* Header logo — don't blow past the bar */
+  .site-header__logo,
+  .site-header.blueprint-header .site-header__logo {
+    height: 42px !important;
+    max-width: min(42vw, 168px) !important;
+  }
+
+  /* Calculator — readable type */
+  .roi-panel__bar-label,
+  .roi-panel__eyebrow,
+  .roi-panel__disclaimer {
+    font-size: 0.72rem !important;
+  }
+
+  .returns-explorer--lux .section-lead {
+    font-size: 0.95rem !important;
+  }
+
+  .roi-panel__cta {
+    margin-bottom: 0.35rem;
+  }
+
+  /* Kill leftover heavy scroll chrome on phones */
+  .scroll-line {
+    display: none !important;
+  }
+
+  /* Why India / Why Real Estate — show running titles; size is set in the 768px block */
+  #why-india.products-subchapter .why-india-marquee-wrap,
+  #why-india.products-why-compact .why-india-marquee-wrap,
+  #why-real-estate.products-subchapter .why-re-marquee-wrap,
+  #why-real-estate.products-why-compact .why-re-marquee-wrap {
+    display: block !important;
+  }
+
+  #why-india.products-subchapter .products-subchapter__kicker,
+  #why-india.products-why-compact .products-subchapter__kicker,
+  #why-real-estate.products-subchapter .products-subchapter__kicker,
+  #why-real-estate.products-why-compact .products-subchapter__kicker,
+  #why-india .why-india-mobile-heading,
+  #why-real-estate .why-re-mobile-heading {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .re-content__shell,
+  .wl-launch,
+  #why-levron .wl-launch {
+    width: calc(100% - 1.15rem) !important;
+  }
+
+  .refero-frame-grid,
+  .refero-frame-grid--two {
+    grid-template-columns: 1fr !important;
+  }
+
+  .growth-film__head {
+    padding-inline: 0.15rem;
+  }
+
+  .growth-film__intro {
+    font-size: 0.92rem !important;
+  }
+}
+
+/* Phone: Why LEVRON marquee matches LEVRON Products (loads after 900px marquee rules) */
+@media (max-width: 768px) {
+  #why-levron .wl-title-marquee,
+  #why-levron .why-levron-marquee-wrap,
+  #why-levron.why-levron-launch .wl-title-marquee,
+  #why-levron.why-levron-launch .why-levron-marquee-wrap,
+  .site-shell.blueprint.fof-template .site-main #why-levron.why-levron-launch .wl-title-marquee {
+    height: clamp(3.03rem, 7.7vw, 4.95rem) !important;
+    max-height: clamp(3.03rem, 7.7vw, 4.95rem) !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  #why-levron .wl-title-marquee .cohesion-marquee__row,
+  #why-levron .wl-title-marquee .cohesion-marquee__row span,
+  #why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row,
+  #why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee__row span,
+  .site-shell.blueprint.fof-template
+    .site-main
+    #why-levron.why-levron-launch
+    .wl-title-marquee
+    .cohesion-marquee__row,
+  .site-shell.blueprint.fof-template
+    .site-main
+    #why-levron.why-levron-launch
+    .wl-title-marquee
+    .cohesion-marquee__row
+    span {
+    font-size: clamp(2.06rem, 6.6vw, 4.54rem) !important;
+    letter-spacing: -0.04em !important;
+    line-height: 0.92 !important;
+  }
+
+  #why-levron .wl-title-marquee .cohesion-marquee--static span,
+  #why-levron.why-levron-launch .wl-title-marquee .cohesion-marquee--static span {
+    font-size: clamp(2.06rem, 6.6vw, 4.54rem) !important;
+  }
+
+  #about.about-section .about-marquee-wrap {
+    display: block !important;
+    height: clamp(3.03rem, 7.7vw, 4.95rem) !important;
+    max-height: clamp(3.03rem, 7.7vw, 4.95rem) !important;
+    margin: 0 0 0.85rem !important;
+  }
+
+  #about.about-section .about-marquee-wrap .cohesion-marquee__row,
+  #about.about-section .about-marquee-wrap .cohesion-marquee__row span {
+    font-size: clamp(2.06rem, 6.6vw, 4.54rem) !important;
+    letter-spacing: -0.04em !important;
+    line-height: 0.92 !important;
+    color: rgba(4, 63, 46, 0.42) !important;
+  }
+
+  #about.about-section .about-marquee-wrap .cohesion-marquee--static span {
+    font-size: clamp(2.06rem, 6.6vw, 4.54rem) !important;
+  }
+
+  #about.about-section .bp-h2 {
+    display: block !important;
+  }
+
+  #about.about-section .bp-lead,
+  #about.about-section .bp-about__copy > p {
+    font-family: Outfit, Inter, system-ui, sans-serif !important;
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Keep Why LEVRON value carousel as a flex track (wins over 900px 1-col grid) */
+  #why-levron.why-levron-launch .wl-values-carousel__list {
+    display: flex !important;
+    align-items: flex-start !important;
+    grid-template-columns: none !important;
+    gap: 0 !important;
+  }
+
+  #why-levron.why-levron-launch .wl-values-carousel__list .wl-seat-card {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #why-levron.why-levron-launch .wl-values-carousel__pager-btn {
+    display: inline-flex !important;
+    top: var(--wl-values-arrow-top, 3.25rem) !important;
+    background: #fcf8ef !important;
+    color: #043f2e !important;
+    border: 1.5px solid #b8923f !important;
+    box-shadow:
+      0 0 0 2px rgba(252, 248, 239, 0.95),
+      0 8px 18px rgba(10, 31, 22, 0.28) !important;
+  }
+
+  #why-levron.why-levron-launch .wl-values-carousel__pager-btn svg,
+  #why-levron.why-levron-launch .wl-values-carousel__pager-btn svg path {
+    color: #043f2e !important;
+    stroke: #043f2e !important;
+  }
+
+  #why-levron.why-levron-launch .wl-values-carousel__pager-count,
+  #why-levron.why-levron-launch .wl-values-carousel__pager-count span,
+  #why-levron.why-levron-launch .wl-values-carousel__pager-count i,
+  .site-shell.blueprint.fof-template .premium-experience #why-levron .wl-values-carousel__pager-count,
+  .site-shell.blueprint.fof-template .premium-experience #why-levron .wl-values-carousel__pager-count span {
+    color: #043f2e !important;
+  }
+
+  #platform.platform-section .platform-cap-carousel__pager-btn {
+    display: inline-flex !important;
+    top: 50% !important;
+    background: #fcf8ef !important;
+    color: #043f2e !important;
+    border: 1.5px solid #b8923f !important;
+    box-shadow:
+      0 0 0 2px rgba(252, 248, 239, 0.95),
+      0 8px 18px rgba(10, 31, 22, 0.28) !important;
+  }
+
+  #platform.platform-section .platform-cap-carousel__pager-btn svg,
+  #platform.platform-section .platform-cap-carousel__pager-btn svg path {
+    color: #043f2e !important;
+    stroke: #043f2e !important;
+  }
+
+  .section-enquiry-cta {
+    gap: 0.85rem;
+    padding: 0.95rem 1rem 1rem !important;
+  }
+
+  .section-enquiry-cta__copy > p,
+  .site-shell.blueprint.fof-template .site-main .section-enquiry-cta__copy > p,
+  .site-shell.blueprint.fof-template .site-main #about.about-section .section-enquiry-cta__copy > p {
+    font-family: Outfit, Inter, system-ui, sans-serif !important;
+    font-size: 0.88rem !important;
+    line-height: 1.45 !important;
+  }
+}
+
+/*
+ * Phone marquee size swap (2 IDs beat editorial / products-chapter).
+ * LARGE = About, LEVRON Products, Why LEVRON (India’s previous on-screen size)
+ * SMALL = Why India Why Now, Why Real Estate (Products’ previous on-screen size)
+ */
+@media (max-width: 768px) {
+  /* Match Why LEVRON: heading strip sits at the section edge, not inside huge padding */
+  #about.about-section.bp-section,
+  .site-shell.blueprint.fof-template .cine-journey #about.about-section.bp-section {
+    padding-top: clamp(2.5rem, 6vh, 4rem) !important;
+    padding-inline: 0 !important;
+  }
+
+  #levron-products.bim-section,
+  #levron-products.bim-section.bim-product-showcase {
+    padding-top: clamp(2.5rem, 6vh, 4rem) !important;
+  }
+
+  #about #about-title-marquee.chapter-title-marquee--lg,
+  #levron-products #products-title-marquee.chapter-title-marquee--lg,
+  #why-levron #why-levron-title-marquee.chapter-title-marquee--lg {
+    display: block !important;
+    width: 100% !important;
+    height: clamp(3.03rem, 7.7vw, 4.95rem) !important;
+    max-height: clamp(3.03rem, 7.7vw, 4.95rem) !important;
+    margin: 0 0 0.85rem !important;
+    border-bottom: 1px solid rgba(4, 63, 46, 0.12);
+  }
+
+  #levron-products #products-title-marquee.chapter-title-marquee--lg {
+    width: calc(100% + 2 * var(--chapter-mobile-gutter, clamp(1.15rem, 3.5vw, 2.5rem))) !important;
+    margin-left: calc(-1 * var(--chapter-mobile-gutter, clamp(1.15rem, 3.5vw, 2.5rem))) !important;
+    margin-right: calc(-1 * var(--chapter-mobile-gutter, clamp(1.15rem, 3.5vw, 2.5rem))) !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  #about #about-title-marquee.chapter-title-marquee--lg .cohesion-marquee,
+  #levron-products #products-title-marquee.chapter-title-marquee--lg .cohesion-marquee,
+  #why-levron #why-levron-title-marquee.chapter-title-marquee--lg .cohesion-marquee {
+    align-items: flex-end !important;
+    padding-bottom: 0.18rem;
+  }
+
+  #about #about-title-marquee.chapter-title-marquee--lg .cohesion-marquee__row,
+  #about #about-title-marquee.chapter-title-marquee--lg .cohesion-marquee__row span,
+  #about #about-title-marquee.chapter-title-marquee--lg .cohesion-marquee--static,
+  #about #about-title-marquee.chapter-title-marquee--lg .cohesion-marquee--static span,
+  #levron-products #products-title-marquee.chapter-title-marquee--lg .cohesion-marquee__row,
+  #levron-products #products-title-marquee.chapter-title-marquee--lg .cohesion-marquee__row span,
+  #levron-products #products-title-marquee.chapter-title-marquee--lg .cohesion-marquee--static,
+  #levron-products #products-title-marquee.chapter-title-marquee--lg .cohesion-marquee--static span,
+  #why-levron #why-levron-title-marquee.chapter-title-marquee--lg .cohesion-marquee__row,
+  #why-levron #why-levron-title-marquee.chapter-title-marquee--lg .cohesion-marquee__row span,
+  #why-levron #why-levron-title-marquee.chapter-title-marquee--lg .cohesion-marquee--static,
+  #why-levron #why-levron-title-marquee.chapter-title-marquee--lg .cohesion-marquee--static span {
+    font-size: clamp(2.06rem, 6.6vw, 4.54rem) !important;
+    letter-spacing: -0.04em !important;
+    line-height: 0.92 !important;
+  }
+
+  #why-india #why-india-title-marquee.chapter-title-marquee--sm,
+  #why-real-estate #why-re-title-marquee.chapter-title-marquee--sm {
+    display: block !important;
+    height: clamp(3rem, 10.5vw, 4rem) !important;
+    max-height: clamp(3rem, 10.5vw, 4rem) !important;
+    margin-bottom: 0.55rem !important;
+  }
+
+  #why-india #why-india-title-marquee.chapter-title-marquee--sm .cohesion-marquee__row,
+  #why-india #why-india-title-marquee.chapter-title-marquee--sm .cohesion-marquee__row span,
+  #why-india #why-india-title-marquee.chapter-title-marquee--sm .cohesion-marquee--static,
+  #why-india #why-india-title-marquee.chapter-title-marquee--sm .cohesion-marquee--static span,
+  #why-real-estate #why-re-title-marquee.chapter-title-marquee--sm .cohesion-marquee__row,
+  #why-real-estate #why-re-title-marquee.chapter-title-marquee--sm .cohesion-marquee__row span,
+  #why-real-estate #why-re-title-marquee.chapter-title-marquee--sm .cohesion-marquee--static,
+  #why-real-estate #why-re-title-marquee.chapter-title-marquee--sm .cohesion-marquee--static span {
+    font-size: clamp(1.7rem, 8.8vw, 2.35rem) !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1 !important;
+  }
+}
